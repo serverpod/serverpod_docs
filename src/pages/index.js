@@ -226,7 +226,10 @@ function Hero() {
               onClick={openSearch}
             >
               <SearchIcon />
-              <span>Search the docs and ask a question</span>
+              <span>
+                Search the docs
+                <span className={styles.searchLabelRest}> and ask a question</span>
+              </span>
             </button>
             <button
               type="button"

@@ -57,6 +57,7 @@
   margin: 0;
   font-size: 20px;
   color: var(--landing-body);
+  text-wrap: balance;
 }
 
 /* Animated gradient border around the search box. */
@@ -497,6 +498,21 @@
 
   .title {
     font-size: 36px;
+  }
+
+  /* Tighter search box with a shorter label, so it fits on one line. */
+  .searchBox {
+    gap: 8px;
+    padding-left: 14px;
+  }
+
+  .searchField {
+    gap: 8px;
+    font-size: 16px;
+  }
+
+  .searchLabelRest {
+    display: none;
   }
 
   /* "Try asking:" sits on its own line above the questions. */
