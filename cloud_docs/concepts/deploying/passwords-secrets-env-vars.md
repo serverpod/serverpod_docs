@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+slug: /concepts/passwords-secrets-env-vars
 title: Passwords, secrets, and environment variables
 description: "Serverpod Cloud has three configuration tiers: encrypted passwords via the Serverpod API, encrypted secrets as named env vars, and plaintext variables."
 ---

@@ -1,6 +1,7 @@
 ---
 title: Storage
-sidebar_position: 6
+sidebar_position: 3
+slug: /concepts/storage
 description: Serverpod Cloud gives every project file storage. Use it from your server through session.storage, and manage storages and files from the CLI or the console.
 ---
 

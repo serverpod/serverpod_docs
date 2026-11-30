@@ -1,5 +1,6 @@
 ---
-sidebar_position: 14
+sidebar_position: 1
+slug: /concepts/plans-and-billing
 title: Plans and billing
 description: Plans decide which features a Serverpod Cloud project can use, and the card and billing details on your account keep every project you own running.
 ---

@@ -1,5 +1,6 @@
 ---
-sidebar_position: 8
+sidebar_position: 2
+slug: /concepts/cdn
 title: Content delivery and caching
 description: The Serverpod Cloud CDN serves your app's cacheable static content from the edge nearest each user and clears its cache automatically on every deploy.
 ---

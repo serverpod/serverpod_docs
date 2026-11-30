@@ -1,5 +1,6 @@
 ---
-sidebar_position: 10
+sidebar_position: 2
+slug: /concepts/scale-to-zero
 title: Scale to zero
 description: Scale to zero stops a Serverpod Cloud server after about 5 minutes without requests and starts it again on the next one.
 ---
