@@ -174,7 +174,7 @@ await session.db.transaction((transaction) async {
 
 In the example, we create a savepoint after inserting a company. We then insert an employee but invoke a rollback to our savepoint. This results in the database preserving the company but not the employee insertion.
 
-The savepoint stays established after a rollback, so you can roll back to it again. Call `release` once you no longer need it. Otherwise, it keeps a nesting level open until the transaction ends. When you catch an error and roll back, release the savepoint afterwards:
+The savepoint stays established after a rollback, so you can roll back to it again. Call `release` once you no longer need it, or it stays open until the transaction ends. When you catch an error and roll back, release the savepoint afterwards:
 
 ```dart
 await session.db.transaction((transaction) async {
