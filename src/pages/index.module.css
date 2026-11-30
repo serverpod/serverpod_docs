@@ -288,8 +288,11 @@
 .rows {
   border: 1px solid var(--landing-line);
   border-radius: 16px;
-  overflow: hidden;
   background: var(--landing-surface);
+}
+
+.row:first-child {
+  border-radius: 15px 15px 0 0;
 }
 
 .row {
@@ -303,10 +306,7 @@
 
 .row:last-child {
   border-bottom: 0;
-}
-
-.row:hover {
-  background: var(--landing-surface-subtle);
+  border-radius: 0 0 15px 15px;
 }
 
 .rowQuestion {
