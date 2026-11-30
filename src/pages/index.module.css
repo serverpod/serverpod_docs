@@ -225,7 +225,8 @@
     box-shadow 150ms;
 }
 
-.card:hover {
+.card:hover,
+.card:focus-visible {
   transform: translateY(-2px);
   box-shadow: 0 16px 32px -14px rgba(12, 16, 67, 0.35);
 }
@@ -326,7 +327,8 @@
   transition: transform 150ms;
 }
 
-.row:hover .rowArrow {
+.row:hover .rowArrow,
+.row:focus-visible .rowArrow {
   transform: translateX(4px);
 }
 
@@ -394,11 +396,21 @@
 }
 
 .helpButton:hover {
+  background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
+}
+
+.helpButton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 .helpButtonPrimary {
   background: #db2777;
+}
+
+.helpButtonPrimary:hover {
+  background: #be185d;
 }
 
 /* Read by screen readers, hidden on screen. */
@@ -450,7 +462,8 @@
   box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.6);
 }
 
-[data-theme='dark'] .card:hover {
+[data-theme='dark'] .card:hover,
+[data-theme='dark'] .card:focus-visible {
   box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.8);
 }
 
