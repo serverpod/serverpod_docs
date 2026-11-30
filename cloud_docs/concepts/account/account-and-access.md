@@ -1,5 +1,6 @@
 ---
-sidebar_position: 15
+sidebar_position: 2
+slug: /concepts/account-and-access
 title: Account and access
 description: Your Serverpod Cloud account is what you sign in with, in the console and the CLI, and a project's team is who else can deploy and manage that project.
 ---

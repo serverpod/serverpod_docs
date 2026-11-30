@@ -1,5 +1,6 @@
 ---
-sidebar_position: 4
+sidebar_position: 1
+slug: /concepts/database
 title: Database
 description: How Serverpod Cloud's managed PostgreSQL works, including provisioning, automatic server credentials, migrations on deploy, backups, user access, and resetting the database.
 ---
