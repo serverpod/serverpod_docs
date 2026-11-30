@@ -16,7 +16,7 @@ On macOS (Apple silicon) and Linux (x86_64), one command sets up everything Serv
 curl -fsSL https://serverpod.dev/install.sh | sh
 ```
 
-The installer checks what your machine already has, installs Flutter to `~/.serverpod/flutter` only if you have none, installs the Serverpod CLI with `dart install serverpod_cli`, and puts both on your PATH through `~/.serverpod/env.sh`, sourced from your shell startup file. It shows what it is about to do and asks before changing anything. In scripts, pass `--yes` to skip the question:
+The installer checks what your machine already has, installs Flutter to `~/.serverpod/flutter` only if you have none, installs the Serverpod CLI with `dart install serverpod_cli`, and puts both on your PATH through `~/.serverpod/env.sh`, sourced from your shell startup files. It shows what it is about to do and asks before changing anything. In scripts, pass `--yes` to skip the question:
 
 ```bash
 curl -fsSL https://serverpod.dev/install.sh | sh -s -- --yes
@@ -111,7 +111,7 @@ $ dart pub global deactivate serverpod_cli
 $ serverpod doctor
 ```
 
-Add `--json` for machine-readable output. On macOS and Linux, `serverpod doctor --fix` writes `~/.serverpod/env.sh` with the PATH entries Serverpod needs and sources it from your shell startup file. It asks before changing anything unless you pass `--yes`.
+Add `--json` for machine-readable output. On macOS and Linux, `serverpod setup` fixes what doctor finds: it installs Flutter if none is found, installs the CLI if it is missing, and writes `~/.serverpod/env.sh` with the PATH entries Serverpod needs, sourced from your shell startup files. It asks before changing anything unless you pass `--yes`. Shells that read no startup file, such as the ones scripts and CI run `serverpod` in, need to source `~/.serverpod/env.sh` themselves.
 
 ### Install the VS Code extension (recommended)
 

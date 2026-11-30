@@ -16,7 +16,7 @@ On macOS (Apple silicon) and Linux (x86_64), one command sets up everything Serv
 curl -fsSL https://serverpod.dev/install.sh | sh
 ```
 
-The installer checks what your machine already has, installs Flutter to `~/.serverpod/flutter` only if you have none, installs the Serverpod CLI with `dart install serverpod_cli`, and puts both on your PATH through `~/.serverpod/env.sh`, sourced from your shell startup file. It shows what it is about to do and asks before changing anything. In scripts, pass `--yes` to skip the question:
+The installer checks what your machine already has, installs Flutter to `~/.serverpod/flutter` only if you have none, installs the Serverpod CLI with `dart install serverpod_cli`, and puts both on your PATH through `~/.serverpod/env.sh`, sourced from your shell startup files. It shows what it is about to do and asks before changing anything. In scripts, pass `--yes` to skip the question:
 
 ```bash
 curl -fsSL https://serverpod.dev/install.sh | sh -s -- --yes
