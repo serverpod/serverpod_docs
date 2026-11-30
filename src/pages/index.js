@@ -125,7 +125,7 @@ const PRODUCTS = [
   {
     name: 'Serverpod Framework',
     description:
-      'Build your backend in Dart, with a database, authentication, caching and generated client code.',
+      'Build your backend in Dart, with a database, authentication, caching, and generated client code.',
     cardLink: 'Explore the Framework',
     question: 'I have a Flutter app and need a backend',
     questionLink: 'Build with Serverpod Framework',
@@ -139,7 +139,7 @@ const PRODUCTS = [
   {
     name: 'Serverpod Cloud',
     description:
-      'Deploy, monitor and scale your Serverpod app with fully managed infrastructure.',
+      'Deploy, monitor, and scale your Serverpod app with fully managed infrastructure.',
     cardLink: 'Deploy to Cloud',
     question: 'My app is ready to go live',
     questionLink: 'Deploy with Serverpod Cloud',
@@ -159,7 +159,7 @@ const PRODUCTS = [
     questionLink: 'Start with Relic',
     href: RELIC_URL,
     Icon: RelicIcon,
-    accent: '#178a3a',
+    accent: '#147a34',
     accentDark: '#68e452',
     tint: '#e7f8e6',
     bar: 'linear-gradient(to right, #24b24b, #68e452)',
@@ -270,7 +270,7 @@ function ProductCards() {
           <span className={styles.cardIcon}>
             <product.Icon />
           </span>
-          <span className={styles.cardName}>{product.name}</span>
+          <h2 className={styles.cardName}>{product.name}</h2>
           <span className={styles.cardDescription}>{product.description}</span>
           <span className={styles.cardLink}>{product.cardLink}</span>
         </Link>
@@ -359,14 +359,14 @@ export default function LandingPage() {
             href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap"
           />
         </Head>
-        <div className={styles.page}>
+        <main className={styles.page}>
           <Hero />
-          <main className={styles.main}>
+          <div className={styles.main}>
             <ProductCards />
             <StartingPoints />
             <Help />
-          </main>
-        </div>
+          </div>
+        </main>
       </Layout>
     </HtmlClassNameProvider>
   );
