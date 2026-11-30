@@ -127,7 +127,7 @@ What to do depends on the reason:
 | Payment overdue          | An invoice wasn't paid in time                                                                                           | Select **Pay invoices** and pay the overdue invoices in your billing portal                        |
 | Billing setup incomplete | Your account was missing a card or billing details when the free trial ended, or billing details when an invoice was due | [Set up billing](#set-up-billing)                                                                  |
 | Usage cap exceeded       | A Starter project used more than its plan covers in the current billing period                                           | Wait for the billing period to end. The project is reactivated once that period's invoice is paid. |
-| Subscription ended       | Serverpod Cloud ended the project's plan, so there's no invoice to pay                                                   | Email [support@serverpod.dev](mailto:support@serverpod.dev) with the project ID                    |
+| Subscription ended       | Serverpod Cloud ended the project's plan                                                                                 | Email [support@serverpod.dev](mailto:support@serverpod.dev) with the project ID                    |
 | By support               | Serverpod Cloud support suspended it                                                                                     | Email [support@serverpod.dev](mailto:support@serverpod.dev) with the project ID                    |
 
 </div>
