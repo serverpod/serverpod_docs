@@ -5,6 +5,6 @@
 
 const LANDING_TITLE = 'Serverpod documentation';
 const LANDING_DESCRIPTION =
-  'Build and deploy your full-stack app. Documentation for App Studio, Serverpod Framework, Serverpod Cloud and Relic.';
+  'Build and deploy your full-stack app. Documentation for App Studio, Serverpod Framework, Serverpod Cloud, and Relic.';
 
 module.exports = { LANDING_TITLE, LANDING_DESCRIPTION };
