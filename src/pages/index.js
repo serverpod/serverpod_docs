@@ -263,6 +263,7 @@ function ProductCards() {
         <Link
           key={product.name}
           to={product.href}
+          target="_self"
           className={styles.card}
           style={productStyle(product)}
         >
@@ -288,6 +289,7 @@ function StartingPoints() {
           <Link
             key={product.name}
             to={product.href}
+            target="_self"
             className={styles.row}
             style={productStyle(product)}
           >
@@ -303,6 +305,11 @@ function StartingPoints() {
       </div>
     </section>
   );
+}
+
+// Tells screen-reader users that a link opens a new tab. Not shown on screen.
+function NewTabNote() {
+  return <span className={styles.screenReaderOnly}> (opens in new tab)</span>;
 }
 
 function Help() {
@@ -321,11 +328,13 @@ function Help() {
             className={`${styles.helpButton} ${styles.helpButtonPrimary}`}
           >
             Ask on Discord
+            <NewTabNote />
           </Link>
         </span>
         <span className={styles.helpButtonFrame}>
           <Link to={BUG_REPORT_URL} className={styles.helpButton}>
             Report a bug
+            <NewTabNote />
           </Link>
         </span>
       </div>

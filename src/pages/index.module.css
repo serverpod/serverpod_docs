@@ -401,6 +401,16 @@
   background: #db2777;
 }
 
+/* Read by screen readers, hidden on screen. */
+.screenReaderOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /*------------------------------------------------------------------------------
  * Dark theme
  *----------------------------------------------------------------------------*/
