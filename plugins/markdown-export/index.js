@@ -262,7 +262,13 @@ module.exports = function markdownExportPlugin(context) {
       // "Moved to" stubs so previously copied .md URLs survive renames.
       // Skip any source a real page owns.
       const stubs = [];
-      for (const pair of redirectPairs(context.siteConfig)) {
+      const moved = [
+        ...redirectPairs(context.siteConfig),
+        // `/` is the landing page, which has no markdown version. Keep
+        // index.md pointing at the framework introduction it used to hold.
+        { from: '/', to: '/framework' },
+      ];
+      for (const pair of moved) {
         const from = normalizePermalink(pair.from);
         const to = normalizePermalink(pair.to);
         if (permalinks.has(from)) {

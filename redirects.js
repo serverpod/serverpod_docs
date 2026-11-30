@@ -350,4 +350,11 @@ module.exports = [{
     from: ['/upgrading/upgrade-to-three'],
     to: '/upgrading/archive/upgrade-to-three',
   },
+  {
+    // The framework introduction moved from the version root to /framework
+    // when the landing page took over the site root. The latest version's
+    // root is the landing page itself, so only /next needs a redirect.
+    from: ['/next'],
+    to: '/next/framework',
+  },
 ];

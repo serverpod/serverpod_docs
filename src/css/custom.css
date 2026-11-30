@@ -630,3 +630,120 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   border: 1px solid var(--docs-code-border-color) !important;
   border-width: 1px !important;
 }
+
+/*------------------------------------------------------------------------------
+ * Landing page
+ *
+ * src/pages/index.js sets the `landing-page` class on <html>. The landing
+ * page has its own navbar: product links on the right, and no version
+ * dropdown. The page content is styled in src/pages/index.module.css.
+ *----------------------------------------------------------------------------*/
+
+/* Navbar items that belong to one navbar variant only. */
+html:not(.landing-page) .navbar-landing-only,
+html.landing-page .navbar-docs-only {
+  display: none;
+}
+
+/*
+ * Wrappers left behind in the dropdown and the mobile menu. A separate rule,
+ * so a browser without `:has()` still applies the one above.
+ */
+html:not(.landing-page) .menu__list-item:has(.navbar-landing-only),
+html.landing-page .navbar__item.dropdown:has(> .navbar-docs-only),
+html.landing-page .menu__list-item:has(.navbar-docs-only) {
+  display: none;
+}
+
+/* Navbar height and colors, shared by the rules below and the page styles. */
+html.landing-page {
+  --landing-ink: #0c1043;
+  --landing-text: #111827;
+  --landing-body: #4b5563;
+  --landing-muted: #6b7280;
+  --landing-line: #e5e7eb;
+  --landing-line-strong: #d1d5db;
+  --landing-surface: #ffffff;
+  --landing-surface-subtle: #f7f8fc;
+  --landing-navbar-line: rgba(0, 0, 0, 0.05);
+
+  --ifm-navbar-height: 4rem;
+}
+
+/* Dark values follow the docs' dark theme. */
+html.landing-page[data-theme='dark'] {
+  --landing-ink: #f3f5fb;
+  --landing-text: var(--ifm-color-content);
+  --landing-body: var(--ifm-color-content-secondary);
+  --landing-muted: #9aa3b5;
+  --landing-line: rgba(255, 255, 255, 0.12);
+  --landing-line-strong: rgba(255, 255, 255, 0.24);
+  --landing-surface: #242526;
+  --landing-surface-subtle: #2d2e31;
+  --landing-navbar-line: rgba(255, 255, 255, 0.05);
+}
+
+html.landing-page .navbar {
+  --ifm-navbar-background-color: var(--landing-surface);
+  --ifm-navbar-link-color: var(--landing-body);
+  --ifm-navbar-link-hover-color: var(--landing-ink);
+  --ifm-menu-color: var(--landing-body);
+  --ifm-menu-color-active: var(--landing-ink);
+  border-bottom: 1px solid var(--landing-navbar-line);
+  box-shadow: none;
+}
+
+html.landing-page .footer {
+  --ifm-footer-background-color: var(--ifm-background-color);
+  --ifm-footer-color: var(--landing-muted);
+  border-top: 1px solid var(--landing-line);
+}
+
+/* "Docs" label beside the logo. Stays in the top bar on narrow screens. */
+html.landing-page .navbar .navbar__item.navbar-docs-label {
+  display: flex;
+  align-items: center;
+  margin-left: -0.25rem;
+  padding: 0 0 0 0.75rem;
+  border-left: 1px solid var(--landing-line-strong);
+  color: var(--landing-ink);
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+
+html.landing-page .navbar__link {
+  font-size: 0.9375rem !important;
+}
+
+html.landing-page .navbar__link svg.serverpod-nav-icon {
+  display: none;
+}
+
+/* Mobile menu: plain text links, and no "Docs", which stays in the top bar. */
+html.landing-page .navbar-sidebar .menu__link svg,
+html.landing-page .navbar-sidebar .menu__list-item:has(.navbar-docs-label) {
+  display: none;
+}
+
+html.landing-page .navbar .DocSearch-Button {
+  border: 1px solid var(--landing-line);
+  background: var(--landing-surface-subtle);
+  color: var(--landing-muted);
+}
+
+html.landing-page .navbar .DocSearch-Button .DocSearch-Search-Icon,
+html.landing-page .navbar .DocSearch-Button-Placeholder {
+  color: var(--landing-muted);
+}
+
+html.landing-page .navbar .DocSearch-Button-Key {
+  background: var(--landing-surface);
+  border: 1px solid var(--landing-line);
+  color: var(--landing-muted);
+}
+
+@media (min-width: 1100px) {
+  html.landing-page .navbar .DocSearch-Button {
+    width: 220px;
+  }
+}
