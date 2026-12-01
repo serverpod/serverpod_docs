@@ -292,7 +292,7 @@ Each platform needs the icon in several sizes. A package such as [flutter_launch
 ## Limits
 
 - **Platforms:** App publishing builds for iOS and Android only.
-- **Monthly builds:** Your plan sets how many times you can publish each project per month. A publish counts once one of its builds succeeds, however many platforms it builds for, so a publish where every build fails doesn't count. The count resets on the first of each month, in UTC.
+- **Monthly builds:** Starter includes 5 publishes per project in each billing period, and Growth has no limit. A publish counts once one of its builds succeeds, however many platforms it builds for, so a publish where every build fails doesn't count. The count resets when the project's billing period ends, or when its free trial ends. The project's **App Stores** tab in the console shows how many you've used and when the count resets.
 
 ## Troubleshooting
 
