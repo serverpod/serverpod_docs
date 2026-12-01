@@ -357,7 +357,7 @@ export default function LandingPage() {
 
   return (
     <HtmlClassNameProvider className="landing-page">
-      <Layout title={LANDING_TITLE} description={LANDING_DESCRIPTION}>
+      <Layout title="Documentation" description={LANDING_DESCRIPTION}>
         <PageMetadata image={socialCard}>
           <meta property="og:image:width" content={String(CARD_WIDTH)} />
           <meta property="og:image:height" content={String(CARD_HEIGHT)} />
