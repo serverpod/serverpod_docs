@@ -202,12 +202,33 @@
   gap: 24px;
 }
 
-/* The page sets a light and a dark accent on each card and row. */
-.card,
-.row {
-  --accent: var(--accent-light);
-  --tint: var(--tint-light);
-  --bar: var(--bar-light);
+/*
+ * Product colors. `--accent` colors the icon and links, `--tint` is the icon
+ * background, and `--bar` is the strip along the top of the card. The dark
+ * values are under "Dark theme".
+ */
+.appStudio {
+  --accent: #007f8d;
+  --tint: #e3f6f7;
+  --bar: linear-gradient(to right, #5affe6, #007f8d);
+}
+
+.framework {
+  --accent: #3c3f8a;
+  --tint: #e9e9f7;
+  --bar: linear-gradient(to right, #232a6c, #5251a1);
+}
+
+.cloud {
+  --accent: #1973d6;
+  --tint: #e6f0fc;
+  --bar: linear-gradient(to right, #bae6fd, #1973d6);
+}
+
+.relic {
+  --accent: #147a34;
+  --tint: #e7f8e6;
+  --bar: linear-gradient(to right, #24b24b, #68e452);
 }
 
 .card {
@@ -448,14 +469,29 @@
   border-color: var(--landing-muted);
 }
 
-[data-theme='dark'] .card,
-[data-theme='dark'] .row {
-  --accent: var(--accent-dark);
-  --tint: color-mix(in srgb, var(--accent-dark) 16%, transparent);
+[data-theme='dark'] .appStudio {
+  --accent: #4fd1c5;
+}
+
+[data-theme='dark'] .framework {
+  --accent: #a9acf2;
+}
+
+[data-theme='dark'] .cloud {
+  --accent: #6cb2ff;
+}
+
+[data-theme='dark'] .relic {
+  --accent: #68e452;
+}
+
+/* The dark tint and bar are shades of the product's accent. */
+[data-theme='dark'] .card {
+  --tint: color-mix(in srgb, var(--accent) 16%, transparent);
   --bar: linear-gradient(
     to right,
-    color-mix(in srgb, var(--accent-dark) 35%, transparent),
-    var(--accent-dark)
+    color-mix(in srgb, var(--accent) 35%, transparent),
+    var(--accent)
   );
 }
 

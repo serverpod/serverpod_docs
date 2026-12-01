@@ -113,9 +113,7 @@ function RelicIcon() {
   );
 }
 
-// One entry per product. `accent` colors the icon and links, `tint` is the
-// icon background, and `bar` is the gradient strip along the top of the card.
-// The dark theme uses `accentDark` and derives the tint and bar from it.
+// One entry per product. `className` sets the product's colors.
 const PRODUCTS = [
   {
     name: 'App Studio',
@@ -125,10 +123,7 @@ const PRODUCTS = [
     questionLink: 'Start with App Studio',
     href: APP_STUDIO_URL,
     Icon: AppStudioIcon,
-    accent: '#007f8d',
-    accentDark: '#4fd1c5',
-    tint: '#e3f6f7',
-    bar: 'linear-gradient(to right, #5affe6, #007f8d)',
+    className: styles.appStudio,
   },
   {
     name: 'Serverpod Framework',
@@ -139,10 +134,7 @@ const PRODUCTS = [
     questionLink: 'Build with Serverpod Framework',
     href: FRAMEWORK_URL,
     Icon: FrameworkIcon,
-    accent: '#3c3f8a',
-    accentDark: '#a9acf2',
-    tint: '#e9e9f7',
-    bar: 'linear-gradient(to right, #232a6c, #5251a1)',
+    className: styles.framework,
   },
   {
     name: 'Serverpod Cloud',
@@ -153,10 +145,7 @@ const PRODUCTS = [
     questionLink: 'Deploy with Serverpod Cloud',
     href: CLOUD_URL,
     Icon: CloudIcon,
-    accent: '#1973d6',
-    accentDark: '#6cb2ff',
-    tint: '#e6f0fc',
-    bar: 'linear-gradient(to right, #bae6fd, #1973d6)',
+    className: styles.cloud,
   },
   {
     name: 'Relic',
@@ -167,21 +156,9 @@ const PRODUCTS = [
     questionLink: 'Start with Relic',
     href: RELIC_URL,
     Icon: RelicIcon,
-    accent: '#147a34',
-    accentDark: '#68e452',
-    tint: '#e7f8e6',
-    bar: 'linear-gradient(to right, #24b24b, #68e452)',
+    className: styles.relic,
   },
 ];
-
-function productStyle({ accent, accentDark, tint, bar }) {
-  return {
-    '--accent-light': accent,
-    '--accent-dark': accentDark,
-    '--tint-light': tint,
-    '--bar-light': bar,
-  };
-}
 
 // Opens the Algolia search modal by clicking the navbar search button, which
 // owns the modal. The theme exposes no API to open it from another component.
@@ -285,8 +262,7 @@ function ProductCards() {
           key={product.name}
           to={product.href}
           target="_self"
-          className={styles.card}
-          style={productStyle(product)}
+          className={`${styles.card} ${product.className}`}
         >
           <span aria-hidden="true" className={styles.cardBar} />
           <span className={styles.cardIcon}>
@@ -311,8 +287,7 @@ function StartingPoints() {
             key={product.name}
             to={product.href}
             target="_self"
-            className={styles.row}
-            style={productStyle(product)}
+            className={`${styles.row} ${product.className}`}
           >
             <span className={styles.rowQuestion}>{product.question}</span>
             <span className={styles.rowLink}>
