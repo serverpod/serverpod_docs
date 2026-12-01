@@ -10,10 +10,8 @@ import {
 } from '@docusaurus/theme-common';
 import Layout from '@theme/Layout';
 import {
-  CARD_HEIGHT,
-  CARD_WIDTH,
-  cardId,
-  cardPath,
+  cardMetaTags,
+  openGraphImageForDoc,
 } from '@site/plugins/open-graph-images/shared';
 import {
   APP_STUDIO_URL,
@@ -340,23 +338,19 @@ function Help() {
 
 export default function LandingPage() {
   useHiddenKapaButton();
-  const socialCard = cardPath(
-    cardId({
-      title: LANDING_TITLE,
-      description: LANDING_DESCRIPTION,
-      renderFingerprint: __SERVERPOD_OG_RENDER_FINGERPRINT__,
-    })
-  );
+  const { image } = openGraphImageForDoc({
+    title: LANDING_TITLE,
+    description: LANDING_DESCRIPTION,
+    renderFingerprint: __SERVERPOD_OG_RENDER_FINGERPRINT__,
+  });
 
   return (
     <HtmlClassNameProvider className="landing-page">
       <Layout title="Documentation" description={LANDING_DESCRIPTION}>
-        <PageMetadata image={socialCard}>
-          <meta property="og:image:width" content={String(CARD_WIDTH)} />
-          <meta property="og:image:height" content={String(CARD_HEIGHT)} />
-          <meta property="og:image:type" content="image/jpeg" />
-          <meta property="og:image:alt" content={LANDING_TITLE} />
-          <meta name="twitter:image:alt" content={LANDING_TITLE} />
+        <PageMetadata image={image}>
+          {cardMetaTags(LANDING_TITLE).map((tag) => (
+            <meta key={tag.property ?? tag.name} {...tag} />
+          ))}
         </PageMetadata>
         <Head>
           <link
