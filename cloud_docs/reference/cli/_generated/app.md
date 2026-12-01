@@ -12,7 +12,8 @@ Available subcommands:
   cancel      Request cancellation of the active builds of an app upload.
   doctor      Check whether the Flutter app is set up to be published: its Flutter version, the
               setup of each platform in the console, app identifiers, Android release signing, iOS
-              export compliance, and app icons. Exits with an error status when a check fails.
+              export compliance and privacy descriptions, and app icons. Exits with an error status
+              when a check fails.
   list        List recent app publishes, newest first.
   log         Show the build log of an app upload for one platform. By default, watch for step logs
               until the build ends. Use --no-watch to print the available logs and exit.
@@ -90,8 +91,8 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 
 ```console
 Check whether the Flutter app is set up to be published: its Flutter version, the setup of each
-platform in the console, app identifiers, Android release signing, iOS export compliance, and app
-icons. Exits with an error status when a check fails.
+platform in the console, app identifiers, Android release signing, iOS export compliance and privacy
+descriptions, and app icons. Exits with an error status when a check fails.
 
 Usage: scloud app doctor [arguments]
 -h, --help                         Print this usage information.
@@ -174,6 +175,8 @@ Usage: scloud app publish [arguments]
                                       (defaults to on)
     --show-files                      Display the file tree that will be uploaded.
     --wet-run                         Prepare the app archive without uploading or starting builds.
+    --force                           Publish even when a check of the app fails, such as a missing
+                                      iOS privacy description.
 -o, --output                          Save the app archive to a path ending in .zip.
 
 Run "scloud help" to see global options.
@@ -204,6 +207,10 @@ Examples
   Publish a Flutter app in a specific directory
 
     $ scloud app publish --app-dir my_project_flutter
+
+  Publish the app even though a check of the app fails
+
+    $ scloud app publish --force
 
 
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/app
