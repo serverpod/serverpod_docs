@@ -690,6 +690,8 @@ html.landing-page .navbar {
 html.landing-page .footer {
   --ifm-footer-background-color: var(--ifm-background-color);
   --ifm-footer-color: var(--landing-muted);
+  --ifm-footer-link-color: var(--landing-muted);
+  --ifm-footer-title-color: var(--landing-ink);
   border-top: 1px solid var(--landing-line);
 }
 
