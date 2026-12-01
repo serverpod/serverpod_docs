@@ -40,7 +40,8 @@
   margin: 0;
   font-family: var(--landing-display-font);
   font-weight: 900;
-  font-size: 58px;
+  /* Capped by the screen width, so "documentation" always fits on one line. */
+  font-size: min(3.625rem, 11.5vw);
   line-height: 1.1;
   letter-spacing: -0.01em;
   color: var(--landing-ink);
@@ -55,7 +56,7 @@
 
 .tagline {
   margin: 0;
-  font-size: 20px;
+  font-size: 1.25rem;
   color: var(--ifm-color-content-secondary);
   text-wrap: balance;
 }
@@ -92,7 +93,7 @@
 }
 
 .searchBox {
-  height: 64px;
+  min-height: 64px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -113,7 +114,7 @@
   background: transparent;
   color: var(--landing-muted);
   font-family: inherit;
-  font-size: 17px;
+  font-size: 1.0625rem;
   text-align: left;
   cursor: text;
 }
@@ -139,7 +140,7 @@
   background: linear-gradient(135deg, #7928ca, #007cf0);
   color: #ffffff;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -151,7 +152,7 @@
   justify-content: center;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .suggestionsLabel {
@@ -189,7 +190,7 @@
   margin: 0;
   font-family: var(--landing-display-font);
   font-weight: 900;
-  font-size: 30px;
+  font-size: 1.875rem;
   line-height: 1.2;
   color: var(--landing-ink);
 }
@@ -280,14 +281,14 @@
 }
 
 .cardName {
-  font-size: 21px;
+  font-size: 1.3125rem;
   font-weight: 700;
   line-height: 1.2;
   color: var(--landing-ink);
 }
 
 .cardDescription {
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--ifm-color-content-secondary);
 }
@@ -295,7 +296,7 @@
 .cardLink {
   margin-top: auto;
   padding-top: 6px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--accent);
 }
@@ -333,12 +334,12 @@
 }
 
 .rowQuestion {
-  font-size: 18px;
+  font-size: 1.125rem;
   color: var(--ifm-color-content);
 }
 
 .rowLink {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--accent);
   white-space: nowrap;
@@ -374,7 +375,7 @@
   margin: 0;
   font-family: var(--landing-display-font);
   font-weight: 900;
-  font-size: 34px;
+  font-size: min(2.125rem, 11.5vw);
   line-height: 1.2;
   color: #ffffff;
 }
@@ -388,7 +389,7 @@
 
 .helpText {
   margin: 0;
-  font-size: 18px;
+  font-size: 1.125rem;
   color: rgba(255, 255, 255, 0.85);
 }
 
@@ -413,7 +414,7 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 600;
 }
 
@@ -503,13 +504,14 @@
  * Narrow screens
  *----------------------------------------------------------------------------*/
 
-@media (max-width: 1100px) {
+/* In `em`, so the narrow layouts also apply at large font settings. */
+@media (max-width: 68.75em) {
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .heroInner {
     padding: 64px 16px 56px;
   }
@@ -520,7 +522,7 @@
   }
 
   .title {
-    font-size: 36px;
+    font-size: min(2.25rem, 11.5vw);
   }
 
   /* Tighter search box with a shorter label, so it fits on one line. */
@@ -531,7 +533,7 @@
 
   .searchField {
     gap: 8px;
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   .searchLabelRest {
