@@ -2,7 +2,12 @@ import React, { useEffect } from 'react';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { HtmlClassNameProvider, PageMetadata } from '@docusaurus/theme-common';
+import { useHistory } from '@docusaurus/router';
+import {
+  HtmlClassNameProvider,
+  PageMetadata,
+  useSearchLinkCreator,
+} from '@docusaurus/theme-common';
 import Layout from '@theme/Layout';
 import {
   CARD_HEIGHT,
@@ -184,14 +189,22 @@ function openSearch() {
   document.querySelector('.navbar .DocSearch-Button')?.click();
 }
 
-// Opens the Kapa assistant, with the question submitted when one is given.
-// Falls back to search when the widget script has not loaded or is blocked.
-function askAi(query) {
-  if (typeof window.Kapa?.open === 'function') {
-    window.Kapa.open({ mode: 'ai', query, submit: true });
-  } else {
-    openSearch();
-  }
+// Returns a function that opens the Kapa assistant, with the question
+// submitted when one is given. When the widget script has not loaded or is
+// blocked, it falls back to search and keeps the question.
+function useAskAi() {
+  const history = useHistory();
+  const createSearchLink = useSearchLinkCreator();
+
+  return (query) => {
+    if (typeof window.Kapa?.open === 'function') {
+      window.Kapa.open({ mode: 'ai', query, submit: true });
+    } else if (query) {
+      history.push(createSearchLink(query));
+    } else {
+      openSearch();
+    }
+  };
 }
 
 // Sends a command to the Kapa widget. Commands sent before the widget script
@@ -213,6 +226,8 @@ function useHiddenKapaButton() {
 }
 
 function Hero() {
+  const askAi = useAskAi();
+
   return (
     <section className={styles.hero}>
       <div className={styles.heroInner}>
