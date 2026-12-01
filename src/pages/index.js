@@ -10,15 +10,18 @@ import {
   cardId,
   cardPath,
 } from '@site/plugins/open-graph-images/shared';
-import { LANDING_DESCRIPTION, LANDING_TITLE } from '@site/src/landing/metadata';
+import {
+  APP_STUDIO_URL,
+  CLOUD_URL,
+  FRAMEWORK_URL,
+  LANDING_DESCRIPTION,
+  LANDING_TITLE,
+  RELIC_URL,
+} from '@site/src/landing/metadata';
 import styles from './index.module.css';
 
 /* global __SERVERPOD_OG_RENDER_FINGERPRINT__ */
 
-const APP_STUDIO_URL = 'https://serverpod.dev/appstudio/quickstart';
-const FRAMEWORK_URL = '/framework';
-const CLOUD_URL = '/cloud';
-const RELIC_URL = 'https://docs.dartrelic.dev/';
 const DISCORD_URL = 'https://serverpod.dev/discord';
 const BUG_REPORT_URL = 'https://github.com/serverpod/serverpod/issues';
 

@@ -5,7 +5,14 @@ import {
 } from 'prism-react-renderer';
 import {SITE_URL, BASE_URL} from './plugins/markdown-export/urls.js';
 import {shipItAnnouncementBar} from './plugins/ship-it-banner/index.js';
-import {LANDING_TITLE, LANDING_DESCRIPTION} from './src/landing/metadata.js';
+import {
+  LANDING_TITLE,
+  LANDING_DESCRIPTION,
+  APP_STUDIO_URL,
+  FRAMEWORK_URL,
+  CLOUD_URL,
+  RELIC_URL,
+} from './src/landing/metadata.js';
 const lightCodeTheme = themes.github;
 const darkCodeTheme = themes.dracula;
 
@@ -103,25 +110,25 @@ const config = {
             className: 'navbar-docs-only',
           },
           {
-            href: 'https://serverpod.dev/appstudio/quickstart',
+            href: APP_STUDIO_URL,
             label: 'App Studio',
             position: 'right',
             className: 'navbar-landing-only',
           },
           {
-            to: '/framework',
+            to: FRAMEWORK_URL,
             label: 'Serverpod Framework',
             position: 'right',
             className: 'navbar-landing-only',
           },
           {
-            to: '/cloud',
+            to: CLOUD_URL,
             label: 'Serverpod Cloud',
             position: 'right',
             className: 'navbar-landing-only',
           },
           {
-            href: 'https://docs.dartrelic.dev/',
+            href: RELIC_URL,
             label: 'Relic',
             position: 'right',
             className: 'navbar-landing-only',
