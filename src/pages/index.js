@@ -48,15 +48,6 @@ function iconProps(size) {
   };
 }
 
-function SearchIcon() {
-  return (
-    <svg {...iconProps(22)}>
-      <circle cx="11" cy="11" r="8" />
-      <path d="m21 21-4.3-4.3" />
-    </svg>
-  );
-}
-
 function SparkleIcon() {
   return (
     <svg {...iconProps(16)}>
@@ -164,20 +155,25 @@ function openSearch() {
   document.querySelector('.navbar .DocSearch-Button')?.click();
 }
 
-// Returns a function that opens the Kapa assistant, with the question
-// submitted when one is given. When the widget script has not loaded or is
-// blocked, it falls back to search and keeps the question.
+// Returns a function that opens the Kapa assistant. A question, when given,
+// is submitted as a new conversation: the widget has no reset command, so it
+// is remounted to clear the previous one. When the widget script has not
+// loaded or is blocked, it falls back to search and keeps the question.
 function useAskAi() {
   const history = useHistory();
   const createSearchLink = useSearchLinkCreator();
 
   return (query) => {
-    if (typeof window.Kapa?.open === 'function') {
-      window.Kapa.open({ mode: 'ai', query, submit: true });
+    if (typeof window.Kapa?.open !== 'function') {
+      if (query) history.push(createSearchLink(query));
+      else openSearch();
     } else if (query) {
-      history.push(createSearchLink(query));
+      window.Kapa.unmount();
+      window.Kapa.render({
+        onRender: () => window.Kapa.open({ mode: 'ai', query, submit: true }),
+      });
     } else {
-      openSearch();
+      window.Kapa.open({ mode: 'ai' });
     }
   };
 }
@@ -203,6 +199,13 @@ function useHiddenKapaButton() {
 function Hero() {
   const askAi = useAskAi();
 
+  // Sends the typed question to the assistant and empties the box.
+  const submit = (event) => {
+    event.preventDefault();
+    askAi(new FormData(event.currentTarget).get('question').trim() || undefined);
+    event.currentTarget.reset();
+  };
+
   return (
     <section className={styles.hero}>
       <div className={styles.heroInner}>
@@ -212,27 +215,20 @@ function Hero() {
         </h1>
         <p className={styles.tagline}>Build and deploy your full-stack app</p>
         <div className={styles.searchFrame}>
-          <div className={styles.searchBox} role="search">
-            <button
-              type="button"
-              className={styles.searchField}
-              onClick={openSearch}
-            >
-              <SearchIcon />
-              <span>
-                Search the docs
-                <span className={styles.searchLabelRest}> and ask a question</span>
-              </span>
-            </button>
-            <button
-              type="button"
-              className={styles.askAi}
-              onClick={() => askAi()}
-            >
+          <form className={styles.searchBox} role="search" onSubmit={submit}>
+            <label className={styles.searchField}>
+              <input
+                name="question"
+                placeholder="Ask a question"
+                aria-label="Ask a question about Serverpod"
+                autoComplete="off"
+              />
+            </label>
+            <button type="submit" className={styles.askAi}>
               <SparkleIcon />
               Ask AI
             </button>
-          </div>
+          </form>
         </div>
         <div className={styles.suggestions}>
           <span className={styles.suggestionsLabel}>Try asking:</span>

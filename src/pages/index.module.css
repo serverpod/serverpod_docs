@@ -92,6 +92,12 @@
   }
 }
 
+/* While the reader types, the frame turns one solid colour to show focus. */
+.searchFrame:has(input:focus) {
+  background: var(--ifm-color-primary);
+  animation: none;
+}
+
 .searchBox {
   min-height: 64px;
   display: flex;
@@ -107,26 +113,25 @@
   min-width: 0;
   align-self: stretch;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--landing-muted);
-  font-family: inherit;
   font-size: 1.0625rem;
-  text-align: left;
   cursor: text;
 }
 
-.searchField svg {
-  flex: none;
+.searchField input {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ifm-color-content);
+  font: inherit;
 }
 
-.searchField span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.searchField input::placeholder {
+  color: var(--landing-muted);
+  opacity: 1;
 }
 
 .askAi {
@@ -526,19 +531,13 @@
     font-size: min(2.25rem, 11.5vw);
   }
 
-  /* Tighter search box with a shorter label, so it fits on one line. */
   .searchBox {
     gap: 8px;
     padding-left: 14px;
   }
 
   .searchField {
-    gap: 8px;
     font-size: 1rem;
-  }
-
-  .searchLabelRest {
-    display: none;
   }
 
   /* "Try asking:" sits on its own line above the questions. */
