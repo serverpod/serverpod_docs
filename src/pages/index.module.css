@@ -56,7 +56,7 @@
 .tagline {
   margin: 0;
   font-size: 20px;
-  color: var(--landing-body);
+  color: var(--ifm-color-content-secondary);
   text-wrap: balance;
 }
 
@@ -97,7 +97,7 @@
   align-items: center;
   gap: 12px;
   padding: 0 8px 0 20px;
-  background: var(--landing-surface);
+  background: var(--ifm-background-surface-color);
   border-radius: 10px;
 }
 
@@ -160,16 +160,16 @@
 
 .chip {
   padding: 7px 14px;
-  border: 1px solid #d6dcec;
+  border: 1px solid var(--landing-line-strong);
   border-radius: 999px;
-  background: var(--landing-surface);
-  color: #374151;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-content);
   font: inherit;
   cursor: pointer;
 }
 
 .chip:hover {
-  border-color: #9aa6c9;
+  border-color: var(--landing-muted);
 }
 
 /*------------------------------------------------------------------------------
@@ -238,7 +238,7 @@
   flex-direction: column;
   gap: 14px;
   padding: 30px 28px 28px;
-  background: var(--landing-surface);
+  background: var(--ifm-background-surface-color);
   border: 1px solid var(--landing-line);
   border-radius: 16px;
   box-shadow: 0 6px 20px -10px rgba(12, 16, 67, 0.2);
@@ -289,7 +289,7 @@
 .cardDescription {
   font-size: 15px;
   line-height: 1.55;
-  color: var(--landing-body);
+  color: var(--ifm-color-content-secondary);
 }
 
 .cardLink {
@@ -311,7 +311,7 @@
 .rows {
   border: 1px solid var(--landing-line);
   border-radius: 16px;
-  background: var(--landing-surface);
+  background: var(--ifm-background-surface-color);
 }
 
 .row:first-child {
@@ -324,7 +324,7 @@
   justify-content: space-between;
   gap: 24px;
   padding: 22px 28px;
-  border-bottom: 1px solid #eef0f4;
+  border-bottom: 1px solid var(--landing-line);
 }
 
 .row:last-child {
@@ -334,7 +334,7 @@
 
 .rowQuestion {
   font-size: 18px;
-  color: var(--landing-text);
+  color: var(--ifm-color-content);
 }
 
 .rowLink {
@@ -460,15 +460,6 @@
   background-image: linear-gradient(to right, #5aa2ff, #b98af5);
 }
 
-[data-theme='dark'] .chip {
-  border-color: var(--landing-line-strong);
-  color: var(--landing-text);
-}
-
-[data-theme='dark'] .chip:hover {
-  border-color: var(--landing-muted);
-}
-
 [data-theme='dark'] .appStudio {
   --accent: #4fd1c5;
 }
@@ -502,10 +493,6 @@
 [data-theme='dark'] .card:hover,
 [data-theme='dark'] .card:focus-visible {
   box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.8);
-}
-
-[data-theme='dark'] .row {
-  border-bottom-color: var(--landing-line);
 }
 
 [data-theme='dark'] .help {

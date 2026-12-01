@@ -658,12 +658,9 @@ html.landing-page .menu__list-item:has(.navbar-docs-only) {
 /* Navbar height and colors, shared by the rules below and the page styles. */
 html.landing-page {
   --landing-ink: #0c1043;
-  --landing-text: #111827;
-  --landing-body: #4b5563;
   --landing-muted: #6b7280;
   --landing-line: #e5e7eb;
   --landing-line-strong: #d1d5db;
-  --landing-surface: #ffffff;
   --landing-surface-subtle: #f7f8fc;
   --landing-navbar-line: rgba(0, 0, 0, 0.05);
 
@@ -673,21 +670,18 @@ html.landing-page {
 /* Dark values follow the docs' dark theme. */
 html.landing-page[data-theme='dark'] {
   --landing-ink: #f3f5fb;
-  --landing-text: var(--ifm-color-content);
-  --landing-body: var(--ifm-color-content-secondary);
   --landing-muted: #9aa3b5;
   --landing-line: rgba(255, 255, 255, 0.12);
   --landing-line-strong: rgba(255, 255, 255, 0.24);
-  --landing-surface: #242526;
   --landing-surface-subtle: #2d2e31;
   --landing-navbar-line: rgba(255, 255, 255, 0.05);
 }
 
 html.landing-page .navbar {
-  --ifm-navbar-background-color: var(--landing-surface);
-  --ifm-navbar-link-color: var(--landing-body);
+  --ifm-navbar-background-color: var(--ifm-background-surface-color);
+  --ifm-navbar-link-color: var(--ifm-color-content-secondary);
   --ifm-navbar-link-hover-color: var(--landing-ink);
-  --ifm-menu-color: var(--landing-body);
+  --ifm-menu-color: var(--ifm-color-content-secondary);
   --ifm-menu-color-active: var(--landing-ink);
   border-bottom: 1px solid var(--landing-navbar-line);
   box-shadow: none;
@@ -737,7 +731,7 @@ html.landing-page .navbar .DocSearch-Button-Placeholder {
 }
 
 html.landing-page .navbar .DocSearch-Button-Key {
-  background: var(--landing-surface);
+  background: var(--ifm-background-surface-color);
   border: 1px solid var(--landing-line);
   color: var(--landing-muted);
 }
