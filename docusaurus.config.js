@@ -112,6 +112,7 @@ const config = {
           {
             href: APP_STUDIO_URL,
             label: 'App Studio',
+            target: '_self',
             position: 'right',
             className: 'navbar-landing-only',
           },
@@ -130,6 +131,7 @@ const config = {
           {
             href: RELIC_URL,
             label: 'Relic',
+            target: '_self',
             position: 'right',
             className: 'navbar-landing-only',
           },
