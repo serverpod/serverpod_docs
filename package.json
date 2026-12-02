@@ -56,7 +56,7 @@
     "cheerio": "1.2.0",
     "docusaurus-plugin-snipsync": "^1.0.0",
     "fontkit": "3.0.0",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "snipsync": "^1.14.0"
   }
 }
