@@ -8,7 +8,7 @@ The bridge drives a running session, so start one with `serverpod start` before 
 
 ## Set up your editor
 
-The `serverpod create` command writes the MCP configuration for the editors you select, so a new project needs no manual setup. Run `serverpod create .` in an existing project to add the same files.
+The `serverpod create` command writes the MCP configuration for the editors you select, so a new project needs no manual setup. For an existing project, register the servers by hand as described in [Register the MCP servers](../../../upgrading/upgrade-to-four#register-the-mcp-servers). Don't run `serverpod create .` there, because it overwrites your server and config files.
 
 | Editor | File |
 | --- | --- |
