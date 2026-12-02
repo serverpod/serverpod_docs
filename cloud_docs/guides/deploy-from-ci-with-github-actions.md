@@ -42,8 +42,10 @@ jobs:
       - name: Setup Flutter SDK
         uses: subosito/flutter-action@v2
 
-      - name: Activate serverpod command
-        run: dart pub global activate serverpod_cli
+      - name: Install Serverpod CLI
+        run: |
+          dart install serverpod_cli
+          echo "${XDG_STATE_HOME:-$HOME/.local/state}/Dart/install/bin" >> "$GITHUB_PATH"
 
       - uses: serverpod/serverpod_cloud_deploy@v1
         with:
@@ -54,7 +56,7 @@ What each step does:
 
 - The `actions/checkout@v4` step clones the repository into the runner.
 - The `subosito/flutter-action@v2` step installs the Flutter SDK, which also provides Dart. The deploy action needs Dart to install the Serverpod Cloud CLI.
-- The `dart pub global activate serverpod_cli` step puts the Serverpod CLI on the runner so any pre-deploy hooks (for example, `serverpod generate`) can run.
+- The **Install Serverpod CLI** step installs the Serverpod CLI and adds it to the runner's `PATH`, so any pre-deploy hooks (for example, `serverpod generate`) can run. The `dart install` command puts the CLI in a folder that isn't on the `PATH` of a GitHub runner.
 - The `serverpod/serverpod_cloud_deploy@v1` step installs the Serverpod Cloud CLI as `scloud`, reads your `scloud.yaml`, and runs `scloud deploy` against your project using the token.
 
 ## Push to trigger the workflow
@@ -95,11 +97,15 @@ jobs:
       - name: Setup Flutter SDK
         uses: subosito/flutter-action@v2
 
+      - name: Install Serverpod CLI
+        run: |
+          dart install serverpod_cli
+          echo "${XDG_STATE_HOME:-$HOME/.local/state}/Dart/install/bin" >> "$GITHUB_PATH"
+
       - name: Generate Serverpod code
         working-directory: ${{ env.SERVER_DIR }}
         run: |
           dart pub get
-          dart pub global activate serverpod_cli
           serverpod generate
 
       - uses: serverpod/serverpod_cloud_deploy@v1

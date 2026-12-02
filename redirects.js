@@ -34,6 +34,15 @@ module.exports = [{
     to: '/get-started/creating-endpoints',
   },
   {
+    // Removed in version 2.5.0
+    from: ['/get-started-with-mini'],
+    to: '/tutorials/real-time-communication',
+  },
+  {
+    from: ['/get-started/creating-project'],
+    to: '/quickstart',
+  },
+  {
     // Moved when scheduling was reorganized from a single page to a directory
     from: ['/concepts/scheduling', '/concepts/scheduling/setup'],
     to: '/concepts/scheduling/overview',

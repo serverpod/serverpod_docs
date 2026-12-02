@@ -79,6 +79,18 @@ function redirectPairs(siteConfig) {
   return pairs;
 }
 
+// Mirrors the HTML version banner, placed after the H1 and canonical URL
+// lines that verify_markdown_export.js expects at the top of every page.
+function withVersionNotice(markdown, banner, latestLabel, latestUrl) {
+  const latest = `see the [latest version (${latestLabel})](${latestUrl})`;
+  const notice =
+    banner.kind === 'unreleased'
+      ? `This is unreleased documentation for Serverpod ${banner.label} version. For up-to-date documentation, ${latest}.`
+      : `This is documentation for Serverpod ${banner.label}, which is no longer actively maintained. For up-to-date documentation, ${latest}.`;
+  const lines = markdown.split('\n');
+  return [...lines.slice(0, 4), notice, '', ...lines.slice(4)].join('\n');
+}
+
 // Per-source flatten cache, keyed by mtime, so a dev reload (which re-runs
 // allContentLoaded for every content edit) only re-flattens changed files.
 // Pages that inline partials are always re-flattened: their output depends
@@ -135,6 +147,11 @@ module.exports = function markdownExportPlugin(context) {
       const docs = [];
       const sourceToPermalink = new Map();
       const permalinks = new Set();
+      const stableById = new Map(
+        frameworkStable.docs.map((d) => [d.id, normalizePermalink(d.permalink)])
+      );
+      const stableIntro =
+        stableById.get('index') || normalizePermalink(frameworkStable.path) || '/';
       for (const [instanceId, content] of Object.entries(instances)) {
         for (const version of content.loadedVersions) {
           const render =
@@ -148,8 +165,10 @@ module.exports = function markdownExportPlugin(context) {
               aliasedSitePathToRelativePath(doc.source)
             );
             const permalink = normalizePermalink(doc.permalink);
+            const banner = instanceId === 'default' ? version.banner : null;
             docs.push({
               descriptor: { id: doc.id, title: doc.title, permalink },
+              banner: banner && { kind: banner, label: version.label, id: doc.id },
               sourcePath,
               render,
             });
@@ -158,6 +177,8 @@ module.exports = function markdownExportPlugin(context) {
           }
         }
       }
+
+      const latestUrl = (id) => mdUrl(stableById.get(id) || stableIntro);
 
       // The llms files only need the rendered markdown of current stable and
       // Cloud pages; everything else streams straight to disk.
@@ -189,12 +210,15 @@ module.exports = function markdownExportPlugin(context) {
         if (!entry.render) {
           continue;
         }
-        const { title, markdown } = await flattenWithCache(
+        const { title, markdown: flattened } = await flattenWithCache(
           entry.descriptor,
           entry.sourcePath,
           shared
         );
         const permalink = entry.descriptor.permalink;
+        const markdown = entry.banner
+          ? withVersionNotice(flattened, entry.banner, frameworkStable.label, latestUrl(entry.banner.id))
+          : flattened;
         if (llmsPermalinks.has(permalink)) {
           rendered.set(permalink, markdown);
           titles.set(permalink, title);
