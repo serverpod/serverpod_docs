@@ -138,6 +138,30 @@ The first `serverpod create` screen preselects no editors, so pick the ones you 
 
 The workspace `.gitignore` excludes these files for every editor except OpenCode, so Git picks up `opencode.json` and `.opencode/` unless you add them to `.gitignore`.
 
+## Remove the example code
+
+Every new project includes a greeting example that consists of a model, an endpoint, a test, and a Flutter screen. The greeting endpoint doesn't require sign-in, so anyone who can reach your server can call it. Remove the example before you deploy.
+
+1. Write a [test](../testing/get-started) for one of your endpoints. The generated `.github/workflows/tests.yml` workflow runs `dart test` in your server package, and it fails with `No tests were found.` once the example's test is gone and no other test exists.
+
+2. In your server package, delete the example's model, endpoint, and test:
+
+   - `lib/src/greetings/`
+   - `test/integration/greeting_endpoint_test.dart`
+
+3. If your project has a Flutter app, replace `GreetingsScreen` in `MyHomePage` with your own screen and remove its import from `lib/main.dart`. If one of your screens uses the `ResultDisplay` widget from `greetings_screen.dart`, move the widget into its own file and import that file instead. Then delete `lib/screens/greetings_screen.dart`.
+
+4. From your server directory, regenerate the code and run your tests:
+
+   ```bash
+   serverpod generate
+   dart test
+   ```
+
+### Remove the default web page
+
+Projects created with the website option also serve a default page titled **Built with Serverpod** at `/`. To remove it, delete the two `RootRoute` lines and the `src/web/routes/root.dart` import from `lib/server.dart`, then delete `lib/src/web/routes/root.dart`. To serve your own page there instead, see [Server-side HTML](../web-server/server-side-html).
+
 ## Related
 
 - [How it works](../../how-it-works): the guided tour of building with Serverpod.
