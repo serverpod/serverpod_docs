@@ -89,8 +89,8 @@ const config = {
             target: '_self',
             position: 'right',
           },
-          // `doc` items are highlighted on every page of their docs, and
-          // keep the reader in the Framework version they are reading.
+          // `doc` items are highlighted on every page of their docs. Outside
+          // the Framework docs, the Framework link opens the latest version.
           {
             type: 'doc',
             docId: 'index',
