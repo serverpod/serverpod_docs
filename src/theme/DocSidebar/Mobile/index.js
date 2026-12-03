@@ -2,6 +2,10 @@
  * Copy of the Docusaurus 3.10 mobile docs sidebar, with the Framework version
  * picker added above the list. The original builds its menu in an inner
  * component, so it cannot be wrapped.
+ *
+ * When upgrading Docusaurus, compare this file with
+ * @docusaurus/theme-classic/lib/theme/DocSidebar/Mobile/index.js and copy
+ * over any changes.
  */
 import React from 'react';
 import clsx from 'clsx';

@@ -185,6 +185,10 @@ samp {
   text-decoration: none;
 }
 
+.navbar-docs-label:hover {
+  color: var(--ifm-color-primary);
+}
+
 /* On narrow screens it shows in the mobile menu only, not in the top bar. */
 @media (max-width: 996px) {
   .navbar__inner .navbar-docs-label {
@@ -253,6 +257,14 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   /* Infima default gap toggle → brand is 0.5rem */
   .navbar__toggle {
     margin-right: 1rem !important;
+  }
+
+  /*
+   * Infima pulls "Back to main menu" up against the menu header, as a tinted
+   * bar. Here it has no background, so it keeps the menu's own top padding.
+   */
+  .navbar-sidebar__back {
+    top: 0;
   }
 }
 
