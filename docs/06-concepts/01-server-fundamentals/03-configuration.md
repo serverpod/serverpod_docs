@@ -185,7 +185,7 @@ The following table shows the built-in secrets that Serverpod uses for its core 
 | Environment variable             | Passwords file | Default | Description                                                          |
 | -------------------------------- | -------------- | ------- | -------------------------------------------------------------------- |
 | SERVERPOD_PASSWORD_database      | database       | -       | The password for the database.                                        |
-| SERVERPOD_PASSWORD_serviceSecret | serviceSecret  | -       | The token used to connect with Insights. Must be at least 20 characters. |
+| SERVERPOD_PASSWORD_serviceSecret | serviceSecret  | -       | The token used to connect with Insights. Must be longer than 20 characters. |
 | SERVERPOD_PASSWORD_healthCheckSecrets | healthCheckSecrets | - | Comma-separated secrets that unlock the body of the [health probes](../operations/health-checks#response-format). Each must be longer than 20 characters. |
 | SERVERPOD_PASSWORD_redis         | redis          | -       | The password for the Redis server.                                    |
 

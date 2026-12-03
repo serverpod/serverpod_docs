@@ -45,7 +45,9 @@ The secret is either the `serviceSecret` or one of the `healthCheckSecrets` from
 curl -H "Authorization: Bearer monitoring:$HEALTH_CHECK_SECRET" http://localhost:8080/readyz
 ```
 
-Give monitoring tools one of the `healthCheckSecrets` rather than the `serviceSecret`, since it unlocks only this body and not Insights. `healthCheckSecrets` is a comma-separated list, so you can rotate a secret without a gap: add the new one, switch your tools over, then remove the old one. Each secret must be longer than 20 characters, and a shorter one is ignored with a warning at startup.
+Give monitoring tools one of the `healthCheckSecrets` rather than the `serviceSecret`, since it unlocks only this body and not Insights. `healthCheckSecrets` is a comma-separated list, so you can rotate a secret without a gap. Add the new one, switch your tools over, then remove the old one. Each secret must be longer than 20 characters, and a shorter one is ignored with a warning at startup.
+
+With a valid secret, the body looks like this:
 
 ```json
 {
