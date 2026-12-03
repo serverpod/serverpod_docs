@@ -127,23 +127,20 @@ The `StreamBuilder` cancels its subscription when the widget is removed, which s
 ## Sync tables with the server
 
 :::warning
-Offline sync is experimental. The `serverpod_offline_sync` module is still in development and not yet ready for production use.
+Offline sync is experimental. The `serverpod_offline_sync` module is in development and isn't ready for production use.
 :::
 
 A table with `database: sync` behaves like `database: all` and is additionally kept in sync between the device and the server by the `serverpod_offline_sync` module. Changes made while offline are merged on the next sync. The module tracks every operation and resolves conflicts itself, so your code never intervenes.
 
-Enable the experimental feature and register the module in `config/generator.yaml` (or pass `--experimental-features databaseSync` on the command line):
+Register the module in `config/generator.yaml`:
 
 ```yaml
 modules:
   serverpod_offline_sync:
     nickname: offline_sync
-
-experimental_features:
-  databaseSync: true
 ```
 
-Add `serverpod_offline_sync_server` to the server package and `serverpod_offline_sync_client` to the client package. Then mark the model. Sync tables need a UUID primary key. Serverpod adds a `spaceId` field for you, which links each row to the space that owns it: the user's personal space or a shared space.
+Add `serverpod_offline_sync_server` to the server package and `serverpod_offline_sync_client` to the client package. Then mark the model. Sync tables need a UUID primary key. Serverpod adds a `spaceId` field for you, which links each row to the space that owns it, either the user's personal space or a shared space.
 
 ```yaml
 class: Person
