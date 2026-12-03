@@ -5,7 +5,6 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { useHistory } from '@docusaurus/router';
 import {
-  HtmlClassNameProvider,
   PageMetadata,
   useSearchLinkCreator,
 } from '@docusaurus/theme-common';
@@ -340,28 +339,26 @@ export default function LandingPage() {
   });
 
   return (
-    <HtmlClassNameProvider className="landing-page">
-      <Layout title="Documentation" description={LANDING_DESCRIPTION}>
-        <PageMetadata image={image}>
-          {cardMetaTags(LANDING_TITLE).map((tag) => (
-            <meta key={tag.property ?? tag.name} {...tag} />
-          ))}
-        </PageMetadata>
-        <Head>
-          <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap"
-          />
-        </Head>
-        <main className={styles.page}>
-          <Hero />
-          <div className={styles.main}>
-            <ProductCards />
-            <StartingPoints />
-            <Help />
-          </div>
-        </main>
-      </Layout>
-    </HtmlClassNameProvider>
+    <Layout title="Documentation" description={LANDING_DESCRIPTION}>
+      <PageMetadata image={image}>
+        {cardMetaTags(LANDING_TITLE).map((tag) => (
+          <meta key={tag.property ?? tag.name} {...tag} />
+        ))}
+      </PageMetadata>
+      <Head>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap"
+        />
+      </Head>
+      <main className={styles.page}>
+        <Hero />
+        <div className={styles.main}>
+          <ProductCards />
+          <StartingPoints />
+          <Help />
+        </div>
+      </main>
+    </Layout>
   );
 }

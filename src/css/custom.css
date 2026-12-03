@@ -59,10 +59,20 @@
   );
 
   /* Navbar */
-  --ifm-navbar-height: 3.25rem;
+  --ifm-navbar-height: 4rem;
   --ifm-navbar-item-padding-vertical: 0.2rem;
   --ifm-navbar-item-padding-horizontal: 0.65rem;
-  --ifm-navbar-background-color: #f7f7fb;
+  --ifm-navbar-background-color: var(--ifm-background-surface-color);
+  --ifm-navbar-link-color: var(--ifm-color-content-secondary);
+  --ifm-navbar-link-hover-color: var(--docs-ink);
+
+  /* Text and border colors shared by the navbar, footer, and landing page. */
+  --docs-ink: #0c1043;
+  --docs-muted: #6b7280;
+  --docs-line: #e5e7eb;
+  --docs-line-strong: #d1d5db;
+  --docs-surface-subtle: #f7f8fc;
+  --docs-navbar-line: rgba(0, 0, 0, 0.05);
 
   /* Sidebar (left nav) */
   --ifm-menu-color: #5b6474;
@@ -94,7 +104,16 @@
   --ifm-menu-color-active: #99c0ff;
   --ifm-menu-color-background-active: transparent;
   --ifm-menu-color-background-hover: transparent;
-  --ifm-navbar-background-color: #242526;
+
+  /* Muted like the light theme, so the current product stands out. */
+  --ifm-navbar-link-color: #b8bfce;
+
+  --docs-ink: #f3f5fb;
+  --docs-muted: #9aa3b5;
+  --docs-line: rgba(255, 255, 255, 0.12);
+  --docs-line-strong: rgba(255, 255, 255, 0.24);
+  --docs-surface-subtle: #2d2e31;
+  --docs-navbar-line: rgba(255, 255, 255, 0.05);
 }
 
 /*------------------------------------------------------------------------------
@@ -117,6 +136,11 @@ samp {
  * Navbar
  *----------------------------------------------------------------------------*/
 
+.navbar {
+  border-bottom: 1px solid var(--docs-navbar-line);
+  box-shadow: none;
+}
+
 .navbar__search-input {
   font-size: 0.875rem;
   height: 1.75rem;
@@ -130,7 +154,7 @@ samp {
  * and collide with DocSearch’s absolutely positioned search (≤996px).
  */
 .navbar__link {
-  font-size: 0.875rem !important;
+  font-size: 0.9375rem !important;
   line-height: 1.3 !important;
   font-weight: 500 !important;
 }
@@ -143,24 +167,53 @@ samp {
   }
 }
 
-.navbar__link--active {
+/* The product whose docs are open. */
+.navbar__link--active,
+.navbar__link--active:hover {
+  color: var(--ifm-color-primary);
   font-weight: 500 !important;
 }
 
-.serverpod-nav-icon-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+/* "Docs" link beside the logo: src/theme/Navbar/Logo. */
+.navbar-docs-label,
+.navbar-docs-label:hover {
+  margin-left: -0.25rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--docs-line-strong);
+  color: var(--docs-ink);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
 }
 
-.serverpod-nav-text {
-  display: inline-block;
+/* On narrow screens it shows in the mobile menu only, not in the top bar. */
+@media (max-width: 996px) {
+  .navbar__inner .navbar-docs-label {
+    display: none;
+  }
 }
 
-.navbar__link svg.serverpod-nav-icon {
-  width: 1rem !important;
-  height: 1rem !important;
-  flex: 0 0 1rem;
+.navbar .DocSearch-Button {
+  border: 1px solid var(--docs-line);
+  background: var(--docs-surface-subtle);
+  color: var(--docs-muted);
+}
+
+.navbar .DocSearch-Button .DocSearch-Search-Icon,
+.navbar .DocSearch-Button-Placeholder {
+  color: var(--docs-muted);
+}
+
+.navbar .DocSearch-Button-Key {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--docs-line);
+  color: var(--docs-muted);
+}
+
+@media (min-width: 1100px) {
+  .navbar .DocSearch-Button {
+    width: 220px;
+  }
 }
 
 /* Hide “opens in new tab” icon in navbar (stable attribute selectors; class is CSS-module hashed) */
@@ -170,6 +223,11 @@ a.navbar__link svg[aria-label*="opens in new tab"] {
 
 a.navbar__link svg use[href="#theme-svg-external-link"] {
   display: none !important;
+}
+
+/* Same for the product links in the mobile menu. */
+.navbar-sidebar .menu__link svg {
+  display: none;
 }
 
 /*------------------------------------------------------------------------------
@@ -196,26 +254,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   /* Infima default gap toggle → brand is 0.5rem */
   .navbar__toggle {
     margin-right: 1rem !important;
-  }
-
-  /* Hide “← Back to main menu” in the mobile drawer. */
-  .navbar-sidebar .navbar-sidebar__back {
-    display: none !important;
-  }
-}
-
-@media (max-width: 576px) {
-  /* Drop top-bar text links that do not fit; search button stays (theme config) */
-  a.navbar__link[href="https://pub.dev/documentation/serverpod/latest/"] {
-    display: none !important;
-  }
-
-  a.navbar__link[href="https://careers.serverpod.dev/"] {
-    display: none !important;
-  }
-
-  a.navbar__link[href="https://github.com/serverpod/serverpod"] {
-    display: none !important;
   }
 }
 
@@ -280,18 +318,13 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   color: var(--ifm-menu-color-active) !important;
 }
 
-.theme-doc-sidebar-menu .sidebar-mobile-product-switch {
-  display: none;
-}
-
-@media (max-width: 996px) {
-  .navbar-sidebar .theme-doc-sidebar-menu .sidebar-mobile-product-switch {
-    display: block;
-    border-top: 1px solid var(--ifm-toc-border-color);
-    margin-top: 0.75rem;
-    padding-top: 0.75rem;
-    position: sticky;
-    bottom: 0;
+/*
+ * A sidebar without the version picker (Serverpod Cloud) gets extra space at
+ * the top, so its first item does not sit right under the navbar.
+ */
+@media (min-width: 997px) {
+  .theme-doc-sidebar-container nav.menu:first-child {
+    padding-top: 1.25rem;
   }
 }
 
@@ -551,19 +584,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   --sidebar-icon-color: currentColor;
 }
 
-.theme-doc-sidebar-menu .sidebar-mobile-product-switch.sidebar-icon-serverpod-cloud,
-.theme-doc-sidebar-menu .sidebar-mobile-product-switch.sidebar-icon-serverpod-cloud .menu__link {
-  --sidebar-icon-mask: url('/img/sidebar-icon-cloud-sun.svg');
-  --sidebar-icon-color: currentColor;
-}
-
-.theme-doc-sidebar-menu .sidebar-mobile-product-switch.sidebar-icon-serverpod-framework,
-.theme-doc-sidebar-menu .menu__link.sidebar-mobile-product-switch.sidebar-icon-serverpod-framework,
-.theme-doc-sidebar-menu .sidebar-mobile-product-switch.sidebar-icon-serverpod-framework .menu__link {
-  --sidebar-icon-mask: url('/img/sidebar-icon-layers.svg');
-  --sidebar-icon-color: currentColor;
-}
-
 .theme-doc-sidebar-menu .sidebar-icon-upgrading > div.menu__list-item-collapsible > a.menu__link--sublist {
   --sidebar-icon-mask: url('/img/sidebar-icon-repeat-2.svg');
   --sidebar-icon-color: currentColor;
@@ -632,116 +652,13 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 /*------------------------------------------------------------------------------
- * Landing page
- *
- * src/pages/index.js sets the `landing-page` class on <html>. The landing
- * page has its own navbar: product links on the right, and no version
- * dropdown. The page content is styled in src/pages/index.module.css.
+ * Footer
  *----------------------------------------------------------------------------*/
 
-/* Navbar items that belong to one navbar variant only. */
-html:not(.landing-page) .navbar-landing-only,
-html.landing-page .navbar-docs-only {
-  display: none;
-}
-
-/*
- * Wrappers left behind in the dropdown and the mobile menu. A separate rule,
- * so a browser without `:has()` still applies the one above.
- */
-html:not(.landing-page) .menu__list-item:has(.navbar-landing-only),
-html.landing-page .navbar__item.dropdown:has(> .navbar-docs-only),
-html.landing-page .menu__list-item:has(.navbar-docs-only) {
-  display: none;
-}
-
-/* Navbar height and colors, shared by the rules below and the page styles. */
-html.landing-page {
-  --landing-ink: #0c1043;
-  --landing-muted: #6b7280;
-  --landing-line: #e5e7eb;
-  --landing-line-strong: #d1d5db;
-  --landing-surface-subtle: #f7f8fc;
-  --landing-navbar-line: rgba(0, 0, 0, 0.05);
-
-  --ifm-navbar-height: 4rem;
-}
-
-/* Dark values follow the docs' dark theme. */
-html.landing-page[data-theme='dark'] {
-  --landing-ink: #f3f5fb;
-  --landing-muted: #9aa3b5;
-  --landing-line: rgba(255, 255, 255, 0.12);
-  --landing-line-strong: rgba(255, 255, 255, 0.24);
-  --landing-surface-subtle: #2d2e31;
-  --landing-navbar-line: rgba(255, 255, 255, 0.05);
-}
-
-html.landing-page .navbar {
-  --ifm-navbar-background-color: var(--ifm-background-surface-color);
-  --ifm-navbar-link-color: var(--ifm-color-content-secondary);
-  --ifm-navbar-link-hover-color: var(--landing-ink);
-  --ifm-menu-color: var(--ifm-color-content-secondary);
-  --ifm-menu-color-active: var(--landing-ink);
-  border-bottom: 1px solid var(--landing-navbar-line);
-  box-shadow: none;
-}
-
-html.landing-page .footer {
+.footer {
   --ifm-footer-background-color: var(--ifm-background-color);
-  --ifm-footer-color: var(--landing-muted);
-  --ifm-footer-link-color: var(--landing-muted);
-  --ifm-footer-title-color: var(--landing-ink);
-  border-top: 1px solid var(--landing-line);
-}
-
-/* "Docs" label beside the logo. Stays in the top bar on narrow screens. */
-html.landing-page .navbar .navbar__item.navbar-docs-label {
-  display: flex;
-  align-items: center;
-  margin-left: -0.25rem;
-  padding: 0 0 0 0.75rem;
-  border-left: 1px solid var(--landing-line-strong);
-  color: var(--landing-ink);
-  font-size: 1rem !important;
-  font-weight: 600 !important;
-}
-
-html.landing-page .navbar__link {
-  font-size: 0.9375rem !important;
-}
-
-html.landing-page .navbar__link svg.serverpod-nav-icon {
-  display: none;
-}
-
-/* Mobile menu: plain text links, and no "Docs", which stays in the top bar. */
-html.landing-page .navbar-sidebar .menu__link svg,
-html.landing-page .navbar-sidebar .menu__list-item:has(.navbar-docs-label) {
-  display: none;
-}
-
-html.landing-page .navbar .DocSearch-Button {
-  border: 1px solid var(--landing-line);
-  background: var(--landing-surface-subtle);
-  color: var(--landing-muted);
-}
-
-html.landing-page .navbar .DocSearch-Button .DocSearch-Search-Icon,
-html.landing-page .navbar .DocSearch-Button-Placeholder {
-  color: var(--landing-muted);
-}
-
-html.landing-page .navbar .DocSearch-Button-Key {
-  background: var(--ifm-background-surface-color);
-  border: 1px solid var(--landing-line);
-  color: var(--landing-muted);
-}
-
-@media (min-width: 1100px) {
-  html.landing-page .navbar .DocSearch-Button {
-    width: 220px;
-  }
+  --ifm-footer-color: var(--docs-muted);
+  border-top: 1px solid var(--docs-line);
 }
 
 /*------------------------------------------------------------------------------
