@@ -126,10 +126,6 @@ The `StreamBuilder` cancels its subscription when the widget is removed, which s
 
 ## Sync tables with the server
 
-:::warning
-Offline sync is experimental. The `serverpod_offline_sync` module is in development and isn't ready for production use.
-:::
-
 A table with `database: sync` behaves like `database: all` and is additionally kept in sync between the device and the server by the `serverpod_offline_sync` module. Changes made while offline are merged on the next sync. The module tracks every operation and resolves conflicts itself, so your code never intervenes.
 
 Register the module in `config/generator.yaml`:

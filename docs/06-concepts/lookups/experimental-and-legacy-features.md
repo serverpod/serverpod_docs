@@ -10,7 +10,6 @@ Each feature below links to the page that documents it:
 
 | Feature                                                                                            | Status       | What it does                                                                                                                       |
 | -------------------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [Offline sync](../data-and-the-database/database/client-side-database#sync-tables-with-the-server) | Experimental | Syncs tables marked `database: sync` between the device and the server, including changes made offline.                            |
 | [Anonymous sign-in](../authentication/providers/anonymous/setup)                                   | Experimental | Creates accounts without any credentials, so people can try an app before they register.                                           |
 | [Passkey sign-in](../authentication/providers/passkey/setup)                                       | Experimental | Signs people in with passkeys instead of passwords.                                                                                |
 | [Exception monitoring](../operations/exception-monitoring)                                         | Experimental | Sends exceptions to a monitoring service as they happen.                                                                           |
