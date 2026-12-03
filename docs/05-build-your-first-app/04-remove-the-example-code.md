@@ -1,5 +1,6 @@
 ---
 title: Remove the example code (optional)
+sidebar_label: Remove the example code
 sidebar_class_name: sidebar-icon-get-started-step-4
 slug: /get-started/remove-the-example-code
 description: Remove the greeting example from your Flutter app and your Serverpod server before you deploy the recipe app, without breaking the project.
@@ -9,13 +10,9 @@ description: Remove the greeting example from your Flutter app and your Serverpo
 
 # Remove the example code (optional)
 
-Your project still contains the greeting example that `serverpod create` generated. Your app no longer uses it, but if you deploy it, the greeting endpoint stays on your server for anyone to call. Remove the example before you deploy, so you ship only the code your app uses.
+Your project still contains the greeting example that `serverpod create` generated. Your app no longer uses it. Remove the example before you deploy, so you ship only the code your app uses.
 
-The example is spread across the Flutter app and the server, and those pieces depend on each other. Here you'll remove it in an order that keeps the project working at every step. You'll delete the example from the app first, and then from the server.
-
-This step is optional. To deploy the project as it is, skip to [Deploy your app](./deployment).
-
-Keep `serverpod start` running from the previous page.
+The example is spread across the Flutter app and the server, and those pieces depend on each other. Follow the steps below in order, and keep `serverpod start` running from the previous page.
 
 ## Delete the example from the app
 
@@ -120,7 +117,3 @@ The app still looks the same.
 ## Next steps
 
 With the greeting example gone, you're ready to [deploy the app](./deployment) to Serverpod Cloud.
-
-:::info
-Your recipe endpoint doesn't require sign-in either. Once deployed, anyone who can reach your server can generate recipes, and each call uses your Gemini API key. To limit it to signed-in users, see [Requiring authentication on endpoints](../concepts/authentication/basics#requiring-authentication-on-endpoints).
-:::

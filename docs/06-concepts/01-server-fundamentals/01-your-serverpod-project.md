@@ -82,7 +82,7 @@ From those, `serverpod generate` produces the bridge between server and app:
 
 Generated code is overwritten on every run, so never edit it; the scaffolded analyzer config excludes it for that reason. While [`serverpod start`](./running-your-server) runs, generation happens automatically when you save; outside a session, run `serverpod generate` yourself.
 
-The greeting example only demonstrates this pattern. Its endpoint doesn't require sign-in, so [remove it](../../get-started/remove-the-example-code) before you deploy.
+The greeting example only demonstrates this pattern. You can [remove the example files](../../get-started/remove-the-example-code) before you [deploy](../../deployments/deploy-to-serverpod-cloud).
 
 ## The server entry point
 
@@ -102,8 +102,6 @@ void run(List<String> args) async {
 ```
 
 Endpoints need no registration: the generated `Serverpod` class already carries them all. Web routes, by contrast, are registered imperatively on `pod.webServer`, which is why the scaffolded `run()` contains route setup. When `pod.start()` runs, the server connects to the database, applies pending migrations when started with `--apply-migrations`, connects to Redis if enabled, brings up its servers, and starts background work such as [future calls](../scheduling/overview) and [health checks](../operations/health-checks).
-
-Projects created with the website option serve a default page titled **Built with Serverpod** at `/`. To remove it, delete the two `RootRoute` lines and the `src/web/routes/root.dart` import from `lib/server.dart`, then delete `lib/src/web/routes/root.dart`. To serve your own page there instead, see [Server-side HTML](../web-server/server-side-html).
 
 ## The three servers
 

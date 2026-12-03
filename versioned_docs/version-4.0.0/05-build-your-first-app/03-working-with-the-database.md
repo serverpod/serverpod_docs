@@ -215,4 +215,4 @@ Generate a few recipes, then reload the page. They're still there, loaded from t
 
 ## Next steps
 
-Your app now persists data, and the recipe generator works end to end. The last step is to [deploy the app](./deployment) to Serverpod Cloud. Before you do, you can [remove the example code](./remove-the-example-code) that came with the project. That step is optional.
+Your app now persists data, and the recipe generator works end to end. The last step is to [deploy the app](./deployment) to Serverpod Cloud. Before you do, you can [remove the example code](./remove-the-example-code) that came with the project.

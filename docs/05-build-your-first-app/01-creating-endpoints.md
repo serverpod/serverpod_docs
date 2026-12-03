@@ -226,8 +226,6 @@ In the `serverpod start` terminal:
 
 - Press **R** to hot restart.
 
-Shortcuts in this terminal are lowercase key presses, so type `r`, not `R`. Holding Shift with a shortcut runs a different action.
-
 Then enter some ingredients and tap **Generate Recipe**. The app calls your endpoint and displays the result:
 
 ![Example Flutter App](/img/getting-started/endpoint-chrome-result.png)
