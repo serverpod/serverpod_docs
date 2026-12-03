@@ -1,5 +1,6 @@
 ---
 sidebar_position: 2
+slug: /concepts/deployment-hooks
 title: Deployment hooks
 description: Deployment hooks run custom scripts at fixed points in a Serverpod Cloud deploy. Pre-deploy hooks handle setup like code generation, and post-deploy hooks handle tasks like sending notifications.
 ---

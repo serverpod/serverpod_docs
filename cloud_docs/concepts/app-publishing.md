@@ -1,5 +1,5 @@
 ---
-sidebar_position: 13
+sidebar_position: 5
 description: Serverpod Cloud builds your Flutter app for iOS and Android, signs it, and uploads it to TestFlight and Google Play from the Cloud CLI.
 ---
 
@@ -292,7 +292,7 @@ Each platform needs the icon in several sizes. A package such as [flutter_launch
 ## Limits
 
 - **Platforms:** App publishing builds for iOS and Android only.
-- **Monthly builds:** Your plan sets how many times you can publish each project per month. A publish counts once one of its builds succeeds, however many platforms it builds for, so a publish where every build fails doesn't count. The count resets on the first of each month, in UTC.
+- **Monthly builds:** Starter includes five publishes per project in each billing period, and Growth has no limit. A publish to iOS and Android counts as one, and a publish doesn't count if all its builds fail. The count resets when the project's billing period or free trial ends. If a project uses all five before then, move it to Growth to keep publishing. The project's **App Stores** tab in the console shows how many it has used and when the count resets.
 
 ## Troubleshooting
 

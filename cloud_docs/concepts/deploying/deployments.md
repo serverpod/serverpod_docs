@@ -1,5 +1,6 @@
 ---
 sidebar_position: 1
+slug: /concepts/deployments
 title: Deployments
 description: A deploy ships your Serverpod app to Serverpod Cloud, and a restart applies new passwords and variables without uploading code.
 ---

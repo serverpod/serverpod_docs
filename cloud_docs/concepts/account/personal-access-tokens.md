@@ -1,5 +1,6 @@
 ---
-sidebar_position: 16
+sidebar_position: 3
+slug: /concepts/personal-access-tokens
 sidebar_label: Personal access tokens
 description: Create personal access tokens to authenticate the Serverpod Cloud CLI in CI pipelines, scripts, and headless environments without interactive login.
 ---
