@@ -8,7 +8,15 @@ The client-side database stores data on the device your app runs on, such as a p
 
 ## Enable the client-side database
 
-A table model opts into the device database with the `database` keyword. Setting it to `client` generates the table only on the device, and `all` generates it on both the server and the device. The full value set is covered on the [Tables](tables#choosing-where-a-table-lives) page.
+A table model opts into the device database with the `database` keyword. Without it, the table lives on the server only, which is the default value, `server`. Three values put a table on the device:
+
+| Value | What it generates |
+| --- | --- |
+| `client` | A table on the device only. |
+| `all` | A table on the server and on the device, as two separate databases. |
+| `sync` | A table on both, with the device's copy kept up to date by [offline sync](offline-sync). |
+
+The [Tables](tables#choosing-where-a-table-lives) page covers the keyword in full.
 
 ```yaml
 class: Company
@@ -16,7 +24,7 @@ table: company
 database: client
 ```
 
-When at least one table model has `database: client` or `database: all`, the generated `Client` class gets a `createSession` method that opens a SQLite database file and returns a `ClientDatabaseSession`.
+When at least one table model has `database: client`, `all`, or `sync`, the generated `Client` class gets a `createSession` method that opens a SQLite database file and returns a `ClientDatabaseSession`.
 
 :::info
 The generated code depends on the `serverpod_database` package. Add it to your client package's `pubspec.yaml`.
@@ -52,6 +60,10 @@ Future<String> resolveDatabasePath(String fileName) async {
   return p.join(dir.path, fileName);
 }
 ```
+
+:::note
+For synced tables, call `createSyncSession` instead of `createSession`. See [Set up offline sync](offline-sync/setup).
+:::
 
 Creating the session opens the database file, so keep one session for the lifetime of the app, for example in your state management, instead of creating a new one per operation. Call `close()` on the session to close the underlying database when you are done with it. On the web there is no file system, which is why the example passes a bare name instead of a path.
 
@@ -124,41 +136,8 @@ class _CompanyListState extends State<CompanyList> {
 
 The `StreamBuilder` cancels its subscription when the widget is removed, which stops the watch.
 
-## Sync tables with the server
+## Related
 
-A table with `database: sync` behaves like `database: all` and is additionally kept in sync between the device and the server by the `serverpod_offline_sync` module. Changes made while offline are merged on the next sync. The module tracks every operation and resolves conflicts itself, so your code never intervenes.
-
-Register the module in `config/generator.yaml`:
-
-```yaml
-modules:
-  serverpod_offline_sync:
-    nickname: offline_sync
-```
-
-Add `serverpod_offline_sync_server` to the server package and `serverpod_offline_sync_client` to the client package. Then mark the model. Sync tables need a UUID primary key. Serverpod adds a `spaceId` field for you, which links each row to the space that owns it, either the user's personal space or a shared space.
-
-```yaml
-class: Person
-table: person
-database: sync
-fields:
-  id: UuidValue?, defaultPersist=random_v7
-  name: String
-```
-
-Code generation wires the sync engine into the generated `Serverpod` class, so the server needs no further changes. On the device, open the database with `createSyncSession` instead of `createSession`, then sync once or keep syncing:
-
-```dart
-final session = await client.createSyncSession(
-  path,
-  isDebugMode: kDebugMode,
-  persistentUserId: persistentUserId,
-);
-
-await client.offlineSync.syncOnce(session);
-// Or keep the device and the server in sync while the app runs:
-final syncSession = client.offlineSync.syncContinuously(session);
-```
-
-The `createSyncSession` method returns an `OfflineSyncDatabaseSession` and takes the same `runMigrations` and `isDebugMode` parameters as `createSession`. The user must be signed in before syncing, or the sync calls fail as unauthorized. For personal and shared spaces, `persistentUserId`, and the rest of the API, see the [`serverpod_offline_sync` README](https://pub.dev/packages/serverpod_offline_sync).
+- [Offline sync](offline-sync): keeping synced tables up to date on the server and on every device that shares them.
+- [Migrations](migrations): how migrations are created, including the device migrations.
+- [Tables](tables#choosing-where-a-table-lives): the `database` keyword and the default id type.
