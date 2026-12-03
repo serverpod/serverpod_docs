@@ -21,7 +21,7 @@
 .hero {
   background:
     radial-gradient(38% 70% at 12% 10%, rgba(54, 231, 252, 0.16), rgba(255, 255, 255, 0) 70%),
-    radial-gradient(36% 70% at 88% 0%, rgba(236, 72, 153, 0.1), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(36% 70% at 88% 0%, rgba(15, 116, 255, 0.12), rgba(255, 255, 255, 0) 70%),
     linear-gradient(to bottom, #eef3ff 0%, #ffffff 100%);
 }
 
@@ -48,7 +48,7 @@
 }
 
 .titleAccent {
-  background-image: linear-gradient(to right, #0f74ff, #7928ca);
+  background-image: linear-gradient(to right, #0950c3, #0f74ff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -61,17 +61,20 @@
   text-wrap: balance;
 }
 
-/* Animated gradient border around the search box. */
+/*
+ * Animated gradient border around the search box, in the blues and green
+ * used elsewhere on the page.
+ */
 .searchFrame {
   width: 100%;
   max-width: 760px;
   margin-top: 36px;
   padding: 2px;
   border-radius: 12px;
-  box-shadow: 0 14px 36px -18px rgba(121, 40, 202, 0.45);
-  background: linear-gradient(270deg, #be185d, #7928ca, #059669, #007cf0, #be185d);
+  box-shadow: 0 14px 36px -18px rgba(0, 124, 240, 0.45);
+  background: linear-gradient(270deg, #1973d6, #22b8f0, #24b24b, #0f74ff, #1973d6);
   background-size: 1200% 1200%;
-  animation: shimmer 6s ease-in-out infinite;
+  animation: shimmer 12s ease-in-out infinite;
 }
 
 @keyframes shimmer {
@@ -103,7 +106,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 8px 0 20px;
+  padding: 8px 8px 8px 20px;
   background: var(--ifm-background-surface-color);
   border-radius: 10px;
 }
@@ -136,18 +139,25 @@
 
 .askAi {
   flex: none;
+  align-self: stretch;
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 16px;
+  padding: 0 16px;
   border: 0;
   border-radius: 8px;
-  background: linear-gradient(135deg, #7928ca, #007cf0);
+  background: linear-gradient(135deg, #0a3d9e, #0b6be0);
   color: #ffffff;
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* The browser's default ring is blue and disappears on the blue button. */
+.askAi:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
 }
 
 .suggestions {
@@ -185,7 +195,7 @@
 .main {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 64px 32px 88px;
+  padding: 64px 32px 72px;
   display: flex;
   flex-direction: column;
   gap: 72px;
@@ -209,35 +219,12 @@
 }
 
 /*
- * Product colors. `--accent` colors the icon and links, `--tint` is the icon
- * background, and `--bar` is the strip along the top of the card. The dark
- * values are under "Dark theme".
+ * `--bar` is the strip along the top of the card and `--tile` is the icon
+ * background. Cards are blue; Relic is green.
  */
-.appStudio {
-  --accent: #007f8d;
-  --tint: #e3f6f7;
-  --bar: linear-gradient(to right, #5affe6, #007f8d);
-}
-
-.framework {
-  --accent: #3c3f8a;
-  --tint: #e9e9f7;
-  --bar: linear-gradient(to right, #232a6c, #5251a1);
-}
-
-.cloud {
-  --accent: #1973d6;
-  --tint: #e6f0fc;
-  --bar: linear-gradient(to right, #bae6fd, #1973d6);
-}
-
-.relic {
-  --accent: #147a34;
-  --tint: #e7f8e6;
-  --bar: linear-gradient(to right, #24b24b, #68e452);
-}
-
 .card {
+  --bar: linear-gradient(to right, #bae6fd, #1973d6);
+  --tile: linear-gradient(to bottom, #0b0f3d, #3b7be0);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -268,6 +255,11 @@
   background: var(--bar);
 }
 
+.relic {
+  --bar: linear-gradient(to right, #24b24b, #68e452);
+  --tile: linear-gradient(to bottom, #0f5c2a, #2fbf55);
+}
+
 .cardIcon {
   width: 44px;
   height: 44px;
@@ -275,14 +267,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--tint);
-  color: var(--accent);
+  background: var(--tile);
+  color: #ffffff;
 }
 
+/* The App Studio icon has its own background, so it replaces the tile. */
+.cardIcon:has(.appStudioIcon) {
+  background: none;
+}
+
+.appStudioIcon {
+  width: 100%;
+  height: 100%;
+}
+
+/* Turns the colored Relic logo white. */
 .relicIcon {
   display: block;
   height: 28px;
   width: auto;
+  filter: brightness(0) invert(1);
 }
 
 .cardName {
@@ -304,7 +308,19 @@
   padding-top: 6px;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--ifm-link-color);
+}
+
+/* Same arrow as the links on serverpod.dev. */
+.arrow {
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  transition: transform 150ms;
+}
+
+.row:hover .arrow,
+.row:focus-visible .arrow {
+  transform: translate(2px, -2px);
 }
 
 /* "Not sure where to start?" list */
@@ -315,7 +331,10 @@
   gap: 20px;
 }
 
+/* Two columns shared by every row, so the links start at the same point. */
 .rows {
+  display: grid;
+  grid-template-columns: 1fr auto;
   border: 1px solid var(--landing-line);
   border-radius: 16px;
   background: var(--ifm-background-surface-color);
@@ -326,9 +345,10 @@
 }
 
 .row {
-  display: flex;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
   align-items: center;
-  justify-content: space-between;
   gap: 24px;
   padding: 22px 28px;
   border-bottom: 1px solid var(--landing-line);
@@ -347,18 +367,8 @@
 .rowLink {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--ifm-link-color);
   white-space: nowrap;
-}
-
-.rowArrow {
-  display: inline-block;
-  transition: transform 150ms;
-}
-
-.row:hover .rowArrow,
-.row:focus-visible .rowArrow {
-  transform: translateX(4px);
 }
 
 /* Help panel */
@@ -372,9 +382,8 @@
   padding: 56px 32px;
   border-radius: 20px;
   color: #ffffff;
-  background:
-    radial-gradient(ellipse 60% 80% at 50% 120%, rgba(236, 72, 153, 0.35), rgba(0, 0, 0, 0) 70%),
-    linear-gradient(to bottom, #000228 0%, #0f1750 40%, #232a6c 70%, #3c3f8a 100%);
+  /* The dark card gradient from serverpod.dev. */
+  background: linear-gradient(to bottom, #000228 0%, #0f1750 40%, #232a6c 70%, #3c3f8a 100%);
 }
 
 .helpTitle {
@@ -384,13 +393,6 @@
   font-size: min(2.125rem, 11.5vw);
   line-height: 1.2;
   color: #ffffff;
-}
-
-.helpTitleAccent {
-  background-image: linear-gradient(to right, #bae6fd, #ec4899);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .helpText {
@@ -435,11 +437,11 @@
 }
 
 .helpButtonPrimary {
-  background: #db2777;
+  background: #2563eb;
 }
 
 .helpButtonPrimary:hover {
-  background: #be185d;
+  background: #1d4ed8;
 }
 
 /* Read by screen readers, hidden on screen. */
@@ -460,37 +462,11 @@
 [data-theme='dark'] .hero {
   background:
     radial-gradient(38% 70% at 12% 10%, rgba(54, 231, 252, 0.07), rgba(0, 0, 0, 0) 70%),
-    radial-gradient(36% 70% at 88% 0%, rgba(236, 72, 153, 0.07), rgba(0, 0, 0, 0) 70%);
+    radial-gradient(36% 70% at 88% 0%, rgba(15, 116, 255, 0.1), rgba(0, 0, 0, 0) 70%);
 }
 
 [data-theme='dark'] .titleAccent {
-  background-image: linear-gradient(to right, #5aa2ff, #b98af5);
-}
-
-[data-theme='dark'] .appStudio {
-  --accent: #4fd1c5;
-}
-
-[data-theme='dark'] .framework {
-  --accent: #a9acf2;
-}
-
-[data-theme='dark'] .cloud {
-  --accent: #6cb2ff;
-}
-
-[data-theme='dark'] .relic {
-  --accent: #68e452;
-}
-
-/* The dark tint and bar are shades of the product's accent. */
-[data-theme='dark'] .card {
-  --tint: color-mix(in srgb, var(--accent) 16%, transparent);
-  --bar: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--accent) 35%, transparent),
-    var(--accent)
-  );
+  background-image: linear-gradient(to right, #5aa2ff, #7dd3fc);
 }
 
 [data-theme='dark'] .card {
@@ -523,7 +499,7 @@
   }
 
   .main {
-    padding: 40px 16px 56px;
+    padding: 40px 16px 48px;
     gap: 48px;
   }
 
@@ -550,8 +526,7 @@
   }
 
   .row {
-    flex-direction: column;
-    align-items: flex-start;
+    grid-template-columns: 1fr;
     gap: 8px;
     padding: 18px 20px;
   }

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import clsx from 'clsx';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -58,14 +59,24 @@ function SparkleIcon() {
   );
 }
 
+function ArrowIcon() {
+  return (
+    <svg {...iconProps('1em')} strokeWidth={3} className={styles.arrow}>
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
+    </svg>
+  );
+}
+
 function AppStudioIcon() {
   return (
-    <svg {...iconProps(22)}>
-      <path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" />
-      <path d="M2 9h20" />
-      <path d="M6 6.5h.01" />
-      <path d="M9 6.5h.01" />
-    </svg>
+    <img
+      className={styles.appStudioIcon}
+      src={useBaseUrl('/img/app-studio-icon.webp')}
+      width="44"
+      height="44"
+      alt=""
+    />
   );
 }
 
@@ -82,12 +93,7 @@ function FrameworkIcon() {
 function CloudIcon() {
   return (
     <svg {...iconProps(22)}>
-      <path d="M12 2v2" />
-      <path d="m4.93 4.93 1.41 1.41" />
-      <path d="M20 12h2" />
-      <path d="m19.07 4.93-1.41 1.41" />
-      <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
-      <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
+      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
     </svg>
   );
 }
@@ -102,7 +108,7 @@ function RelicIcon() {
   );
 }
 
-// One entry per product. `className` sets the product's colors.
+// One entry per product. Cards are blue unless `className` says otherwise.
 const PRODUCTS = [
   {
     name: 'App Studio',
@@ -112,7 +118,6 @@ const PRODUCTS = [
     questionLink: 'Start with App Studio',
     href: APP_STUDIO_URL,
     Icon: AppStudioIcon,
-    className: styles.appStudio,
   },
   {
     name: 'Serverpod Framework',
@@ -123,7 +128,6 @@ const PRODUCTS = [
     questionLink: 'Build with Serverpod Framework',
     href: FRAMEWORK_URL,
     Icon: FrameworkIcon,
-    className: styles.framework,
   },
   {
     name: 'Serverpod Cloud',
@@ -134,7 +138,6 @@ const PRODUCTS = [
     questionLink: 'Deploy with Serverpod Cloud',
     href: CLOUD_URL,
     Icon: CloudIcon,
-    className: styles.cloud,
   },
   {
     name: 'Relic',
@@ -213,7 +216,7 @@ function Hero() {
           Explore Serverpod{' '}
           <span className={styles.titleAccent}>documentation</span>
         </h1>
-        <p className={styles.tagline}>Build and deploy your full-stack app</p>
+        <p className={styles.tagline}>Build and deploy your full-stack app.</p>
         <div className={styles.searchFrame}>
           <form className={styles.searchBox} role="search" onSubmit={submit}>
             <label className={styles.searchField}>
@@ -256,7 +259,7 @@ function ProductCards() {
           key={product.name}
           to={product.href}
           target="_self"
-          className={`${styles.card} ${product.className}`}
+          className={clsx(styles.card, product.className)}
         >
           <span aria-hidden="true" className={styles.cardBar} />
           <span className={styles.cardIcon}>
@@ -281,14 +284,12 @@ function StartingPoints() {
             key={product.name}
             to={product.href}
             target="_self"
-            className={`${styles.row} ${product.className}`}
+            className={styles.row}
           >
             <span className={styles.rowQuestion}>{product.question}</span>
             <span className={styles.rowLink}>
-              {product.questionLink}{' '}
-              <span aria-hidden="true" className={styles.rowArrow}>
-                →
-              </span>
+              {product.questionLink}
+              <ArrowIcon />
             </span>
           </Link>
         ))}
@@ -305,9 +306,7 @@ function NewTabNote() {
 function Help() {
   return (
     <section className={styles.help}>
-      <h2 className={styles.helpTitle}>
-        Still have <span className={styles.helpTitleAccent}>questions?</span>
-      </h2>
+      <h2 className={styles.helpTitle}>Still have questions?</h2>
       <p className={styles.helpText}>
         Ask the Serverpod team and community on Discord.
       </p>
