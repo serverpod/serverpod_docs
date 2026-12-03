@@ -10,6 +10,7 @@ import {
   LANDING_DESCRIPTION,
   APP_STUDIO_URL,
   RELIC_URL,
+  API_REFERENCE_URL,
 } from './src/landing/metadata.js';
 const lightCodeTheme = themes.github;
 const darkCodeTheme = themes.dracula;
@@ -77,6 +78,7 @@ const config = {
           src: 'img/logo-horizontal.svg',
           srcDark: 'img/logo-horizontal-dark.svg',
           href: 'https://serverpod.dev',
+          target: '_self',
         },
         // The same navbar shows on every page. The "Docs" link beside the
         // logo is added in src/theme/Navbar/Logo, and the Framework version
@@ -109,8 +111,9 @@ const config = {
             position: 'right',
           },
           {
-            href: 'https://pub.dev/documentation/serverpod/latest/',
+            href: API_REFERENCE_URL,
             label: 'API reference',
+            target: '_self',
             position: 'right',
           },
           {

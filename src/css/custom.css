@@ -88,7 +88,8 @@
  * Design tokens — dark theme
  *----------------------------------------------------------------------------*/
 
-[data-theme='dark'] {
+/* `html` is needed to outrank Infima's own dark theme values. */
+html[data-theme='dark'] {
   --ifm-color-primary: #99c0ff;
   --ifm-color-primary-dark: #70a7ff;
   --ifm-color-primary-darker: #5c9aff;
@@ -104,9 +105,6 @@
   --ifm-menu-color-active: #99c0ff;
   --ifm-menu-color-background-active: transparent;
   --ifm-menu-color-background-hover: transparent;
-
-  /* Muted like the light theme, so the current product stands out. */
-  --ifm-navbar-link-color: #b8bfce;
 
   --docs-ink: #f3f5fb;
   --docs-muted: #9aa3b5;
@@ -178,7 +176,8 @@ samp {
 .navbar-docs-label,
 .navbar-docs-label:hover {
   margin-left: -0.25rem;
-  padding-left: 0.75rem;
+  /* The vertical padding keeps the link at least 24px tall. */
+  padding: 0.125rem 0 0.125rem 0.75rem;
   border-left: 1px solid var(--docs-line-strong);
   color: var(--docs-ink);
   font-weight: 600;
@@ -658,6 +657,8 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 .footer {
   --ifm-footer-background-color: var(--ifm-background-color);
   --ifm-footer-color: var(--docs-muted);
+  --ifm-footer-link-color: var(--docs-muted);
+  --ifm-footer-title-color: var(--docs-ink);
   border-top: 1px solid var(--docs-line);
 }
 

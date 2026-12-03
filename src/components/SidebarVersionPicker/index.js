@@ -104,7 +104,11 @@ function Picker() {
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      <ul id={menuId} className={styles.menu} hidden={!open}>
+      <ul
+        id={menuId}
+        className={styles.menu}
+        aria-label="Versions"
+        hidden={!open}>
         {versions.map((version) => {
           const isActive = version.name === activeVersion.name;
           return (
