@@ -114,7 +114,7 @@ Options for `config/generator.yaml`, which configures `serverpod generate`.
 | modules                       | map    | -                           | Module dependencies with optional nicknames.                                                |
 | extraClasses                  | list   | -                           | List of custom serializable classes to include in code generation.                          |
 | serialize_as_jsonb_by_default | bool   | false                       | When true, all serializable fields default to `jsonb` storage instead of `json`.            |
-| experimental_features         | map    | -                           | Experimental features. Available keys: `databaseSync` (enables `database: sync`) and `all`.  |
+| experimental_features         | map    | -                           | Experimental code generation features. No option needs it, so it has no effect.             |
 
 ## Related
 
