@@ -8,7 +8,7 @@ The bridge drives a running session, so start one with `serverpod start` before 
 
 ## Set up your editor
 
-The `serverpod create` command writes the MCP configuration for the editors you select, so a new project needs no manual setup. For an existing project, register the servers by hand as described in [Register the MCP servers](../../../upgrading/upgrade-to-four#register-the-mcp-servers). Don't run `serverpod create .` there, because it overwrites your server and config files.
+The `serverpod create` command writes the MCP configuration for the editors you select, so a new project needs no manual setup. Each editor gets its own file:
 
 | Editor | File |
 | --- | --- |
@@ -18,6 +18,8 @@ The `serverpod create` command writes the MCP configuration for the editors you 
 | Antigravity | `.agents/plugins/serverpod-local/mcp_config.json` |
 | Codex | `.codex/config.toml` |
 | OpenCode | `opencode.json` |
+
+For an existing project, register the servers by hand as described in [Register the MCP servers](../../../upgrading/upgrade-to-four#register-the-mcp-servers). Don't run `serverpod create .` there, because it overwrites your server and config files.
 
 In Cursor, once the file is created, open **Customize** in the sidebar and click **MCPs**. There, make sure both the `serverpod` and `dart` servers are turned on.
 
