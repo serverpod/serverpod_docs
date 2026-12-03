@@ -328,7 +328,7 @@ Experimental runtime APIs are on `pod.experimental`, such as `shutdownTasks` to 
 Experimental features may change or be removed in future versions.
 :::
 
-No code generation option needs an experimental switch, so the `experimental_features` key and the `--experimental-features` command line flag have no effect. That includes [`database: sync`](../data-and-the-database/database/client-side-database#sync-tables-with-the-server), which works once your project depends on the `serverpod_offline_sync` module.
+No code generation option needs an experimental switch. Serverpod ignores the `experimental_features` key in `generator.yaml`. Passing `--experimental-features databaseSync` stops the CLI with a usage error that reports `"databaseSync" is not in all`, so remove it from your commands and scripts. Tables with [`database: sync`](../data-and-the-database/database/client-side-database#sync-tables-with-the-server) work once your project depends on the `serverpod_offline_sync` module.
 
 ## Related
 
