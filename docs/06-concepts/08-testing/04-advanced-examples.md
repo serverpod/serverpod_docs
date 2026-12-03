@@ -1,10 +1,10 @@
 ---
-description: Advanced Serverpod testing examples, separate unit and integration runs, test business logic, shared streams, future calls, and exception monitoring.
+description: Advanced Serverpod testing examples, covering separate test runs, business logic, streams, future calls, exception monitoring, authentication, and secrets.
 ---
 
 # Advanced examples
 
-These examples build on [Writing tests](writing-tests) and cover less common needs: separating unit and integration tests, testing business logic directly, multi-user stream interactions, future calls, connection limits, and exception monitoring.
+These examples build on [Writing tests](writing-tests) and cover less common needs: separating unit and integration tests, testing business logic directly, multi-user stream interactions, future calls, connection limits, exception monitoring, the authentication module, and a missing passwords file.
 
 ## Run unit and integration tests separately
 
@@ -222,6 +222,56 @@ void main() {
 ```
 
 Handlers run asynchronously and are not awaited by the code that triggers them, so wait for the event rather than asserting immediately after the call.
+
+## Authentication and secrets in tests
+
+Apps that use the authentication module need extra setup in tests, and every project's tests depend on `config/passwords.yaml`.
+
+### Endpoints that use the authentication module
+
+The `withServerpod` helper starts its own server and doesn't run the `run` function in your `server.dart`, which means the authentication services are never set up. A call that reaches the authentication module, such as email sign-up, throws `Bad state: AuthServices is not set`.
+
+Set them up in `setUp` with test values. The email provider also records each attempt in a transaction of its own, which the [default rollback](configuration#rollbackdatabase) can't wrap. Pass `RollbackDatabase.disabled` as well:
+
+```dart
+import 'package:serverpod/serverpod.dart';
+import 'package:serverpod_auth_idp_server/core.dart';
+import 'package:serverpod_auth_idp_server/providers/email.dart';
+import 'package:test/test.dart';
+
+import 'test_tools/serverpod_test_tools.dart';
+
+void main() {
+  withServerpod(
+    'Given email sign-up',
+    (sessionBuilder, endpoints) {
+      setUp(() {
+        AuthServices.set(
+          tokenManagerBuilders: [
+            ServerSideSessionsConfig(sessionKeyHashPepper: 'test-pepper'),
+          ],
+          identityProviderBuilders: [
+            const EmailIdpConfig(secretHashPepper: 'test-pepper'),
+          ],
+        );
+      });
+
+      test('when verifying a registration code', () async {
+        /* test code */
+      });
+    },
+    rollbackDatabase: RollbackDatabase.disabled,
+  );
+}
+```
+
+With rollback disabled, later tests in the group see what earlier tests committed. See [Database rollback](configuration#rollbackdatabase) for cleaning up between tests.
+
+### Tests that stop without output
+
+When `config/passwords.yaml` is missing, as it is in a fresh clone or in CI, `dart test` stops while loading the test file. It prints no error and no pass or fail summary. The test server can't start without the database password, and the test tools hide its startup output.
+
+Restore the file, or set the passwords as environment variables. See [Manage secrets](../server-fundamentals/configuration#manage-secrets).
 
 ## Related
 
