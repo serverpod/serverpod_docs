@@ -1,23 +1,537 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
+/*
+ * Docs landing page. The shared `--landing-*` colors, with their dark
+ * values, and the navbar rules are under "Landing page" in
+ * src/css/custom.css. Rules that need more than a color swap in dark mode
+ * are grouped under "Dark theme" at the end of this file.
  */
 
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.page {
+  --landing-display-font: Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+.page a,
+.page a:hover {
+  text-decoration: none;
+}
+
+/*------------------------------------------------------------------------------
+ * Hero
+ *----------------------------------------------------------------------------*/
+
+.hero {
+  background:
+    radial-gradient(38% 70% at 12% 10%, rgba(54, 231, 252, 0.16), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(36% 70% at 88% 0%, rgba(15, 116, 255, 0.12), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(to bottom, #eef3ff 0%, #ffffff 100%);
+}
+
+.heroInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 112px 32px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--landing-display-font);
+  font-weight: 900;
+  /* Capped by the screen width, so "documentation" always fits on one line. */
+  font-size: min(3.625rem, 11.5vw);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--landing-ink);
+}
+
+.titleAccent {
+  background-image: linear-gradient(to right, #0950c3, #0f74ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--ifm-color-content-secondary);
+  text-wrap: balance;
+}
+
+/*
+ * Animated gradient border around the search box, in the blues and green
+ * used elsewhere on the page.
+ */
+.searchFrame {
+  width: 100%;
+  max-width: 760px;
+  margin-top: 36px;
+  padding: 2px;
+  border-radius: 12px;
+  box-shadow: 0 14px 36px -18px rgba(0, 124, 240, 0.45);
+  background: linear-gradient(270deg, #1973d6, #22b8f0, #24b24b, #0f74ff, #1973d6);
+  background-size: 1200% 1200%;
+  animation: shimmer 12s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
 
-.buttons {
+@media (prefers-reduced-motion: reduce) {
+  .searchFrame {
+    animation: none;
+  }
+}
+
+/* While the reader types, the frame turns one solid colour to show focus. */
+.searchFrame:has(input:focus) {
+  background: var(--ifm-color-primary);
+  animation: none;
+}
+
+.searchBox {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 20px;
+  background: var(--ifm-background-surface-color);
+  border-radius: 10px;
+}
+
+.searchField {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  font-size: 1.0625rem;
+  cursor: text;
+}
+
+.searchField input {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ifm-color-content);
+  font: inherit;
+}
+
+.searchField input::placeholder {
+  color: var(--landing-muted);
+  opacity: 1;
+}
+
+.askAi {
+  flex: none;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0a3d9e, #0b6be0);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The browser's default ring is blue and disappears on the blue button. */
+.askAi:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.suggestions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+}
+
+.suggestionsLabel {
+  color: var(--landing-muted);
+}
+
+.chip {
+  padding: 7px 14px;
+  border: 1px solid var(--landing-line-strong);
+  border-radius: 999px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-content);
+  font: inherit;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--landing-muted);
+}
+
+/*------------------------------------------------------------------------------
+ * Content sections
+ *----------------------------------------------------------------------------*/
+
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 64px 32px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--landing-display-font);
+  font-weight: 900;
+  font-size: 1.875rem;
+  line-height: 1.2;
+  color: var(--landing-ink);
+}
+
+/* Product cards */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/*
+ * `--bar` is the strip along the top of the card and `--tile` is the icon
+ * background. Cards are blue; Relic is green.
+ */
+.card {
+  --bar: linear-gradient(to right, #bae6fd, #1973d6);
+  --tile: linear-gradient(to bottom, #0b0f3d, #3b7be0);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px 28px 28px;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--landing-line);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px -10px rgba(12, 16, 67, 0.2);
+  transition:
+    transform 150ms,
+    box-shadow 150ms;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -14px rgba(12, 16, 67, 0.35);
+}
+
+.cardBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--bar);
+}
+
+.relic {
+  --bar: linear-gradient(to right, #24b24b, #68e452);
+  --tile: linear-gradient(to bottom, #0f5c2a, #2fbf55);
+}
+
+.cardIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--tile);
+  color: #ffffff;
+}
+
+/* The App Studio icon has its own background, so it replaces the tile. */
+.cardIcon:has(.appStudioIcon) {
+  background: none;
+}
+
+.appStudioIcon {
+  width: 100%;
+  height: 100%;
+}
+
+/* Turns the colored Relic logo white. */
+.relicIcon {
+  display: block;
+  height: 28px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.cardName {
+  margin: 0;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--landing-ink);
+}
+
+.cardDescription {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ifm-color-content-secondary);
+}
+
+.cardLink {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ifm-link-color);
+}
+
+/* Same arrow as the links on serverpod.dev. */
+.arrow {
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  transition: transform 150ms;
+}
+
+.row:hover .arrow,
+.row:focus-visible .arrow {
+  transform: translate(2px, -2px);
+}
+
+/* "Not sure where to start?" list */
+
+.start {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Two columns shared by every row, so the links start at the same point. */
+.rows {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border: 1px solid var(--landing-line);
+  border-radius: 16px;
+  background: var(--ifm-background-surface-color);
+}
+
+.row:first-child {
+  border-radius: 15px 15px 0 0;
+}
+
+.row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--landing-line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+  border-radius: 0 0 15px 15px;
+}
+
+.rowQuestion {
+  font-size: 1.125rem;
+  color: var(--ifm-color-content);
+}
+
+.rowLink {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ifm-link-color);
+  white-space: nowrap;
+}
+
+/* Help panel */
+
+.help {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 56px 32px;
+  border-radius: 20px;
+  color: #ffffff;
+  /* The dark card gradient from serverpod.dev. */
+  background: linear-gradient(to bottom, #000228 0%, #0f1750 40%, #232a6c 70%, #3c3f8a 100%);
+}
+
+.helpTitle {
+  margin: 0;
+  font-family: var(--landing-display-font);
+  font-weight: 900;
+  font-size: min(2.125rem, 11.5vw);
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.helpText {
+  margin: 0;
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.helpActions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.helpButtonFrame {
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.helpButton {
+  display: inline-flex;
+  padding: 14px 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.helpButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.helpButton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.helpButtonPrimary {
+  background: #2563eb;
+}
+
+.helpButtonPrimary:hover {
+  background: #1d4ed8;
+}
+
+/* Read by screen readers, hidden on screen. */
+.screenReaderOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*------------------------------------------------------------------------------
+ * Dark theme
+ *----------------------------------------------------------------------------*/
+
+/* Docs background with a faint version of the light theme's corner glows. */
+[data-theme='dark'] .hero {
+  background:
+    radial-gradient(38% 70% at 12% 10%, rgba(54, 231, 252, 0.07), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(36% 70% at 88% 0%, rgba(15, 116, 255, 0.1), rgba(0, 0, 0, 0) 70%);
+}
+
+[data-theme='dark'] .titleAccent {
+  background-image: linear-gradient(to right, #5aa2ff, #7dd3fc);
+}
+
+[data-theme='dark'] .card {
+  box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme='dark'] .card:hover,
+[data-theme='dark'] .card:focus-visible {
+  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme='dark'] .help {
+  border: 1px solid var(--landing-line);
+}
+
+/*------------------------------------------------------------------------------
+ * Narrow screens
+ *----------------------------------------------------------------------------*/
+
+/* In `em`, so the narrow layouts also apply at large font settings. */
+@media (max-width: 68.75em) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40em) {
+  .heroInner {
+    padding: 64px 16px 56px;
+  }
+
+  .main {
+    padding: 40px 16px 48px;
+    gap: 48px;
+  }
+
+  .title {
+    font-size: min(2.25rem, 11.5vw);
+  }
+
+  .searchBox {
+    gap: 8px;
+    padding-left: 14px;
+  }
+
+  .searchField {
+    font-size: 1rem;
+  }
+
+  /* "Try asking:" sits on its own line above the questions. */
+  .suggestionsLabel {
+    flex-basis: 100%;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 18px 20px;
+  }
+
+  .rowLink {
+    white-space: normal;
+  }
 }

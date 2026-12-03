@@ -322,7 +322,7 @@ See the [serialization documentation](../data-and-the-database/models/custom-ser
 
 ### Experimental features
 
-Experimental runtime APIs are on `pod.experimental`, such as `shutdownTasks` to [run code on shutdown](./running-your-server#run-code-on-shutdown) and `submitDiagnosticEvent` for [exception monitoring](../operations/exception-monitoring).
+Experimental runtime APIs are on `pod.experimental`, such as `shutdownTasks` to [run code on shutdown](./running-your-server#run-code-on-shutdown) and `submitDiagnosticEvent` for [exception monitoring](../operations/exception-monitoring). For every experimental and legacy feature and the page that documents it, see [Experimental and legacy features](../lookups/experimental-and-legacy-features).
 
 :::warning
 Experimental features may change or be removed in future versions.
