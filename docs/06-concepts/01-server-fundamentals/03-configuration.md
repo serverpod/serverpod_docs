@@ -185,10 +185,11 @@ The following table shows the built-in secrets that Serverpod uses for its core 
 | Environment variable             | Passwords file | Default | Description                                                          |
 | -------------------------------- | -------------- | ------- | -------------------------------------------------------------------- |
 | SERVERPOD_PASSWORD_database      | database       | -       | The password for the database.                                        |
-| SERVERPOD_PASSWORD_serviceSecret | serviceSecret  | -       | The token used to connect with Insights. Must be at least 20 characters. |
+| SERVERPOD_PASSWORD_serviceSecret | serviceSecret  | -       | The token used to connect with Insights. Must be longer than 20 characters. |
+| SERVERPOD_PASSWORD_healthCheckSecrets | healthCheckSecrets | - | Comma-separated secrets that unlock the body of the [health probes](../operations/health-checks#response-format). Each must be longer than 20 characters. |
 | SERVERPOD_PASSWORD_redis         | redis          | -       | The password for the Redis server.                                    |
 
-Each built-in secret also has a dedicated environment variable: `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
+Each built-in secret also has a dedicated environment variable: `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, `SERVERPOD_HEALTH_CHECK_SECRETS`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
 
 ### Secrets for first-party packages
 
