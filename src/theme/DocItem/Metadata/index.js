@@ -5,8 +5,7 @@ import {
   useDocsVersion,
 } from '@docusaurus/plugin-content-docs/client';
 import {
-  CARD_HEIGHT,
-  CARD_WIDTH,
+  cardMetaTags,
   openGraphImageForDoc,
 } from '@site/plugins/open-graph-images/shared';
 
@@ -32,21 +31,10 @@ export default function DocItemMetadata() {
       image={image}
     >
       {!isLast && <meta name="robots" content="noindex" />}
-      {generatedImage && (
-        <>
-          <meta property="og:image:width" content={String(CARD_WIDTH)} />
-          <meta property="og:image:height" content={String(CARD_HEIGHT)} />
-          <meta property="og:image:type" content="image/jpeg" />
-          <meta
-            property="og:image:alt"
-            content={`${metadata.title}, Serverpod documentation`}
-          />
-          <meta
-            name="twitter:image:alt"
-            content={`${metadata.title}, Serverpod documentation`}
-          />
-        </>
-      )}
+      {generatedImage &&
+        cardMetaTags(`${metadata.title}, Serverpod documentation`).map(
+          (tag) => <meta key={tag.property ?? tag.name} {...tag} />
+        )}
     </PageMetadata>
   );
 }

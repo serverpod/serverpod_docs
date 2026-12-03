@@ -11,7 +11,7 @@ const sidebarsCloud = {
     {
       type: 'link',
       label: 'Serverpod Framework',
-      href: '/',
+      href: '/framework',
       className: 'sidebar-mobile-product-switch sidebar-icon-serverpod-framework',
     },
   ],

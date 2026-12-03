@@ -33,7 +33,10 @@ const CONFIGURE_WEBPACK_UTILS = {
   currentBundler: { instance: { DefinePlugin: TestDefinePlugin } },
 };
 
-function temporaryPlugin(t, { baseUrl = '/', siteDir = SITE_DIR } = {}) {
+function temporaryPlugin(
+  t,
+  { baseUrl = '/', siteDir = SITE_DIR, options } = {}
+) {
   const temporaryDir = fs.mkdtempSync(
     path.join(os.tmpdir(), 'serverpod-og-plugin-')
   );
@@ -42,11 +45,14 @@ function temporaryPlugin(t, { baseUrl = '/', siteDir = SITE_DIR } = {}) {
   return {
     generatedFilesDir,
     outDir: path.join(temporaryDir, 'build'),
-    plugin: openGraphImagesPlugin({
-      siteDir,
-      generatedFilesDir,
-      baseUrl,
-    }),
+    plugin: openGraphImagesPlugin(
+      {
+        siteDir,
+        generatedFilesDir,
+        baseUrl,
+      },
+      options
+    ),
   };
 }
 
@@ -180,6 +186,19 @@ test('cards generate across multiple docs plugin instances', async (t) => {
   });
   const files = fs.readdirSync(path.join(generatedFilesDir, ASSET_DIRECTORY));
   assert.equal(files.length, 2);
+});
+
+test('extra cards generate for pages that are not docs', async (t) => {
+  const page = { title: 'Landing', description: 'Landing description' };
+  const { generatedFilesDir, plugin } = temporaryPlugin(t, {
+    options: { extraCards: [page, { title: '' }] },
+  });
+  await plugin.allContentLoaded({ allContent: docsContent([]) });
+  const id = cardId({ ...page, renderFingerprint: pluginFingerprint(plugin) });
+  assert.deepEqual(
+    fs.readdirSync(path.join(generatedFilesDir, ASSET_DIRECTORY)),
+    [`${id}.jpg`]
+  );
 });
 
 test('explicit document images take precedence over generated cards', () => {

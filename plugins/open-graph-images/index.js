@@ -150,34 +150,41 @@ module.exports = function openGraphImagesPlugin(context, options = {}) {
         const cardsById = new Map();
         let pageCount = 0;
 
+        function addCard({ title, description, source }) {
+          if (!shouldGenerateCard({ title })) {
+            return;
+          }
+
+          const id = cardId({ title, description, renderFingerprint });
+          pageCount += 1;
+
+          if (!cardsById.has(id)) {
+            cardsById.set(id, {
+              title,
+              description,
+              source,
+              logoSvg,
+              iconPng,
+              regularFontBuffer,
+              blackFontBuffer,
+              outputPath: path.join(generatedDir, `${id}.jpg`),
+            });
+          }
+        }
+
         for (const content of Object.values(instances)) {
           for (const version of content.loadedVersions || []) {
             for (const doc of version.docs || []) {
-              if (doc.frontMatter?.image != null || !shouldGenerateCard(doc)) {
-                continue;
-              }
-
-              const id = cardId({
-                title: doc.title,
-                description: doc.description,
-                renderFingerprint,
-              });
-              pageCount += 1;
-
-              if (!cardsById.has(id)) {
-                cardsById.set(id, {
-                  title: doc.title,
-                  description: doc.description,
-                  source: doc.source,
-                  logoSvg,
-                  iconPng,
-                  regularFontBuffer,
-                  blackFontBuffer,
-                  outputPath: path.join(generatedDir, `${id}.jpg`),
-                });
+              if (doc.frontMatter?.image == null) {
+                addCard(doc);
               }
             }
           }
+        }
+
+        // Pages that are not docs, such as the landing page.
+        for (const extra of options.extraCards ?? []) {
+          addCard({ ...extra, source: 'extraCards option' });
         }
 
         fs.mkdirSync(generatedDir, { recursive: true });
