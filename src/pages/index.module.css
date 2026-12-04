@@ -1,8 +1,8 @@
 /*
- * Docs landing page. The shared `--landing-*` colors, with their dark
- * values, and the navbar rules are under "Landing page" in
- * src/css/custom.css. Rules that need more than a color swap in dark mode
- * are grouped under "Dark theme" at the end of this file.
+ * Docs landing page. The shared `--docs-*` colors, with their dark values,
+ * are defined with the design tokens in src/css/custom.css. Rules that need
+ * more than a color swap in dark mode are grouped under "Dark theme" at the
+ * end of this file.
  */
 
 .page {
@@ -44,7 +44,7 @@
   font-size: min(3.625rem, 11.5vw);
   line-height: 1.1;
   letter-spacing: -0.01em;
-  color: var(--landing-ink);
+  color: var(--docs-ink);
 }
 
 .titleAccent {
@@ -133,7 +133,7 @@
 }
 
 .searchField input::placeholder {
-  color: var(--landing-muted);
+  color: var(--docs-muted);
   opacity: 1;
 }
 
@@ -171,12 +171,12 @@
 }
 
 .suggestionsLabel {
-  color: var(--landing-muted);
+  color: var(--docs-muted);
 }
 
 .chip {
   padding: 7px 14px;
-  border: 1px solid var(--landing-line-strong);
+  border: 1px solid var(--docs-line-strong);
   border-radius: 999px;
   background: var(--ifm-background-surface-color);
   color: var(--ifm-color-content);
@@ -185,7 +185,7 @@
 }
 
 .chip:hover {
-  border-color: var(--landing-muted);
+  border-color: var(--docs-muted);
 }
 
 /*------------------------------------------------------------------------------
@@ -207,7 +207,7 @@
   font-weight: 900;
   font-size: 1.875rem;
   line-height: 1.2;
-  color: var(--landing-ink);
+  color: var(--docs-ink);
 }
 
 /* Product cards */
@@ -232,7 +232,7 @@
   gap: 14px;
   padding: 30px 28px 28px;
   background: var(--ifm-background-surface-color);
-  border: 1px solid var(--landing-line);
+  border: 1px solid var(--docs-line);
   border-radius: 16px;
   box-shadow: 0 6px 20px -10px rgba(12, 16, 67, 0.2);
   transition:
@@ -294,7 +294,7 @@
   font-size: 1.3125rem;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--landing-ink);
+  color: var(--docs-ink);
 }
 
 .cardDescription {
@@ -335,7 +335,7 @@
 .rows {
   display: grid;
   grid-template-columns: 1fr auto;
-  border: 1px solid var(--landing-line);
+  border: 1px solid var(--docs-line);
   border-radius: 16px;
   background: var(--ifm-background-surface-color);
 }
@@ -351,7 +351,7 @@
   align-items: center;
   gap: 24px;
   padding: 22px 28px;
-  border-bottom: 1px solid var(--landing-line);
+  border-bottom: 1px solid var(--docs-line);
 }
 
 .row:last-child {
@@ -479,7 +479,7 @@
 }
 
 [data-theme='dark'] .help {
-  border: 1px solid var(--landing-line);
+  border: 1px solid var(--docs-line);
 }
 
 /*------------------------------------------------------------------------------
