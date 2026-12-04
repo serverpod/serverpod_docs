@@ -41,10 +41,6 @@ fields:
 
 Adding, changing, or removing the keyword changes the constraint in the database, so run `serverpod create-migration` afterwards.
 
-:::note
-Synced tables need `deferred` on every relation with a non-nullable foreign key. See [Model synced data](../offline-sync/modeling).
-:::
-
 ## Defer the check in a transaction
 
 A `deferred` relation is checked at commit already, so ordinary transactions can write the rows in any order:
@@ -78,4 +74,3 @@ On SQLite the `deferConstraints` setting defers every foreign key check in the t
 
 - [Referential actions](referential-actions): what happens to related rows when the row they point to is deleted or its id changes.
 - [Transactions](../transactions): isolation levels, savepoints, and rollback.
-- [Model synced data](../offline-sync/modeling): the relation rules for synced tables, including `deferred`.

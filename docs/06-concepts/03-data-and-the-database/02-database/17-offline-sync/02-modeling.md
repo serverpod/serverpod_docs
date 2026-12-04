@@ -17,15 +17,15 @@ The `serverpod generate` command reports any synced table model that breaks thes
 | The id is a UUID | Leave `id` out and Serverpod adds one, or declare `id: UuidValue?, defaultPersist=random_v7`. The id is generated wherever the row is created, so a row created offline has its id right away. |
 | Relations connect only synced tables | To point at a row in a table that doesn't sync, store its id in a plain field without `relation`. Give the field the same type as that table's id. |
 | Required relations are deferred | Add [`deferred`](../relations/deferrable-constraints) to every relation with a non-nullable foreign key, because a merge can add a child row before its parent. |
-| Unique indexes are per space | List `spaceId` in the index's fields, as in `fields: spaceId, name`. |
+| Unique indexes are per space | List `spaceId` in the index's fields, as in `fields: spaceId, name`. An index made only of nullable foreign keys to synced tables can leave it out, such as the index of a one-to-one relation. |
 | Unique indexes have a field offline sync can replace | Include a `String`, a nullable field, or a `UuidValue` without a relation. When two rows conflict, offline sync gives the losing row a replacement value in that field. |
-| One-to-one relations are optional | Make the foreign key nullable. Its unique index doesn't need `spaceId`. |
+| One-to-one relations are optional | Make the foreign key nullable. |
 | Every field reaches every member's device | Keep secrets and server-only data in tables that don't sync, because synced fields can't use `scope=serverOnly`. |
 
 Two more rules apply, but `serverpod generate` doesn't check them:
 
 - **Unique indexes can't include JSON fields.** That covers `List`, `Map`, `Set`, and nested model fields. The server and the app throw a `StateError` when they first use the database.
-- **Relations can't reach another space.** A child row whose parent is in another space is hidden, because the parent counts as missing. To link to a row in another space, store its id in a plain `UuidValue` field without `relation`. Look it up with a second query, which can come back empty.
+- **Relations can't reach another space.** A parent in another space counts as missing, so the child is handled as [Relations after a merge](how-merges-work#relations-after-a-merge) describes. To link to a row in another space, store its id in a plain `UuidValue` field without `relation`. Look it up with a second query, which can come back empty.
 
 ## Design for concurrent edits
 
@@ -57,19 +57,20 @@ UuidValue tagId(UuidValue spaceUuid, String name) =>
     const Uuid().v5obj(spaceUuid.uuid, 'tag:${name.trim().toLowerCase()}');
 ```
 
-Two rules keep derived ids working:
+Three rules keep derived ids working:
 
-- **Build the id from the space's UUID.** An id can belong to only one space. If two spaces derive the same id, the device that syncs the second row fails with `OfflineSyncIntegrityViolationException` and can't sync until the row is fixed.
+- **Derive ids only from data that identifies one thing.** Rows with the same id merge into one row, so two different tasks that share a title, such as "Buy milk", would become one.
+- **Build the id from the space's UUID.** An id can belong to only one space. If two spaces derive the same id, the second row is rejected, and the device that synced it can't sync until the row is fixed. [Troubleshooting](setup#troubleshooting) shows how to find the row.
 - **Insert with [`ignoreConflicts: true`](../crud#ignoring-conflicts) to skip rows that already exist.** Another device may have created the row already. The insert also [restores the row](deleted-rows#restore-a-row) if a user deleted it.
 
 ## Choose `onDelete` for each relation
 
-Sometimes one device deletes a parent row while another device adds a child row to it. The relation's [`onDelete`](../relations/referential-actions) action decides the result after the merge:
+Sometimes one device deletes a parent row while another device adds a child row to it. The merge gives the same result as deleting the parent in a database that already has the new child, so the relation's [`onDelete`](../relations/referential-actions) action decides it:
 
 | Relationship | `onDelete` | Result after the merge |
 | --- | --- | --- |
 | A child owned by its parent, such as a task in a project | `Cascade` | The child is hidden with the parent, and comes back if the parent is restored. |
-| A child that must keep its parent, such as a line on an invoice | `Restrict`, `NoAction`, or none | The delete is undone, and the parent reappears with the child. |
+| A child that must keep its parent, such as a line on an invoice | `Restrict`, `NoAction`, or none | The delete is undone, and the parent reappears with the child. If the children that blocked it are deleted later, the parent is hidden again. |
 | An optional link, such as an assignee | `SetNull`, with a nullable foreign key | The child stays, and its foreign key reads `null`. The foreign key points to the parent again if the parent is restored. |
 | A child that falls back to a default parent, such as a note that moves to an Inbox folder | `SetDefault` | The child's foreign key reads its default value while the row it points to is visible in the same space. Otherwise the delete is undone. |
 

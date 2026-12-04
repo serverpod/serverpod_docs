@@ -8,7 +8,7 @@ To set up offline sync, you add the offline sync packages, mark the tables to sy
 
 ## Before you start
 
-- Your app signs users in with the [authentication module](../../../authentication/get-started). Offline sync doesn't work with the legacy auth module.
+- Offline sync requires a signed-in user whose user id is a UUID, which Serverpod's [authentication module](../../../authentication/get-started) provides by default.
 
 ## Add the packages
 
@@ -29,6 +29,10 @@ flutter pub add serverpod_offline_sync_client
 The `pub add` command picks the newest version that works with your project's Serverpod version.
 
 ## Mark the tables to sync
+
+:::warning
+An existing table usually needs remodeling before it can sync. Marking it changes its id to a UUID and limits its relations to other synced tables. [Model synced data](modeling) lists the rules.
+:::
 
 Offline sync only syncs the tables you mark. Mark each one, then regenerate the code and migrate the database:
 
@@ -57,9 +61,10 @@ Your server needs no code of its own to sync. If your server code reads or write
 
 ## Open the local database
 
-After the user signs in, open the local database with `createSyncSession`, not `createSession`. Pass the user's id as `persistentUserId`:
+In your Flutter app, after the user signs in, open the local database with `createSyncSession`, not `createSession`. Pass the user's id as `persistentUserId`:
 
 ```dart
+import 'package:flutter/foundation.dart';
 import 'package:serverpod_offline_sync_client/serverpod_offline_sync_client.dart';
 
 final userId = client.auth.authInfo!.authUserId;
@@ -94,9 +99,9 @@ final subscription = client.offlineSync.syncContinuously(session);
 
 A continuous sync sends and receives changes as they happen, until you cancel it or the connection drops.
 
-## Check that sync works
+## See sync working
 
-To confirm sync works, make a change on one device and check that it reaches another:
+Make a change on one device and watch it reach another:
 
 1. Sign in as the same user on two devices, such as two simulators.
 2. Start the sync on both devices.
@@ -104,36 +109,60 @@ To confirm sync works, make a change on one device and check that it reaches ano
 
 ## Restart after the connection drops
 
-A continuous sync stops when the connection drops, and it doesn't restart by itself. To find out when it stops, await `subscription.done`. The `await` throws if the sync failed. Start a new sync after a short pause:
+A continuous sync stops when the connection drops, and it doesn't restart by itself. To find out when it stops, await `subscription.done`. The `await` throws if the sync failed. Start a new sync when the device is back online, or after a short pause:
 
 ```dart
-var _syncing = false;
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:serverpod_offline_sync_client/serverpod_offline_sync_client.dart';
+
+final updateRequired = ValueNotifier(false);
+Object? _syncRun;
 OfflineSyncSubscription? _subscription;
+Completer<void>? _backOnline;
+
+void _onConnectivityChanged(bool connected) {
+  final backOnline = _backOnline;
+  if (connected && backOnline != null && !backOnline.isCompleted) {
+    backOnline.complete();
+  }
+}
 
 Future<void> keepSyncing() async {
-  _syncing = true;
-  while (_syncing) {
+  final run = Object();
+  _syncRun = run;
+  client.connectivityMonitor?.addListener(_onConnectivityChanged);
+  while (_syncRun == run) {
+    final backOnline = _backOnline = Completer<void>();
     _subscription = client.offlineSync.syncContinuously(session);
     try {
       await _subscription!.done;
     } on OfflineSyncTablesHashMismatchException {
-      // The app and the server have different synced schemas.
-      // Retrying won't help, so ask the user to update the app.
-      _syncing = false;
+      // The app and the server have different synced schemas, so retrying
+      // won't help. Show an "Update required to sync" message.
+      updateRequired.value = true;
+      return;
     } catch (_) {
-      // The connection dropped or the sync failed. Try again after a pause.
+      // The connection dropped or the sync failed.
     }
-    if (_syncing) await Future<void>.delayed(const Duration(seconds: 5));
+    if (_syncRun != run) return;
+    // Try again when the device is back online, or after 5 seconds.
+    await Future.any([
+      backOnline.future,
+      Future<void>.delayed(const Duration(seconds: 5)),
+    ]);
   }
 }
 
 Future<void> stopSync() async {
-  _syncing = false;
+  _syncRun = null;
+  client.connectivityMonitor?.removeListener(_onConnectivityChanged);
   await _subscription?.cancel();
 }
 ```
 
-Call `keepSyncing` after the user signs in.
+Call `keepSyncing` after the user signs in. It listens to the `FlutterConnectivityMonitor` that a new Serverpod Flutter app attaches to the client. A new sync starts as soon as the device is back online, or after 5 seconds if the server is still unreachable. Each call owns its run, so a quick sign-out and sign-in never leaves two syncs running. Show an update prompt while `updateRequired` is true.
 
 ## Close the database
 
@@ -148,8 +177,9 @@ await session.close();
 
 - **Sync fails with `ServerpodClientUnauthorized`.** The user isn't signed in, and sync only works for a signed-in user. Start the sync after the user signs in.
 - **Sync fails with `OfflineSyncTablesHashMismatchException`.** The app and the server have different versions of the synced tables, because one of them is out of date. Update the one that's behind. See [Change a synced schema](schema-changes).
-- **Sync throws `This database session is not wrapped with OfflineSyncDatabaseSession`.** The session came from `createSession`, which opens a local database without sync. Open the database with `createSyncSession` instead.
+- **Sync throws `This database is not an OfflineSyncDatabase`.** The session came from `createSession`, which opens a local database without sync. Open the database with `createSyncSession` instead.
 - **A server write throws `No user clock found for transaction or persistent user ID`.** Your server code wrote to a synced table outside `transactionForUser`. Run the write inside `transactionForUser`, as [Read and write on the server](spaces#read-and-write-on-the-server) shows.
+- **Sync fails with `OfflineSyncIntegrityViolationException`.** The server or the device rejected a change it couldn't merge, such as a row whose id another space already uses. It recorded the reason in its `offline_sync_integrity_violations` table. When the server rejects the change, the device sees `ConnectionClosedException` instead, and its sync keeps failing. Check that table on the server and on the device for the row (`domainTableName`, `uuidRowId`) and the reason (`type`), then fix that row.
 
 ## Related
 

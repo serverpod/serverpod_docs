@@ -14,7 +14,7 @@ A row is hidden for one of three reasons. Offline sync stores the reason as a `C
 | --- | --- |
 | A user deleted it, on any device. | `userDelete` |
 | A user deleted its parent, and `Cascade` deleted it too. | `userCascadeDelete` |
-| A merge hid it, because its parent was deleted on another device or a required parent is missing. | `foreignKeyCascade` |
+| A merge hid it, because its parent was deleted on another device or is missing. | `foreignKeyCascade` |
 
 ## Delete rows
 
@@ -56,7 +56,7 @@ final task = await Task.db.findFirstRow(
 
 ## Build a trash
 
-To list only what users deleted, without the rows a merge hid:
+To list only what users deleted, without the rows a merge hid, run these steps in your app:
 
 1. Read the ids of the rows users deleted. The `CrdtDataRow` table records each row's visibility:
 
@@ -83,6 +83,8 @@ To list only what users deleted, without the rows a merge hid:
    );
    ```
 
+Don't run these steps in an endpoint, where they could return other users' deleted rows.
+
 ## Restore a row
 
 To restore a deleted row, insert it again with the same id, on a device that has the deleted row. The restore syncs to every device:
@@ -99,7 +101,7 @@ Insert the row with that value unchanged. Offline sync recognizes it and restore
 
 A restore follows these rules:
 
-- **A restore writes the whole row again.** Edits from other devices that this device hasn't received yet lose to it. Edits made after the restore still win.
+- **A restore writes the whole row again.** Like any [full-row save](how-merges-work#which-edit-wins), it gives every column a new timestamp. Edits with an older timestamp lose to it, and edits with a newer one still win, even if this device hasn't received them yet.
 - **Children deleted with the parent stay deleted.** Rows a merge hid come back with their parent. To bring back rows that a `Cascade` delete hid, insert them again too.
 - **Some writes restore rows without meaning to.** An `insert` with `ignoreConflicts: true`, an `upsert`, or an `upsertRow` brings back a row the device holds as deleted.
 - **A device that never had the row can't restore it.** Its insert counts as new and loses to the delete.

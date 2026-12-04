@@ -1,5 +1,5 @@
 ---
-description: Offline sync tests that use withServerpod need offline sync turned on in the test group, a server session for synced writes, and rollbacks turned off.
+description: Offline sync tests that use withServerpod need offline sync turned on in each test group and rollbacks turned off for synced writes.
 ---
 
 # Test offline sync
@@ -8,7 +8,7 @@ The [`withServerpod`](../../../testing/get-started) test helper starts a test se
 
 ## Turn on offline sync in a test group
 
-Pass the offline sync [database interceptor](../database-interceptors) to `withServerpod`, initialize offline sync on the test server, and create a server session for synced reads and writes:
+Turn off rollbacks, pass the offline sync [database interceptor](../database-interceptors) to `withServerpod`, and initialize offline sync on the test server:
 
 ```dart
 import 'package:my_project_server/src/generated/protocol.dart';
@@ -24,19 +24,17 @@ void main() {
     rollbackDatabase: RollbackDatabase.disabled,
     databaseInterceptor: offlineSyncDatabaseInterceptor,
     (sessionBuilder, endpoints) {
-      late Session session;
-
-      setUpAll(() async {
-        final pod = sessionBuilder.build().serverpod
-          ..initializeOfflineSync(syncTables: syncTables);
-        session = await pod.createSession(enableLogging: false);
+      setUpAll(() {
+        sessionBuilder
+            .build()
+            .serverpod
+            .initializeOfflineSync(syncTables: syncTables);
       });
 
-      tearDownAll(() async => session.close());
-
       test('when a user adds a task, then they can read it', () async {
+        final session = sessionBuilder.build();
         final userId = const Uuid().v7obj();
-        final tasks = await session.offlineSyncDb.transactionForUser(
+        final tasks = await session.db.transactionForUser(
           userId,
           (transaction) async {
             await Task.db.insertRow(
@@ -54,11 +52,10 @@ void main() {
 }
 ```
 
-Three details make this setup work:
+Two details make this setup work:
 
 - **Initialize before you create sessions.** The interceptor only adds offline sync to sessions created after `initializeOfflineSync` runs.
-- **Use the session from `pod.createSession` for synced tables.** On a session from `sessionBuilder`, `session.offlineSyncDb` throws.
-- **Turn off rollbacks, and give each test its own user.** The test's [rollback](../../../testing/configuration#rollbackdatabase) doesn't undo writes made through the session from `pod.createSession`. Reads inside `transactionForUser` return only rows from that user's spaces.
+- **Turn off rollbacks, and give each test its own user.** The test's [rollback](../../../testing/configuration#rollbackdatabase) doesn't undo writes inside `transactionForUser`. On SQLite, those writes also hang until the test times out. Reads inside `transactionForUser` return only rows from that user's spaces.
 
 :::note
 If your server also has its own database interceptor, call it inside offline sync's interceptor, as the generated server does:
@@ -72,35 +69,19 @@ databaseInterceptor: (session, inner) =>
 
 ## Test endpoints that use synced tables
 
-The generated test tools call your endpoints with the same kind of session as `sessionBuilder`, so an endpoint that uses `session.offlineSyncDb` throws in a test. To test the endpoint's synced code, move it into a function that both the endpoint and the test call:
+In a group set up this way, call endpoints that use synced tables through the generated test tools, as you would any endpoint. The endpoint takes the user id from `session.authenticated`, so give the call a [signed-in user](../../../testing/writing-tests#simulate-authentication):
 
-1. In your server code, put the synced reads and writes in a function that takes a `Session`:
-
-   ```dart
-   Future<List<Task>> tasksFor(Session session, UuidValue userId) {
-     return session.offlineSyncDb.transactionForUser(
-       userId,
-       (transaction) => Task.db.find(session, transaction: transaction),
-     );
-   }
-   ```
-
-2. In your endpoint, call the function:
-
-   ```dart
-   Future<List<Task>> myTasks(Session session) =>
-       tasksFor(session, session.authenticated!.authUserId);
-   ```
-
-3. In your test, call the function with the session from `pod.createSession`:
-
-   ```dart
-   final tasks = await tasksFor(session, userId);
-   ```
-
-:::note
-Endpoint methods that only use `session.offlineSync.spaces` to manage spaces still work through the test tools.
-:::
+```dart
+final userId = const Uuid().v7obj();
+final tasks = await endpoints.task.myTasks(
+  sessionBuilder.copyWith(
+    authentication: AuthenticationOverride.authenticationInfo(
+      userId.uuid,
+      {},
+    ),
+  ),
+);
+```
 
 ## Test the device side
 

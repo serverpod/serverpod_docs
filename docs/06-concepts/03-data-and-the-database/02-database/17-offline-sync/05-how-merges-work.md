@@ -25,10 +25,10 @@ A delete hides a row, and an insert with the same id restores it. When one devic
 
 ## Relations after a merge
 
-On a single device, each write is checked as in any database, so a write that breaks a relation throws. A merge never leaves a child row pointing at a missing parent, because of these rules:
+On a single device, a write that breaks a relation throws, as in any database. A reference to a parent in another space is the exception. It doesn't throw, and the child is treated as if its parent were missing. A merge never leaves a child row pointing at a missing parent, because of these rules:
 
 - **The relation's `onDelete` action decides what happens to a new child.** That's a child another device adds while one device deletes the parent. See [Choose `onDelete` for each relation](modeling#choose-ondelete-for-each-relation).
-- **A row whose required parent is missing is hidden.** This happens when the parent belongs to another space, or is deleted or missing on this device.
+- **A row whose parent is missing is hidden, unless its relation uses `SetNull` or `SetDefault`.** This happens when the parent belongs to another space, or is deleted or missing on this device.
 - **A chain of deletes applies whole or not at all.** If a `Cascade` delete reaches a row that can't be deleted, such as a row with a `Restrict` child, every row in the chain stays visible.
 
 ## Unique values after a merge
@@ -57,7 +57,7 @@ A merge can show a value other than the one a device wrote. The written value is
 | --- | --- | --- |
 | A foreign key that reads `null` or its default | The parent was deleted on another device, and the relation uses `SetNull` or `SetDefault` | The parent is restored |
 | A `__conflict__` value or another replacement | Another row set the value first | That row is deleted or changes its value |
-| A missing row | Its required parent is missing or hidden | The parent comes back |
+| A missing row | Its parent is missing or hidden | The parent comes back |
 
 ## Related
 

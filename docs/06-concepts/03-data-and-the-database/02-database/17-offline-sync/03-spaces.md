@@ -25,7 +25,7 @@ class ProjectEndpoint extends Endpoint {
   Future<UuidValue> createProject(Session session, String name) async {
     final userId = session.authenticated!.authUserId;
     final spaceUuid = await session.offlineSync.spaces.createFor(userId);
-    await session.offlineSyncDb.transactionForUser(
+    await session.db.transactionForUser(
       userId,
       (transaction) => Project.db.insertRow(
         session,
@@ -39,7 +39,7 @@ class ProjectEndpoint extends Endpoint {
 }
 ```
 
-The `createFor` method creates the space and makes the user a `readWrite` member. The insert runs in `transactionForUser` with the new space's UUID, so the project row belongs to that space. [Read and write on the server](#read-and-write-on-the-server) covers the rules for server code.
+The `createFor` method creates the space, makes the user a `readWrite` member, and commits right away. The insert then runs in `transactionForUser` with the new space's UUID, so the project row belongs to that space. If the insert fails, the empty space stays, and calling the endpoint again creates a second one. [Read and write on the server](#read-and-write-on-the-server) covers the rules for server code.
 
 Add and list members with `grant` and `members`. The `grant` method also changes an existing member's role:
 
@@ -72,15 +72,15 @@ After you revoke a member:
 
 - Their device stops showing the space's rows on its next sync.
 - The rows stay in that device's local database, so the member keeps a copy of the space's data.
-- Their unsynced changes to the space are never uploaded.
+- Their unsynced changes to the space stay on the device and upload only if the member gets write access again.
 
 ## Read and write on the server
 
-On the server, use `session.offlineSyncDb` for synced tables, and run every read and write in `transactionForUser`:
+On the server, run every read and write of synced tables in `session.db.transactionForUser`:
 
 ```dart
 final userId = session.authenticated!.authUserId;
-final tasks = await session.offlineSyncDb.transactionForUser(
+final tasks = await session.db.transactionForUser(
   userId,
   (transaction) => Task.db.find(
     session,
@@ -117,6 +117,8 @@ If the user can't write to the space, the write throws and nothing is written:
 - A `readOnly` member gets `OfflineSyncSpaceRoleException`.
 - A user who isn't a member gets `OfflineSyncSpaceMembershipException`.
 
+To write to several spaces in one transaction, use `transactionForSpaces`, as [Move data into a shared space](#move-data-into-a-shared-space) shows.
+
 Unlike on the server, reads need no transaction. They return rows from every space the user belongs to. To read one space only, add `t.spaceEquals(spaceUuid)` to the `where` clause.
 
 The `spaceId` field reads as `null` in your app, so it can't tell you a row's space. Instead, store the space's UUID on the row the space is for, like `spaceUuid` on `Project`.
@@ -136,7 +138,10 @@ await session.db.transactionForSpaces(userId, {userId, spaceUuid}, (spaces) asyn
 });
 ```
 
-Overlapping `runForSpace` calls throw a `StateError`, so await each one before you start the next.
+Two rules apply to the move:
+
+- **Copy related rows together.** [Relations can't reach another space](modeling#rules-for-synced-tables), so point each copy's foreign keys at the other copies.
+- **Await each `runForSpace` call before you start the next.** Overlapping calls throw a `StateError`.
 
 ## Check membership on the device
 
@@ -156,4 +161,4 @@ The `roleOf` method returns `null` if the user isn't a member, or if the device 
 
 - [Offline sync](../offline-sync): how sync works and the rules every write follows.
 - [Model synced data](modeling): what to keep in one space, and links between spaces.
-- [Test offline sync](testing): testing code that uses `session.offlineSyncDb`.
+- [Test offline sync](testing): testing server code that uses synced tables.

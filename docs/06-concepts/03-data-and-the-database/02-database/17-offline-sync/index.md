@@ -95,4 +95,3 @@ Each page covers one part of working with synced data:
 
 - [Client-side database](client-side-database): the local database synced tables live in, with sessions, device migrations, the web files, and `watch`.
 - [Tables](tables#choosing-where-a-table-lives): the `database` keyword and its values.
-- [serverpod_offline_sync on pub.dev](https://pub.dev/packages/serverpod_offline_sync): the module's versions and the Serverpod version each one requires.
