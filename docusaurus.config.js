@@ -90,7 +90,8 @@ const config = {
             position: 'right',
           },
           // `doc` items are highlighted on every page of their docs. Outside
-          // the Framework docs, the Framework link opens the latest version.
+          // the Framework docs, the Framework link opens the version the
+          // reader last picked, or the latest version.
           {
             type: 'doc',
             docId: 'index',
