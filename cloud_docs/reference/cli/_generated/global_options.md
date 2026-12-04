@@ -16,7 +16,8 @@ Global options:
 -d, --project-dir                         The path to the Serverpod Cloud project server directory.
     --project-config-file                 The path to the Serverpod Cloud project configuration file
                                           (defaults to <server-package>/scloud.yaml)
-    --timeout=<integer[us|ms|s|m|h|d]>    The timeout for the connection to the Serverpod Cloud API.
+    --timeout=<integer[us|ms|s|m|h|d]>    The timeout for connections to the Serverpod Cloud API,
+                                          and for an upload that makes no progress.
                                           (defaults to "1m")
     --yes                                 Automatically accept confirmation prompts.
     --non-interactive                     Never wait for user input, fail with an error instead. For
@@ -42,6 +43,7 @@ Management
   project      Manage Serverpod Cloud projects.
 
 Mission Control
+  app          Publish and follow the apps of a Serverpod project.
   build        View build logs and manage build secrets.
   db           Manage Serverpod Cloud DBs.
   deploy       Deploy a Serverpod project to the cloud.
@@ -50,6 +52,7 @@ Mission Control
   password     Manage Serverpod Cloud passwords.
   status       Show project and deployment status.
   storage      Manage file storage for a project.
+  top          Show a live overview of a project.
   variable     Manage Serverpod Cloud environment variables and secrets for a project.
 
 Run "scloud help <command>" for more information about a command.

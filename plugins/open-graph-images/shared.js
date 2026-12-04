@@ -62,11 +62,23 @@ function openGraphImageForDoc({
   };
 }
 
+// Attributes of the `<meta>` tags that describe a generated card.
+function cardMetaTags(alt) {
+  return [
+    { property: 'og:image:width', content: String(CARD_WIDTH) },
+    { property: 'og:image:height', content: String(CARD_HEIGHT) },
+    { property: 'og:image:type', content: 'image/jpeg' },
+    { property: 'og:image:alt', content: alt },
+    { name: 'twitter:image:alt', content: alt },
+  ];
+}
+
 module.exports = {
   CARD_HEIGHT,
   CARD_WIDTH,
   PUBLIC_PATH,
   cardId,
+  cardMetaTags,
   cardPath,
   normalizeMetadata,
   openGraphImageForDoc,

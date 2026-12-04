@@ -95,6 +95,8 @@ withServerpod('Given AuthenticatedExample endpoint', (sessionBuilder, endpoints)
 });
 ```
 
+An override only sets who the call runs as. A call that reaches the authentication module itself, such as email sign-up, also needs the authentication services set up. See [Endpoints that use the authentication module](advanced-examples#endpoints-that-use-the-authentication-module).
+
 ## Seed the database
 
 Build a session and use it for database calls exactly as your server code would:
@@ -129,7 +131,7 @@ The generated file exports these, so you can name them in a test without importi
 | `ServerpodUnauthenticatedException` | An endpoint call was made without authentication and the endpoint requires it. |
 | `ServerpodInsufficientAccessException` | The authentication used did not carry the scopes the endpoint requires. |
 | `ConnectionClosedException` | A stream connection closed with an error, for example because authentication was revoked. |
-| `InvalidConfigurationException` | The endpoint ran database calls or transactions in parallel, which the automatic rollback cannot wrap. See [`rollbackDatabase`](configuration#rollbackdatabase). |
+| `InvalidConfigurationException` | Database calls or transactions ran in parallel, a transaction started inside another, or a query was watched. The automatic rollback can't wrap any of these. See [`rollbackDatabase`](configuration#rollbackdatabase). |
 
 The test server also throws when it fails to start or takes longer than the start timeout. That error type is not exported, so you cannot catch it by name, but the message says which of the two happened.
 

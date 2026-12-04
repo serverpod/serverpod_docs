@@ -37,7 +37,17 @@ curl http://localhost:8080/readyz
 
 The probes follow the [draft standard for health check responses](https://datatracker.ietf.org/doc/html/draft-inadarei-api-health-check-06).
 
-Requests without valid authentication get the status code and an empty body, so nothing about your dependencies is exposed publicly. An authenticated request gets the same status code plus a body. Any credential your server's authentication handler accepts unlocks the body, with no particular scope required.
+Requests without a valid secret get the status code and an empty body, so nothing about your dependencies is exposed publicly. A request that sends a valid secret gets the same status code plus a body. Your users' credentials do not unlock it.
+
+The secret is either the `serviceSecret` or one of the `healthCheckSecrets` from your [passwords](../server-fundamentals/configuration#built-in-secrets). Send it as a bearer token in the form `<name>:<secret>`, where the name is any label for the caller:
+
+```bash
+curl -H "Authorization: Bearer monitoring:$HEALTH_CHECK_SECRET" http://localhost:8080/readyz
+```
+
+Give monitoring tools one of the `healthCheckSecrets` rather than the `serviceSecret`, since it unlocks only this body and not Insights. `healthCheckSecrets` is a comma-separated list, so you can rotate a secret without a gap. Add the new one, switch your tools over, then remove the old one. Each secret must be longer than 20 characters, and a shorter one is ignored with a warning at startup.
+
+With a valid secret, the body looks like this:
 
 ```json
 {

@@ -95,26 +95,48 @@ var companies = await Company.db.find(
 - [Vector](vector-and-geography-fields#vector-fields) queries are not supported, and [geography](vector-and-geography-fields#geography-fields) values round-trip through CRUD but throw on spatial query operations.
 - Column types and encodings differ from Postgres. See [Field types](../models/field-types#postgres-vs-sqlite).
 
-## Sync tables with the server
+## Rebuild widgets when data changes
 
-:::warning
-Offline sync is experimental. The `serverpod_offline_sync` module is still in development and not yet ready for production use.
-:::
+To keep a widget in sync with the database, [watch](crud#watching-rows) a query and pass the stream to a `StreamBuilder`. The builder runs with the current rows, then again after every committed write to the watched tables. This example assumes the widget receives the session as `session`:
+
+```dart
+class _CompanyListState extends State<CompanyList> {
+  // Create the stream once, so rebuilds don't restart the query.
+  late final _companies = Company.db.watch(
+    widget.session,
+    orderBy: (t) => t.name,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder(
+      stream: _companies,
+      builder: (context, snapshot) {
+        final companies = snapshot.data ?? [];
+        return ListView(
+          children: [for (final company in companies) Text(company.name)],
+        );
+      },
+    );
+  }
+}
+```
+
+The `StreamBuilder` cancels its subscription when the widget is removed, which stops the watch.
+
+## Sync tables with the server
 
 A table with `database: sync` behaves like `database: all` and is additionally kept in sync between the device and the server by the `serverpod_offline_sync` module. Changes made while offline are merged on the next sync. The module tracks every operation and resolves conflicts itself, so your code never intervenes.
 
-Enable the experimental feature and register the module in `config/generator.yaml` (or pass `--experimental-features databaseSync` on the command line):
+Register the module in `config/generator.yaml`:
 
 ```yaml
 modules:
   serverpod_offline_sync:
     nickname: offline_sync
-
-experimental_features:
-  databaseSync: true
 ```
 
-Add `serverpod_offline_sync_server` to the server package and `serverpod_offline_sync_client` to the client package. Then mark the model. Sync tables need a UUID primary key. Serverpod adds a `spaceId` field for you, which links each row to the space that owns it: the user's personal space or a shared space.
+Add `serverpod_offline_sync_server` to the server package and `serverpod_offline_sync_client` to the client package. Then mark the model. Sync tables need a UUID primary key. Serverpod adds a `spaceId` field for you, which links each row to the space that owns it, either the user's personal space or a shared space.
 
 ```yaml
 class: Person

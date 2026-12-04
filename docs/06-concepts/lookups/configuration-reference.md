@@ -98,6 +98,7 @@ Secrets are read from `config/passwords.yaml` and can be overridden per secret t
 | `SERVERPOD_PASSWORD_<name>` | Any secret; the prefix is stripped (`SERVERPOD_PASSWORD_database` → `database`). |
 | SERVERPOD_DATABASE_PASSWORD     | database                                                                         |
 | SERVERPOD_SERVICE_SECRET        | serviceSecret                                                                    |
+| SERVERPOD_HEALTH_CHECK_SECRETS  | healthCheckSecrets                                                               |
 | SERVERPOD_REDIS_PASSWORD        | redis                                                                            |
 
 ## Code generation
@@ -114,8 +115,7 @@ Options for `config/generator.yaml`, which configures `serverpod generate`.
 | modules                       | map    | -                           | Module dependencies with optional nicknames.                                                |
 | extraClasses                  | list   | -                           | List of custom serializable classes to include in code generation.                          |
 | serialize_as_jsonb_by_default | bool   | false                       | When true, all serializable fields default to `jsonb` storage instead of `json`.            |
-| features                      | map    | \{database: true\}          | Feature flags. Currently only `database` is supported.                                      |
-| experimental_features         | map    | -                           | Experimental features. Available keys: `databaseSync` (enables `database: sync`) and `all`.  |
+| experimental_features         | map    | -                           | Experimental code generation features. No option needs it, so it has no effect.             |
 
 ## Related
 

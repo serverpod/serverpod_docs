@@ -59,10 +59,20 @@
   );
 
   /* Navbar */
-  --ifm-navbar-height: 3.25rem;
+  --ifm-navbar-height: 4rem;
   --ifm-navbar-item-padding-vertical: 0.2rem;
   --ifm-navbar-item-padding-horizontal: 0.65rem;
-  --ifm-navbar-background-color: #f7f7fb;
+  --ifm-navbar-background-color: var(--ifm-background-surface-color);
+  --ifm-navbar-link-color: var(--ifm-color-content-secondary);
+  --ifm-navbar-link-hover-color: var(--docs-ink);
+
+  /* Text and border colors shared by the navbar, footer, and landing page. */
+  --docs-ink: #0c1043;
+  --docs-muted: #6b7280;
+  --docs-line: #e5e7eb;
+  --docs-line-strong: #d1d5db;
+  --docs-surface-subtle: #f7f8fc;
+  --docs-navbar-line: rgba(0, 0, 0, 0.05);
 
   /* Sidebar (left nav) */
   --ifm-menu-color: #5b6474;
@@ -78,7 +88,8 @@
  * Design tokens — dark theme
  *----------------------------------------------------------------------------*/
 
-[data-theme='dark'] {
+/* `html` is needed to outrank Infima's own dark theme values. */
+html[data-theme='dark'] {
   --ifm-color-primary: #99c0ff;
   --ifm-color-primary-dark: #70a7ff;
   --ifm-color-primary-darker: #5c9aff;
@@ -94,7 +105,13 @@
   --ifm-menu-color-active: #99c0ff;
   --ifm-menu-color-background-active: transparent;
   --ifm-menu-color-background-hover: transparent;
-  --ifm-navbar-background-color: #242526;
+
+  --docs-ink: #f3f5fb;
+  --docs-muted: #9aa3b5;
+  --docs-line: rgba(255, 255, 255, 0.12);
+  --docs-line-strong: rgba(255, 255, 255, 0.24);
+  --docs-surface-subtle: #2d2e31;
+  --docs-navbar-line: rgba(255, 255, 255, 0.05);
 }
 
 /*------------------------------------------------------------------------------
@@ -117,6 +134,11 @@ samp {
  * Navbar
  *----------------------------------------------------------------------------*/
 
+.navbar {
+  border-bottom: 1px solid var(--docs-navbar-line);
+  box-shadow: none;
+}
+
 .navbar__search-input {
   font-size: 0.875rem;
   height: 1.75rem;
@@ -130,7 +152,7 @@ samp {
  * and collide with DocSearch’s absolutely positioned search (≤996px).
  */
 .navbar__link {
-  font-size: 0.875rem !important;
+  font-size: 0.9375rem !important;
   line-height: 1.3 !important;
   font-weight: 500 !important;
 }
@@ -143,24 +165,58 @@ samp {
   }
 }
 
-.navbar__link--active {
+/* The product whose docs are open. */
+.navbar__link--active,
+.navbar__link--active:hover {
+  color: var(--ifm-color-primary);
   font-weight: 500 !important;
 }
 
-.serverpod-nav-icon-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+/* "Docs" link beside the logo: src/theme/Navbar/Logo. */
+.navbar-docs-label,
+.navbar-docs-label:hover {
+  margin-left: -0.25rem;
+  /* The vertical padding keeps the link at least 24px tall. */
+  padding: 0.125rem 0 0.125rem 0.75rem;
+  border-left: 1px solid var(--docs-line-strong);
+  color: var(--docs-ink);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
 }
 
-.serverpod-nav-text {
-  display: inline-block;
+.navbar-docs-label:hover {
+  color: var(--ifm-color-primary);
 }
 
-.navbar__link svg.serverpod-nav-icon {
-  width: 1rem !important;
-  height: 1rem !important;
-  flex: 0 0 1rem;
+/* On narrow screens it shows in the mobile menu only, not in the top bar. */
+@media (max-width: 996px) {
+  .navbar__inner .navbar-docs-label {
+    display: none;
+  }
+}
+
+.navbar .DocSearch-Button {
+  border: 1px solid var(--docs-line);
+  background: var(--docs-surface-subtle);
+  color: var(--docs-muted);
+}
+
+.navbar .DocSearch-Button .DocSearch-Search-Icon,
+.navbar .DocSearch-Button-Placeholder {
+  color: var(--docs-muted);
+}
+
+.navbar .DocSearch-Button-Key {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--docs-line);
+  color: var(--docs-muted);
+}
+
+@media (min-width: 1100px) {
+  .navbar .DocSearch-Button {
+    width: 220px;
+  }
 }
 
 /* Hide “opens in new tab” icon in navbar (stable attribute selectors; class is CSS-module hashed) */
@@ -170,6 +226,11 @@ a.navbar__link svg[aria-label*="opens in new tab"] {
 
 a.navbar__link svg use[href="#theme-svg-external-link"] {
   display: none !important;
+}
+
+/* Same for the product links in the mobile menu. */
+.navbar-sidebar .menu__link svg {
+  display: none;
 }
 
 /*------------------------------------------------------------------------------
@@ -198,24 +259,12 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
     margin-right: 1rem !important;
   }
 
-  /* Hide “← Back to main menu” in the mobile drawer. */
-  .navbar-sidebar .navbar-sidebar__back {
-    display: none !important;
-  }
-}
-
-@media (max-width: 576px) {
-  /* Drop top-bar text links that do not fit; search button stays (theme config) */
-  a.navbar__link[href="https://pub.dev/documentation/serverpod/latest/"] {
-    display: none !important;
-  }
-
-  a.navbar__link[href="https://careers.serverpod.dev/"] {
-    display: none !important;
-  }
-
-  a.navbar__link[href="https://github.com/serverpod/serverpod"] {
-    display: none !important;
+  /*
+   * Infima pulls "Back to main menu" up against the menu header, as a tinted
+   * bar. Here it has no background, so it keeps the menu's own top padding.
+   */
+  .navbar-sidebar__back {
+    top: 0;
   }
 }
 
@@ -280,18 +329,22 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   color: var(--ifm-menu-color-active) !important;
 }
 
-.theme-doc-sidebar-menu .sidebar-mobile-product-switch {
-  display: none;
-}
+/*
+ * A sidebar without the version picker (Serverpod Cloud) gets extra space at
+ * the top, so its first item does not sit right under the navbar.
+ */
+@media (min-width: 997px) {
+  .theme-doc-sidebar-container nav.menu:first-child {
+    padding-top: 1.25rem;
+  }
 
-@media (max-width: 996px) {
-  .navbar-sidebar .theme-doc-sidebar-menu .sidebar-mobile-product-switch {
-    display: block;
-    border-top: 1px solid var(--ifm-toc-border-color);
-    margin-top: 0.75rem;
-    padding-top: 0.75rem;
-    position: sticky;
-    bottom: 0;
+  /*
+   * The sidebar picker already shows the version on desktop, so the badge
+   * above the page title is hidden there. On narrow screens the picker is
+   * inside the menu, so the badge stays.
+   */
+  .theme-doc-version-badge {
+    display: none;
   }
 }
 
@@ -496,7 +549,8 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 .theme-doc-sidebar-menu .sidebar-icon-get-started-step-1 .menu__link,
 .theme-doc-sidebar-menu .sidebar-icon-get-started-step-2 .menu__link,
 .theme-doc-sidebar-menu .sidebar-icon-get-started-step-3 .menu__link,
-.theme-doc-sidebar-menu .sidebar-icon-get-started-step-4 .menu__link {
+.theme-doc-sidebar-menu .sidebar-icon-get-started-step-4 .menu__link,
+.theme-doc-sidebar-menu .sidebar-icon-get-started-step-5 .menu__link {
   --sidebar-icon-size: 0.85rem;
 }
 
@@ -517,6 +571,11 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 .theme-doc-sidebar-menu .sidebar-icon-get-started-step-4 .menu__link {
   --sidebar-icon-mask: url('/img/sidebar-icon-number-4.svg');
+  --sidebar-icon-color: currentColor;
+}
+
+.theme-doc-sidebar-menu .sidebar-icon-get-started-step-5 .menu__link {
+  --sidebar-icon-mask: url('/img/sidebar-icon-number-5.svg');
   --sidebar-icon-color: currentColor;
 }
 
@@ -548,19 +607,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 .theme-doc-sidebar-menu .sidebar-icon-custom-hosting > div.menu__list-item-collapsible > a.menu__link--sublist {
   --sidebar-icon-mask: url('/img/sidebar-icon-server.svg');
-  --sidebar-icon-color: currentColor;
-}
-
-.theme-doc-sidebar-menu .sidebar-mobile-product-switch.sidebar-icon-serverpod-cloud,
-.theme-doc-sidebar-menu .sidebar-mobile-product-switch.sidebar-icon-serverpod-cloud .menu__link {
-  --sidebar-icon-mask: url('/img/sidebar-icon-cloud-sun.svg');
-  --sidebar-icon-color: currentColor;
-}
-
-.theme-doc-sidebar-menu .sidebar-mobile-product-switch.sidebar-icon-serverpod-framework,
-.theme-doc-sidebar-menu .menu__link.sidebar-mobile-product-switch.sidebar-icon-serverpod-framework,
-.theme-doc-sidebar-menu .sidebar-mobile-product-switch.sidebar-icon-serverpod-framework .menu__link {
-  --sidebar-icon-mask: url('/img/sidebar-icon-layers.svg');
   --sidebar-icon-color: currentColor;
 }
 
@@ -629,4 +675,56 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   box-shadow: none !important;
   border: 1px solid var(--docs-code-border-color) !important;
   border-width: 1px !important;
+}
+
+/*------------------------------------------------------------------------------
+ * Footer
+ *----------------------------------------------------------------------------*/
+
+.footer {
+  --ifm-footer-background-color: var(--ifm-background-color);
+  --ifm-footer-color: var(--docs-muted);
+  --ifm-footer-link-color: var(--docs-muted);
+  --ifm-footer-title-color: var(--docs-ink);
+  border-top: 1px solid var(--docs-line);
+}
+
+/*------------------------------------------------------------------------------
+ * Troubleshooting accordions
+ *----------------------------------------------------------------------------*/
+
+.troubleshooting-accordions details {
+  --docusaurus-details-decoration-color: var(--ifm-color-emphasis-300);
+  background: transparent;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  box-shadow: none;
+  color: inherit;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.troubleshooting-accordions details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.troubleshooting-accordions details:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+/*------------------------------------------------------------------------------
+ * Full-width tables
+ *----------------------------------------------------------------------------*/
+
+.full-width-table {
+  margin: 1.5em 0;
+  overflow-x: auto;
+}
+
+.full-width-table table {
+  display: table;
+  margin: 0;
+  width: 100%;
 }

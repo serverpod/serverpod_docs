@@ -26,6 +26,7 @@ withServerpod(
 | `configOverride` | A function that changes values in the loaded config before the server starts. | `null` |
 | `databaseInterceptor` | A [database interceptor](../data-and-the-database/database/database-interceptors) for the test server to use. | `null` |
 | `enableSessionLogging` | Whether session logging is on. | `false` |
+| `ephemeralDatabase` | Whether the group gets its own empty database. See [below](#ephemeraldatabase). | `true` |
 | `experimentalFeatures` | Experimental features to enable, such as [diagnostic event handlers](../operations/exception-monitoring). | `null` |
 | `rollbackDatabase` | When database changes are rolled back. See [below](#rollbackdatabase). | `RollbackDatabase.afterEach` |
 | `runMode` | The run mode the server starts in. | `test` |
@@ -37,9 +38,7 @@ withServerpod(
 | `testServerOutputMode` | How much server output reaches your terminal. See [below](#server-output). | `TestServerOutputMode.normal` |
 
 :::note
-When `config/generator.yaml` sets `features: database: false`, the generated `withServerpod` has no `applyMigrations`, `databaseInterceptor`, `rollbackDatabase`, or `runtimeParametersBuilder` parameter, so passing one is a compile error. Rollback is off in that case and there is nothing to migrate.
-
-Projects created without a database, for example with `--no-database`, don't include this setting, so add it and run `serverpod generate`.
+When the run mode files configure no database, for example in a project created with `--no-database`, the generated `withServerpod` has no `applyMigrations`, `databaseInterceptor`, `ephemeralDatabase`, `rollbackDatabase`, or `runtimeParametersBuilder` parameter, so passing one is a compile error. Rollback is off in that case and there is nothing to migrate.
 :::
 
 Set `serverDirectory` when tests run from somewhere other than the server package, such as the workspace root. Without it the server resolves those paths against the current directory, misses your config, and falls over later on whatever it needed from it.
@@ -58,6 +57,22 @@ withServerpod(
 );
 ```
 
+## Use an existing database {#ephemeraldatabase}
+
+Each `withServerpod` group runs against its own empty database, created when the group starts and dropped when it finishes. To run against the database configured for the run mode instead, for example one you seeded beforehand, pass `ephemeralDatabase: false`:
+
+```dart
+withServerpod(
+  'Given a seeded database',
+  (sessionBuilder, endpoints) {
+    /* test code */
+  },
+  ephemeralDatabase: false,
+);
+```
+
+Serverpod then neither creates nor drops that database, and [`rollbackDatabase`](#rollbackdatabase) still decides whether the group's writes are rolled back. Groups that share the database can't run in parallel, so run their test files one at a time with `dart test --concurrency=1`. The option needs Serverpod 4.0.3 or later.
+
 ## Database rollback {#rollbackdatabase}
 
 By default each test runs inside a transaction that is rolled back when that test ends, so tests cannot see each other's data. Three values control this:
@@ -68,11 +83,11 @@ By default each test runs inside a transaction that is rolled back when that tes
 | `RollbackDatabase.afterAll` | Once the whole `withServerpod` group finishes. |
 | `RollbackDatabase.disabled` | Never. Data stays until the group finishes and its database is dropped. |
 
-Three situations call for changing it.
+Three situations call for changing it. In the last two, the test tools behave differently from production.
 
 **Tests that build on each other.** When one test depends on what the previous one left behind, `afterAll` keeps state across the group and still rolls everything back at the end. Tests that share state are usually worth avoiding, but this helps when the setup is expensive.
 
-**Concurrent database work in an endpoint.** The rollback wraps each test in one transaction, and concurrent calls cannot be nested inside it. An endpoint that runs database calls or transactions in parallel throws `InvalidConfigurationException` unless you pass `RollbackDatabase.disabled`:
+**Transactions inside transactions, or in parallel.** The rollback wraps each test in one transaction, and only one transaction can run inside it at a time. Starting a second transaction while one is open throws `InvalidConfigurationException`, whether the second runs in parallel or inside the first. Verifying a registration code and signing in with email both do this, because the email provider records each attempt in a transaction of its own. Database calls run in parallel throw the same exception. The same code works in production, where each transaction gets its own connection. Pass `RollbackDatabase.disabled` to test code like this:
 
 ```dart
 Future<void> concurrentTransactionCalls(Session session) async {
@@ -106,7 +121,7 @@ withServerpod(
 );
 ```
 
-**Caught database exceptions.** This is the one case where the test tools behave differently from production:
+**Caught database exceptions.** Code that catches a database exception inside a transaction passes under the test tools but fails in production:
 
 ```dart
 var transactionFuture = session.db.transaction((tx) async {
