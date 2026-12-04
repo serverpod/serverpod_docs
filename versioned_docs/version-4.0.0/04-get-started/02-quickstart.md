@@ -20,6 +20,16 @@ Build and deploy a full-stack Flutter and Serverpod app, hosted on the web, in 1
 
 ## Install Serverpod
 
+:::tip One-command setup
+On macOS (Apple silicon) and Linux (x86_64), one command installs Flutter if you have none and the Serverpod CLI, then sets up your PATH:
+
+```bash
+curl -fsSL https://serverpod.dev/install.sh | sh
+```
+
+Open a new terminal afterwards and continue with [Create your project](#create-your-project). See [Installation](./01-installation.md) for details.
+:::
+
 :::warning
 If you installed an earlier version of Serverpod with `dart pub global activate`, remove it before you install:
 
