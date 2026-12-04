@@ -87,7 +87,7 @@ Three situations call for changing it. In the last two, the test tools behave di
 
 **Tests that build on each other.** When one test depends on what the previous one left behind, `afterAll` keeps state across the group and still rolls everything back at the end. Tests that share state are usually worth avoiding, but this helps when the setup is expensive.
 
-**Transactions inside transactions, or in parallel.** The rollback wraps each test in one transaction, and only one transaction can run inside it at a time. Starting a second transaction while one is open throws `InvalidConfigurationException`, whether the second runs in parallel or inside the first. Verifying a registration code and signing in with email both do this, because the email provider records each attempt in a transaction of its own. Database calls run in parallel throw the same exception. The same code works in production, where each transaction gets its own connection. Pass `RollbackDatabase.disabled` to test it:
+**Transactions inside transactions, or in parallel.** The rollback wraps each test in one transaction, and only one transaction can run inside it at a time. Starting a second transaction while one is open throws `InvalidConfigurationException`, whether the second runs in parallel or inside the first. Verifying a registration code and signing in with email both do this, because the email provider records each attempt in a transaction of its own. Database calls run in parallel throw the same exception. The same code works in production, where each transaction gets its own connection. Pass `RollbackDatabase.disabled` to test code like this:
 
 ```dart
 Future<void> concurrentTransactionCalls(Session session) async {

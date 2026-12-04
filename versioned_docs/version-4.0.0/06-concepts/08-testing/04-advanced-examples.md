@@ -269,7 +269,7 @@ With rollback disabled, later tests in the group see what earlier tests committe
 
 ### Tests that stop without output
 
-When `config/passwords.yaml` is missing, as it is in a fresh clone or in CI, `dart test` stops while loading the test file. It prints no error and no pass or fail summary. The test server can't start without the database password, and the test tools hide its startup output.
+When `config/passwords.yaml` is missing, as it is in a fresh clone or in a CI workflow that doesn't set the passwords as environment variables, `dart test` stops while loading the test file. It prints no error and no pass or fail summary. The test server can't start without the database password, and the test tools hide its startup output.
 
 Restore the file, or set the passwords as environment variables. See [Manage secrets](../server-fundamentals/configuration#manage-secrets).
 
