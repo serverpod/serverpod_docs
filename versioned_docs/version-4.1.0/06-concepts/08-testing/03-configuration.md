@@ -83,11 +83,11 @@ By default each test runs inside a transaction that is rolled back when that tes
 | `RollbackDatabase.afterAll` | Once the whole `withServerpod` group finishes. |
 | `RollbackDatabase.disabled` | Never. Data stays until the group finishes and its database is dropped. |
 
-Four situations call for changing it.
+Four situations call for changing it. In the last three, the test tools behave differently from production.
 
 **Tests that build on each other.** When one test depends on what the previous one left behind, `afterAll` keeps state across the group and still rolls everything back at the end. Tests that share state are usually worth avoiding, but this helps when the setup is expensive.
 
-**Concurrent database work in an endpoint.** The rollback wraps each test in one transaction, and concurrent calls cannot be nested inside it. An endpoint that runs database calls or transactions in parallel throws `InvalidConfigurationException` unless you pass `RollbackDatabase.disabled`:
+**Transactions inside transactions, or in parallel.** The rollback wraps each test in one transaction, and only one transaction can run inside it at a time. Starting a second transaction while one is open throws `InvalidConfigurationException`, whether the second runs in parallel or inside the first. Verifying a registration code and signing in with email both do this, because the email provider records each attempt in a transaction of its own. Database calls run in parallel throw the same exception. The same code works in production, where each transaction gets its own connection. Pass `RollbackDatabase.disabled` to test code like this:
 
 ```dart
 Future<void> concurrentTransactionCalls(Session session) async {
@@ -123,7 +123,7 @@ withServerpod(
 );
 ```
 
-**Caught database exceptions.** This is the one case where the test tools behave differently from production:
+**Caught database exceptions.** Code that catches a database exception inside a transaction passes under the test tools but fails in production:
 
 ```dart
 var transactionFuture = session.db.transaction((tx) async {
