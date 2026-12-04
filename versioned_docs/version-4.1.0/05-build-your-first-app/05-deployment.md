@@ -1,6 +1,6 @@
 ---
 title: Deploy your app
-sidebar_class_name: sidebar-icon-get-started-step-4
+sidebar_class_name: sidebar-icon-get-started-step-5
 slug: /get-started/deployment
 description: Deploy your Serverpod recipe app to Serverpod Cloud with the Serverpod CLI, then explore other hosting options.
 ---
