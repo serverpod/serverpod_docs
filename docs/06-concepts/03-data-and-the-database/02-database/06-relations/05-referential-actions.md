@@ -16,6 +16,10 @@ What happens to rows that reference a row you delete, or whose id changes? The `
 | **Cascade** | Any action taken on the parent (update/delete) will be mirrored in the child. |
 | **SetNull** | The field value is set to null. This action is permissible only if the field has been marked as optional. |
 
+:::note
+On synced tables, `onDelete` also decides what a merge does. See [Choose `onDelete` for each relation](../offline-sync/modeling#choose-ondelete-for-each-relation).
+:::
+
 ## Syntax
 
 Use the following syntax to apply referential actions:
