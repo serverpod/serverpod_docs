@@ -4,15 +4,11 @@ description: Offline sync keeps synced tables up to date between the server and 
 
 # Offline sync
 
-Offline sync lets your app read and write data with or without a connection. The `serverpod_offline_sync` module keeps that data up to date on the server and on every device that shares it. You mark a table with `database: sync` and read and write it with the same generated model methods as any other table. To add offline sync to your project, see [Set up offline sync](offline-sync/setup).
+Offline sync lets your app read and write data with or without a connection. The `serverpod_offline_sync` module keeps that data up to date on the server and on every device that shares it. You mark a table with `database: sync`, then read and write its rows with the same generated model methods as any other table. To add offline sync to your project, see [Set up offline sync](offline-sync/setup).
 
 ## When to use offline sync
 
-Offline sync settles conflicting edits automatically, and a change takes effect on the device before the server sees it.
-
-Offline sync suits data that users author and own, because nobody needs to approve their edits.
-
-Offline sync doesn't suit data that the server must check before a change counts. Put that data in normal tables behind [endpoints](../../endpoints-and-apis), which are server methods your app calls over the network.
+Offline sync settles conflicting edits automatically, and a change takes effect on the device before the server sees it. Offline sync suits data that users author and own, because nobody needs to approve their edits. It doesn't suit data that the server must check before a change counts. Put that data in normal tables behind [endpoints](../../endpoints-and-apis), which are server methods your app calls over the network.
 
 This table shows where each kind of data belongs:
 
@@ -21,13 +17,15 @@ This table shows where each kind of data belongs:
 | User-authored data, such as notes, tasks, lists, preferences, and team workspaces | Synced tables | Edits to different columns of one item both survive. On the same column, the newer write wins. |
 | Server-checked data, such as balances, stock levels, usernames unique across all users, and anything one user must not overwrite for another | Normal tables behind endpoints | Only the server can enforce the rule, so these features need a connection. |
 
-## How sync works
+## How offline sync works
 
 Each device keeps its own copy of the synced tables in the [client-side database](client-side-database). Your app reads and writes that local copy. When your app syncs, the device sends its local changes to the server and receives changes made on other devices. Devices don't sync with each other directly, so every change reaches other devices through the server.
 
-Sometimes two devices change the same row before either device has synced. For example, a user renames a task on a phone while a teammate marks the task done on a laptop. Combining the two changes into one result is called a merge. Once all changes have synced, every copy matches. The server and every device apply the same merge rules:
+Sometimes two devices change the same row before either device has synced. For example, a user renames a task on a phone while a teammate marks the task done on a laptop. Combining the two changes into one result is called a merge. Once all changes have synced, every copy matches.
 
-- **Columns merge independently, and the newest write wins.** In the task example, the task ends up renamed and done. When two devices edit the same column, the write with the newer timestamp wins. The device's clock sets that timestamp when the write happens, not when the device syncs. Without the `relation` keyword, a `List`, `Map`, `Set`, or nested model field counts as one column and is replaced whole.
+The server and every device apply the same merge rules:
+
+- **Columns merge independently, and the newest write wins.** In the task example, the task ends up renamed and done. When two devices edit the same column, the write with the newer timestamp wins. The device's clock sets that timestamp when the write happens, not when the device syncs. Without the `relation` keyword, a `List`, `Map`, `Set`, or nested model field counts as one column, so the newer write replaces the whole value.
 - **Deletes hide rows.** A deleted row stays in the table, hidden from queries, [includes](relation-queries), and [watches](crud#watching-rows).
 - **Merges keep relations valid.** A [foreign key](relations) links a child row to its parent row. When a merge combines changes from two devices, the module repairs any foreign key those changes broke. When one device deletes a parent row while another adds a child row to that parent, the relation's [`onDelete`](relations/referential-actions) action decides the outcome.
 - **Merges keep unique values unique.** A [unique index](indexing#make-fields-unique) keeps indexed values distinct across rows. When two rows set the same value, the row that set it first keeps that value. The other row reads a replacement, such as `Groceries__conflict__<rowId>`, and stays visible so the user can rename the row.
@@ -73,9 +71,11 @@ Three rules keep your code from losing another device's edits, writing rows that
 
 3. **On the server, read and write synced tables inside `transactionForUser`, and pass its transaction to every call.** A [transaction](transactions) is a group of database operations that succeed or fail together. Calling `transactionForUser` runs a transaction as the user whose id you pass. Reads and writes that receive the transaction stay inside that user's spaces.
 
-   The module doesn't compare that user id with the signed-in user. Take the id from `session.authenticated` rather than from a value the app sends.
+   :::warning
+   A read without the transaction returns every user's rows, even inside `transactionForUser`. A write without it throws.
+   :::
 
-   A write without the transaction throws. A read without the transaction returns every user's rows, even inside `transactionForUser`. [Share data with spaces](offline-sync/spaces) shows the server pattern.
+   The module doesn't compare the user id you pass with the signed-in user. Take the id from `session.authenticated` rather than from a value the app sends. [Share data with spaces](offline-sync/spaces) shows the server pattern.
 
 ## Where to go next
 
