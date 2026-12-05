@@ -152,7 +152,7 @@ The agent will start building your app. It will manage your database and perform
 
 :::tip
 
-- If your app uses authentication, the verification code appears as an alert in the terminal running `serverpod start`. Press the `C` key to copy the code.
+- If your app uses authentication, the verification code appears as an alert in the terminal running `serverpod start` and as a [desktop notification](./concepts/server-fundamentals/running-your-server#show-alerts-as-desktop-notifications). Press the `C` key in the terminal to copy the code.
 - If the agent fails to reload the app, press the `R` key in the terminal running `serverpod start` to force a restart of the server and the app.
 
 :::
