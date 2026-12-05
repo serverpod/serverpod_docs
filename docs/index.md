@@ -54,7 +54,7 @@ Serverpod covers all common backend needs out of the box:
 - **Client-side database:** Use the same models in your Flutter app through a generated local database, including migrations.
 - **Authentication:** Built-in sign-in with Google, Apple, GitHub, Microsoft, Firebase, email/password, passkeys, and more. Anonymous and custom providers supported.
 - **Real-time streams:** Stream Dart objects to your app over WebSockets without writing connection-management code.
-- **Deployment:** Deploy to Serverpod Cloud, or self-host with Docker, Terraform, or your own infrastructure. No vendor lock-in.
+- **Deployment:** Deploy to Serverpod Cloud, or self-host with Docker or on your own infrastructure. No vendor lock-in.
 - **Logging and monitoring:** Inspect requests, exceptions, and slow queries with [Serverpod Insights](./10-tools/01-insights.md), the desktop app that ships with Serverpod.
 - **File uploads:** Store in Amazon S3, Google Cloud Storage, or your database.
 - **Task scheduling:** Schedule a method to run later with type-safe future calls. They persist across server restarts.
