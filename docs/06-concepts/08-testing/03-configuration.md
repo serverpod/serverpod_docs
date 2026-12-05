@@ -24,7 +24,7 @@ withServerpod(
 | --- | --- | --- |
 | `applyMigrations` | Whether pending migrations are applied when the test server starts. | `true` |
 | `configOverride` | A function that changes values in the loaded config before the server starts. | `null` |
-| `databaseInterceptor` | A [database interceptor](../data-and-the-database/database/database-interceptors) for the test server to use. | `null` |
+| `databaseInterceptor` | A [database interceptor](../data-and-the-database/database/database-interceptors) for the test server to use. [Test offline sync](../data-and-the-database/database/offline-sync/testing) shows the one offline sync needs. | `null` |
 | `enableSessionLogging` | Whether session logging is on. | `false` |
 | `ephemeralDatabase` | Whether the group gets its own empty database. See [below](#ephemeraldatabase). | `true` |
 | `experimentalFeatures` | Experimental features to enable, such as [diagnostic event handlers](../operations/exception-monitoring). | `null` |

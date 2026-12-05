@@ -41,6 +41,10 @@ If no previous migration exists it will create a migration assuming there is no 
 
 If the project has [client-side database](client-side-database) tables, matching SQLite migrations are also generated in the client package's `lib/migrations/` directory. They are applied on the device when the client database session opens.
 
+:::note
+Most changes to [synced tables](offline-sync) stop outdated apps from syncing until they update. See [Change a synced schema](offline-sync/schema-changes).
+:::
+
 See the [Pre-migration project upgrade path](../../../upgrading/archive/upgrade-to-one-point-two) section for more information on how to get started with migrations for any project created before migrations were introduced in Serverpod.
 
 ### Force create migration
@@ -267,3 +271,7 @@ $ dart run bin/main.dart --apply-repair-migration
 **Check the flag name when migrations do not apply.** The flag is `--apply-migrations`, plural. Passing the singular `--apply-migration` fails to parse, so Serverpod logs `Failed to parse command line arguments. Using default values.` and falls back to defaults. Migrations are not applied, and any other flags on the same command are dropped as well. If migrations are not running, check the flag spelling first.
 
 **Deleting a migration does not undo it.** Removing a migration directory does not roll the schema back. To undo a migration, create a repair migration targeting the version you want to return to and apply it, as described in [Rolling back migrations](#rolling-back-migrations). Only the schema is reverted; data is not.
+
+## Related
+
+- [Change a synced schema](offline-sync/schema-changes): which changes stop installed apps from syncing, and how to release them.
