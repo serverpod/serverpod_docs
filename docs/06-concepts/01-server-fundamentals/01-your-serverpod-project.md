@@ -113,6 +113,18 @@ One Serverpod instance runs up to three servers, each on its own port in develop
 
 The scaffolded development config also reserves port 8090 for the database and 8091 for [Redis](../operations/redis).
 
+### The HTTP adapter
+
+All three servers accept connections through an HTTP adapter. The default is `native`, a native adapter from the `relic_native` package that handles more requests per second than Dart's built-in HTTP server. On a platform that `relic_native` has no library for, Serverpod logs a warning and uses the built-in `dart:io` server instead.
+
+To run on the `dart:io` server everywhere, set `httpAdapter` in your config file, or set the `SERVERPOD_HTTP_ADAPTER` environment variable:
+
+```yaml
+httpAdapter: io
+```
+
+Your endpoints, routes, and middleware work the same on both adapters. The difference you can run into is TLS, when the server [serves HTTPS itself](../operations/security-and-tls#serve-https-from-the-server).
+
 ## The config and migrations directories
 
 The server's `config/` directory holds one YAML file per [run mode](./configuration#run-modes) (`development`, `test`, `staging`, `production`), the `passwords.yaml` secrets file scaffolded with generated per-environment secrets, and `generator.yaml`, which configures code generation. See [Configuration](./configuration) for all of them.

@@ -184,12 +184,31 @@ indexes:
 | `jsonbPathOps` | Supports only `@>` (containment)                   | Faster and smaller index when you only need containment queries |
 | `arrayOps`     | For array containment queries                      | Array-typed columns                                             |
 | `tsvectorOps`  | For full-text search                               | Text search with `tsvector` columns                             |
+| `trgmOps`      | Trigram matching on `String` fields                | `like`, `ilike`, and similarity searches on text                |
 
 :::tip
 If you only need containment queries (`@>`), use `jsonbPathOps`: it produces a smaller and faster index than the default `jsonbOps`.
 :::
 
 For details on configuring JSONB storage on your model fields, see [Storing serializable fields as JSONB](./tables#storing-serializable-fields-as-jsonb).
+
+### Speed up text searches
+
+A regular index cannot help a [`like` or `ilike` filter](./filtering#like) whose pattern starts with a wildcard, such as `%berry%`. A GIN index with the `trgmOps` operator class can. Every field in the index must be a `String`:
+
+```yaml
+class: Product
+table: product
+fields:
+  name: String
+indexes:
+  product_name_search_idx:
+    fields: name
+    type: gin
+    operatorClass: trgmOps
+```
+
+The index uses the `pg_trgm` Postgres extension, which the migration enables for you. If your database server does not have the extension available, the migration fails with a message saying so. See the [Postgres documentation](https://www.postgresql.org/docs/current/pgtrgm.html) for how to install it.
 
 ## Vector indexes
 

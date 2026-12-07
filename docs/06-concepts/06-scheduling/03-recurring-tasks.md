@@ -72,6 +72,22 @@ This is why recurring calls should always be given an identifier when scheduled.
 
 Serverpod schedules the next run before it invokes the current one, so a recurring task keeps going even if one run throws. A failed run is logged and skipped, and the schedule continues. This is the opposite of a one-off call, which is not retried after a failure.
 
+To run a failed run again before the next scheduled one, add a [retry policy](future-calls#retry-failed-calls) after the schedule. The retries run alongside the schedule, and every later run uses the same policy:
+
+```dart
+await pod.futureCalls
+    .callRecurring(identifier: 'nightly-cleanup')
+    .every(const Duration(hours: 24))
+    .withRetryPolicy(
+      const FixedDelayRetryPolicy(
+        maxAttempts: 3,
+        delay: Duration(minutes: 5),
+      ),
+    )
+    .example
+    .cleanUp();
+```
+
 ## Reschedule manually
 
 For an interval that changes from run to run, schedule the next call from inside the current one instead of using `callRecurring`. The call reschedules itself with whatever delay you compute:

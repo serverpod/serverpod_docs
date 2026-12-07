@@ -12,7 +12,36 @@ Serverpod can also terminate TLS itself, which is useful when there is nothing i
 
 ## Serve HTTPS from the server
 
-Pass a `SecurityContextConfig` when you create the server, with a certificate chain and private key for each server you want to secure:
+Pass a `SecurityContextConfig.pem` when you create the server, with a certificate chain and private key in PEM format for each server you want to secure:
+
+```dart
+final certificate = PemCertificate.fromFiles(
+  certificateChain: 'path/to/server_cert.pem',
+  privateKey: 'path/to/server_key.pem',
+  password: 'password',
+);
+
+Serverpod(
+  args,
+  securityContextConfig: SecurityContextConfig.pem(
+    apiServer: certificate,
+    webServer: certificate,
+    insightsServer: certificate,
+  ),
+);
+```
+
+The certificate chain file holds the server's certificate first, followed by any intermediate certificates. Leave out `password` when the private key is not encrypted. To load the PEM data from somewhere other than files, such as a secret store, pass the bytes to the `PemCertificate` constructor instead.
+
+A Serverpod instance runs [three servers](../server-fundamentals/your-serverpod-project#the-three-servers), and each takes its own certificate, so you can secure them independently.
+
+:::note
+On the default [HTTP adapter](../server-fundamentals/your-serverpod-project#the-http-adapter), the server accepts TLS 1.3 connections only. If you have clients that need an older TLS version, set `httpAdapter: io` in your configuration.
+:::
+
+### With a SecurityContext
+
+The default `SecurityContextConfig` constructor takes a `dart:io` `SecurityContext` for each server. Use it when your code already builds a `SecurityContext`, or the certificate is not in PEM format.
 
 ```dart
 final securityContext = SecurityContext()
@@ -23,13 +52,11 @@ Serverpod(
   args,
   securityContextConfig: SecurityContextConfig(
     apiServer: securityContext,
-    webServer: securityContext,
-    insightsServer: securityContext,
   ),
 );
 ```
 
-A Serverpod instance runs [three servers](../server-fundamentals/your-serverpod-project#the-three-servers), and each takes its own context, so you can secure them independently.
+A server configured this way always runs on the `dart:io` HTTP adapter, whatever `httpAdapter` is set to, and logs a warning about it at startup.
 
 ## Trust the server's certificate from your app
 
