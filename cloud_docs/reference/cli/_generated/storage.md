@@ -9,6 +9,8 @@ Every project starts with a private storage "private" and a public storage "publ
 
 
 Usage: scloud storage <subcommand> [arguments]
+
+Options:
 -h, --help    Print this usage information.
 
 Available subcommands:
@@ -23,7 +25,9 @@ Mission Control
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/storage
+
 
 ```
 
@@ -34,16 +38,24 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 List the storages of a project.
 
-Usage: scloud storage list [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
+Usage: scloud storage list --project=<project>
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/storage
+
 
 ```
 
@@ -57,19 +69,27 @@ A private storage is only readable by your project, a public storage is readable
 URL.
 
 
-Usage: scloud storage create [arguments]
--h, --help                       Print this usage information.
--p, --project (mandatory)        The ID of the project.
-                                 Can be omitted for existing projects that are linked (see the
-                                 "project link" command) or if a global project context is set (see
-                                 the "settings set projectContext" command).
--s, --storage (mandatory)        The id of the new storage. Lowercase letters, digits and dashes.
-                                 Can be passed as the first argument.
--a, --access=<public|private>    Who can read the files. "private": only your project. "public":
-                                 anyone with the URL. Cannot be changed later.
-                                 (defaults to "private")
+Usage: scloud storage create <storage> --project=<project> [--access=<access>]
+
+Options:
+-h, --help            Print this usage information.
+-p, --project         The ID of the project.
+                      Can be omitted for existing projects that are linked (see the "project link"
+                      command) or if a global project context is set (see the "settings set
+                      projectContext" command).
+                      env "SERVERPOD_CLOUD_PROJECT_ID"
+                      key "scloud:/project/projectId"
+                      key "settings:/project_context"
+                      (mandatory)
+{0}, -s, --storage    The id of the new storage. Lowercase letters, digits and dashes. Can be passed
+                      as the first argument.
+                      (mandatory)
+--access              Who can read the files. "private": only your project. "public": anyone with
+                      the URL. Cannot be changed later.
+                      values: [public, private (default)]
 
 Run "scloud help" to see global options.
+
 
 
 Examples
@@ -84,6 +104,7 @@ Examples
 
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/storage
 
+
 ```
 
 #### `delete`
@@ -91,17 +112,26 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 Delete a storage and every file in it. This cannot be undone.
 
-Usage: scloud storage delete [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
--s, --storage (mandatory)    The id of the storage. Can be passed as the first argument.
+Usage: scloud storage delete <storage> --project=<project>
+
+Options:
+-h, --help            Print this usage information.
+-p, --project         The ID of the project.
+                      Can be omitted for existing projects that are linked (see the "project link"
+                      command) or if a global project context is set (see the "settings set
+                      projectContext" command).
+                      env "SERVERPOD_CLOUD_PROJECT_ID"
+                      key "scloud:/project/projectId"
+                      key "settings:/project_context"
+                      (mandatory)
+{0}, -s, --storage    The id of the storage. Can be passed as the first argument.
+                      (mandatory)
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/storage
+
 
 ```
 
@@ -111,6 +141,8 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 Manage the files in a storage.
 
 Usage: scloud storage file <subcommand> [arguments]
+
+Options:
 -h, --help    Print this usage information.
 
 Available subcommands:
@@ -123,6 +155,8 @@ Danger Zone
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/storage
+
 
 ```

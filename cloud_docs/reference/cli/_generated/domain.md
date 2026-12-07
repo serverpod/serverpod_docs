@@ -14,6 +14,8 @@ The valid targets are:
 
 
 Usage: scloud domain <subcommand> [arguments]
+
+Options:
 -h, --help    Print this usage information.
 
 Available subcommands:
@@ -24,7 +26,9 @@ Available subcommands:
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/domain
+
 
 ```
 
@@ -46,21 +50,29 @@ The valid targets are:
 - web: Relic server (e.g. REST API or a Flutter web app)
 
 
-Usage: scloud domain attach [arguments]
--h, --help                                     Print this usage information.
--p, --project (mandatory)                      The ID of the project.
-                                               Can be omitted for existing projects that are linked
-                                               (see the "project link" command) or if a global
-                                               project context is set (see the "settings set
-                                               projectContext" command).
-    --name (mandatory)                         The custom domain name. Can be passed as the first
-                                               argument.
--t, --target=<api|insights|web> (mandatory)    The Serverpod server target of the custom domain,
-                                               only one can be specified.
+Usage: scloud domain attach <name> <target> --project=<project>
+
+Options:
+-h, --help           Print this usage information.
+-p, --project        The ID of the project.
+                     Can be omitted for existing projects that are linked (see the "project link"
+                     command) or if a global project context is set (see the "settings set
+                     projectContext" command).
+                     env "SERVERPOD_CLOUD_PROJECT_ID"
+                     key "scloud:/project/projectId"
+                     key "settings:/project_context"
+                     (mandatory)
+{0}, --name          The custom domain name. Can be passed as the first argument.
+                     (mandatory)
+{1}, -t, --target    The Serverpod server target of the custom domain, only one can be specified.
+                     (mandatory)
+                     values: [api, insights, web]
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/domain
+
 
 ```
 
@@ -69,16 +81,24 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 List all custom domains.
 
-Usage: scloud domain list [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
+Usage: scloud domain list --project=<project>
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/domain
+
 
 ```
 
@@ -87,17 +107,26 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 Detach a custom domain.
 
-Usage: scloud domain detach [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
-    --name (mandatory)       The custom domain name. Can be passed as the first argument.
+Usage: scloud domain detach <name> --project=<project>
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
+{0}, --name      The custom domain name. Can be passed as the first argument.
+                 (mandatory)
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/domain
+
 
 ```
 
@@ -106,16 +135,25 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 Verify the DNS record for a custom domain.
 
-Usage: scloud domain verify [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
-    --name (mandatory)       The custom domain name. Can be passed as the first argument.
+Usage: scloud domain verify <name> --project=<project>
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
+{0}, --name      The custom domain name. Can be passed as the first argument.
+                 (mandatory)
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/domain
+
 
 ```
