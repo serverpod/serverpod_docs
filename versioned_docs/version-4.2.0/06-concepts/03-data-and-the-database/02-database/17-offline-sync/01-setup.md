@@ -12,19 +12,29 @@ To set up offline sync, you add the offline sync packages, mark the tables to sy
 
 ## Add the packages
 
-Offline sync is a [module](../../../server-fundamentals/modules) with two packages, one for your server and one for your app. Add the server package to your server project, and the client package to your client project and your Flutter app. Also add `serverpod_database` to your client project, because the generated code for synced tables uses it. Run these commands from your project's root folder:
+Offline sync is a [module](../../../server-fundamentals/modules) with a server package and a client package. Run these commands from your project's root folder:
 
-```bash
-cd my_project_server
-dart pub add serverpod_offline_sync_server
+1. Add the server package to your server project:
 
-cd ../my_project_client
-dart pub add serverpod_offline_sync_client
-dart pub add serverpod_database
+   ```bash
+   cd my_project_server
+   dart pub add serverpod_offline_sync_server
+   ```
 
-cd ../my_project_flutter
-flutter pub add serverpod_offline_sync_client
-```
+2. Add the client package to your client project, plus `serverpod_database`, which the generated code for synced tables uses:
+
+   ```bash
+   cd ../my_project_client
+   dart pub add serverpod_offline_sync_client
+   dart pub add serverpod_database
+   ```
+
+3. Add the client package to your Flutter app:
+
+   ```bash
+   cd ../my_project_flutter
+   flutter pub add serverpod_offline_sync_client
+   ```
 
 The `pub add` command picks the newest version that works with your project's Serverpod version.
 
