@@ -4,6 +4,8 @@
 Manage Serverpod Cloud DBs.
 
 Usage: scloud db <subcommand> [arguments]
+
+Options:
 -h, --help    Print this usage information.
 
 Available subcommands:
@@ -19,7 +21,9 @@ Service
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/db
+
 
 ```
 
@@ -30,16 +34,24 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 Show the connection details for a Serverpod Cloud DB.
 
-Usage: scloud db connection [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
+Usage: scloud db connection --project=<project>
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/db
+
 
 ```
 
@@ -49,6 +61,8 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 Manage database users.
 
 Usage: scloud db user <subcommand> [arguments]
+
+Options:
 -h, --help    Print this usage information.
 
 Available subcommands:
@@ -61,7 +75,9 @@ Danger Zone
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/db
+
 
 ```
 
@@ -71,6 +87,8 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 Manage database backup snapshots.
 
 Usage: scloud db backup <subcommand> [arguments]
+
+Options:
 -h, --help    Print this usage information.
 
 Available subcommands:
@@ -83,7 +101,9 @@ Danger Zone
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/db
+
 
 ```
 
@@ -93,6 +113,8 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 Manage the automated database backup schedule.
 
 Usage: scloud db schedule <subcommand> [arguments]
+
+Options:
 -h, --help    Print this usage information.
 
 Available subcommands:
@@ -102,7 +124,9 @@ Available subcommands:
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/db
+
 
 ```
 
@@ -111,15 +135,23 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 Irreversibly wipe and recreate the database, deleting all data and schema changes.
 
-Usage: scloud db wipe [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
+Usage: scloud db wipe --project=<project>
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/db
+
 
 ```

@@ -3,25 +3,36 @@
 ```console
 Deploy a Serverpod project to the cloud.
 
-Usage: scloud deploy [arguments]
--h, --help                     Print this usage information.
--p, --project (mandatory)      The ID of the project. Can be passed as the first argument.
-                               Can be omitted for existing projects that are linked (see the
-                               "project link" command).
--c, --concurrency=<integer>    Number of concurrent files processed when zipping the project.
-                               (defaults to "5")
-    --wet-run                  Perform every step except the deployment, leaving the hosted
-                               application untouched. Local files may still be modified.
-    --show-files               Display the file tree that will be uploaded.
-    --restart                  Restart the currently running build with the latest variables and
-                               secrets. Skips zipping and uploading the project.
--o, --output                   Save the deployment zip file to the specified path. Must end with
-                               .zip
-    --[no-]await               Await the deployment to finish while showing status progression.
-                               (defaults to on)
-    --dart-version             Overrides the Dart SDK version to use for building the project.
+Usage: scloud deploy <project> [--concurrency=<integer>] [--wet-run] [--show-files] [--restart]
+       [--output=<output>] [--[no-]await] [--dart-version=<dart-version>]
+
+Options:
+-h, --help            Print this usage information.
+{0}, -p, --project    The ID of the project. Can be passed as the first argument.
+                      Can be omitted for existing projects that are linked (see the "project link"
+                      command).
+                      env "SERVERPOD_CLOUD_PROJECT_ID"
+                      key "scloud:/project/projectId"
+                      (mandatory)
+-c, --concurrency     Number of concurrent files processed when zipping the project.
+                      integer
+                      values: [1 - ] (defaults to "5")
+--wet-run             Perform every step except the deployment, leaving the hosted application
+                      untouched. Local files may still be modified.
+                      (defaults to "false")
+--show-files          Display the file tree that will be uploaded.
+                      (defaults to "false")
+--restart             Restart the currently running build with the latest variables and secrets.
+                      Skips zipping and uploading the project.
+                      (defaults to "false")
+-o, --output          Save the deployment zip file to the specified path. Must end with .zip
+--[no-]await          Await the deployment to finish while showing status progression.
+                      (defaults to "true")
+--dart-version        Overrides the Dart SDK version to use for building the project.
+                      env "SERVERPOD_CLOUD_DEPLOY_DART_VERSION"
 
 Run "scloud help" to see global options.
+
 
 
 Examples
@@ -56,6 +67,7 @@ Examples
 
 
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/deploy
+
 
 ```
 

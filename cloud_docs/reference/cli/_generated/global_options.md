@@ -3,34 +3,44 @@
 ```console
 Manage your Serverpod Cloud projects
 
-Usage: scloud <command> [arguments]
+Usage: scloud [global-options] <command> [arguments]
 
 Global options:
--h, --help                                Print this usage information.
--q, --quiet                               Suppress all cli output. Is overridden by  -v, --verbose.
--v, --verbose                             Prints additional information useful for development.
-                                          Overrides --q, --quiet.
--a, --[no-]analytics                      Toggles if analytics data is sent.
-    --version                             Prints the version of the Serverpod Cloud CLI.
-    --token                               The authentication token to use for the current command.
--d, --project-dir                         The path to the Serverpod Cloud project server directory.
-    --project-config-file                 The path to the Serverpod Cloud project configuration file
-                                          (defaults to <server-package>/scloud.yaml)
-    --timeout=<integer[us|ms|s|m|h|d]>    The timeout for connections to the Serverpod Cloud API,
-                                          and for an upload that makes no progress.
-                                          (defaults to "1m")
-    --yes                                 Automatically accept confirmation prompts.
-    --non-interactive                     Never wait for user input, fail with an error instead. For
-                                          use in non-interactive environments such as CI. Combine
-                                          with --yes to accept confirmation prompts.
-    --format=<text|csv|json|yaml>         Selects the command output format.
-                                          (defaults to "text")
-    --[no-]auto-cli-upgrade               Automatically update the CLI when a newer version is
-                                          available.
-                                          (defaults to on)
+-h, --help                 Print this usage information.
+-q, --quiet                Suppress all cli output. Is overridden by  -v, --verbose.
+                           (defaults to "false")
+-v, --verbose              Prints additional information useful for development. Overrides --q,
+                           --quiet.
+                           (defaults to "false")
+-a, --[no-]analytics       Toggles if analytics data is sent.
+                           env "SERVERPOD_CLOUD_COMMAND_ANALYTICS"
+--version                  Prints the version of the Serverpod Cloud CLI.
+--token                    The authentication token to use for the current command.
+                           env "SERVERPOD_CLOUD_TOKEN"
+-d, --project-dir          The path to the Serverpod Cloud project server directory.
+                           env "SERVERPOD_CLOUD_PROJECT_DIR"
+--project-config-file      The path to the Serverpod Cloud project configuration file (defaults to
+                           <server-package>/scloud.yaml)
+                           env "SERVERPOD_CLOUD_PROJECT_CONFIG_FILE"
+--timeout                  The timeout for connections to the Serverpod Cloud API, and for an upload
+                           that makes no progress.
+                           env "SERVERPOD_CLOUD_CONNECTION_TIMEOUT"
+                           (defaults to "1m")
+                           integer[us|ms|s|m|h|d]
+--yes                      Automatically accept confirmation prompts.
+                           (defaults to "false")
+--non-interactive          Never wait for user input, fail with an error instead. For use in
+                           non-interactive environments such as CI. Combine with --yes to accept
+                           confirmation prompts.
+                           (defaults to "false")
+--format                   Selects the command output format.
+                           env "SERVERPOD_CLOUD_FORMAT"
+                           values: [text (default), csv, json, yaml]
+--[no-]auto-cli-upgrade    Automatically update the CLI when a newer version is available.
+                           (defaults to "true")
 
 Available commands:
-  completion   Command line completion commands
+  completion   Generate a shell completion script.
   settings     Manage local CLI user settings.
   version      Prints the version of the Serverpod Cloud CLI.
 
@@ -58,5 +68,6 @@ Mission Control
 Run "scloud help <command>" for more information about a command.
 
 See the full documentation at: https://docs.serverpod.dev/cloud
+
 ```
 

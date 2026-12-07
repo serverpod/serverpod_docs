@@ -12,6 +12,8 @@ variable set --secret`.
 
 
 Usage: scloud password <subcommand> [arguments]
+
+Options:
 -h, --help    Print this usage information.
 
 Available subcommands:
@@ -21,7 +23,9 @@ Available subcommands:
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/password
+
 
 ```
 
@@ -40,16 +44,24 @@ List all passwords, both user-set and platform-managed.
   - Legacy Auth: Passwords for the legacy authentication module.
 
 
-Usage: scloud password list [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
+Usage: scloud password list --project=<project>
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/password
+
 
 ```
 
@@ -62,22 +74,31 @@ Set a password.
   The original password will not be lost and can be activated again by unsetting the password.
 
 
-Usage: scloud password set [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
-    --name (mandatory)       The name of the password (without SERVERPOD_PASSWORD_ prefix). Can be
-                             passed as the first argument.
+Usage: scloud password set <name> (<value> | --from-file=<from-file>) --project=<project>
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
+{0}, --name      The name of the password (without SERVERPOD_PASSWORD_ prefix). Can be passed as the
+                 first argument.
+                 (mandatory)
 
 Value
-    --value                  The value of the password. Can be passed as the second argument.
-    --from-file              The name of the file with the password value.
+{1}, --value     The value of the password. Can be passed as the second argument.
+--from-file      The name of the file with the password value.
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/password
+
 
 ```
 
@@ -86,17 +107,26 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 Unset a password, can only unset user-set passwords.
 
-Usage: scloud password unset [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
-    --name (mandatory)       The name of the password (without SERVERPOD_PASSWORD_ prefix). Can be
-                             passed as the first argument.
+Usage: scloud password unset <name> --project=<project>
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
+{0}, --name      The name of the password (without SERVERPOD_PASSWORD_ prefix). Can be passed as the
+                 first argument.
+                 (mandatory)
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/password
+
 
 ```
