@@ -1,6 +1,6 @@
 ---
 sidebar_label: Setup
-description: Passkey sign-in adds passwordless authentication to your Serverpod backend using the WebAuthn and FIDO2 standards for phishing-resistant logins.
+description: Passkey sign-in is an experimental provider that adds passwordless authentication to your Serverpod backend using the WebAuthn and FIDO2 standards for phishing-resistant logins.
 ---
 
 # Set up passkey sign-in

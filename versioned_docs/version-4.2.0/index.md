@@ -52,7 +52,7 @@ Serverpod covers all common backend needs out of the box:
 - **Fast dev loop:** See your changes as you save. `serverpod start` regenerates code and hot reloads your server and app, and the `M` key creates and applies a database migration.
 - **Type-safe ORM:** Query Postgres or SQLite with Dart. Filters, relations, and joins are checked at compile time. Schema changes ship as versioned migrations.
 - **Client-side database:** Use the same models in your Flutter app through a generated local database, including migrations.
-- **Authentication:** Built-in sign-in with Google, Apple, GitHub, Microsoft, Firebase, email/password, passkeys, and more. Anonymous and custom providers supported.
+- **Authentication:** Built-in sign-in with Google, Apple, GitHub, Microsoft, Firebase, email/password, and more. Custom providers are also supported.
 - **Real-time streams:** Stream Dart objects to your app over WebSockets without writing connection-management code.
 - **Deployment:** Deploy to Serverpod Cloud, or self-host with Docker or on your own infrastructure. No vendor lock-in.
 - **Logging and monitoring:** Inspect requests, exceptions, and slow queries with [Serverpod Insights](./10-tools/01-insights.md), the desktop app that ships with Serverpod.
