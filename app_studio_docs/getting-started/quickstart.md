@@ -80,8 +80,6 @@ Deploy your app to [Serverpod Cloud](/cloud) to make it available at a public we
 
 When the deployment finishes, your app is live at `https://<project-id>.serverpod.space`. The window shows a link that opens it.
 
-## What you've done
-
-You built a full-stack Flutter and Serverpod app with your AI agent and deployed it to the web. Keep prompting your agent, review each change in the preview, and click **Publish to Cloud** again to [deploy an update](/app-studio/deploy#ship-your-app-to-production).
+You built a full-stack Flutter and Serverpod app with your AI agent and deployed it to the web.
 
 To view logs and metrics, set environment variables, or add a custom domain, see [Manage your live app](/app-studio/deploy#manage-your-live-app).
