@@ -605,6 +605,11 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   --sidebar-icon-color: currentColor;
 }
 
+.theme-doc-sidebar-menu .sidebar-icon-cloud .menu__link {
+  --sidebar-icon-mask: url('/img/sidebar-icon-cloud.svg');
+  --sidebar-icon-color: currentColor;
+}
+
 .theme-doc-sidebar-menu .sidebar-icon-custom-hosting > div.menu__list-item-collapsible > a.menu__link--sublist {
   --sidebar-icon-mask: url('/img/sidebar-icon-server.svg');
   --sidebar-icon-color: currentColor;
@@ -629,6 +634,48 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 .theme-doc-sidebar-menu .menu__link[href="https://pub.dev/packages/serverpod/changelog"] {
   --sidebar-icon-mask: url('/img/sidebar-icon-changelog.svg');
   --sidebar-icon-color: currentColor;
+}
+
+/*------------------------------------------------------------------------------
+ * Doc cards — flat and without icons in the App Studio docs
+ *----------------------------------------------------------------------------*/
+
+.plugin-id-app-studio .theme-doc-card-icon {
+  display: none;
+}
+
+.plugin-id-app-studio article:has(> .theme-doc-card-container) {
+  margin-bottom: 1rem;
+  padding: 0 0.5rem;
+}
+
+.plugin-id-app-studio section.row:has(.theme-doc-card-container) {
+  margin: 0 -0.5rem 1rem;
+}
+
+.plugin-id-app-studio .theme-doc-card-container {
+  height: 100%;
+  background: transparent;
+  border-color: var(--docs-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.plugin-id-app-studio .theme-doc-card-container:hover {
+  border-color: var(--docs-muted);
+  box-shadow: none;
+}
+
+.plugin-id-app-studio .theme-doc-card-heading {
+  margin-bottom: 1rem;
+  color: var(--ifm-color-primary);
+  font-size: 1rem;
+}
+
+.plugin-id-app-studio .theme-doc-card-description {
+  font-size: 0.9rem;
+  color: var(--ifm-color-content-secondary);
+  white-space: normal;
 }
 
 /*------------------------------------------------------------------------------
