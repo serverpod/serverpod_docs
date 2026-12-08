@@ -6,7 +6,9 @@
 const { SITE_URL, mdUrl } = require('./urls');
 
 const SITE_SUMMARY =
-  'Serverpod is an open-source app server for the Flutter community, written in Dart. ' +
+  'Serverpod is an open-source backend framework for Flutter, written in Dart. ' +
+  "Serverpod Cloud is managed hosting for Serverpod apps, run by the Serverpod team, so you don't have to set up or maintain servers yourself. " +
+  'You can also self-host Serverpod anywhere that runs Docker. ' +
   'Every documentation page is also available as markdown at its page URL with `.md` appended. ' +
   'This index covers the current stable framework docs and the Serverpod Cloud docs.';
 
