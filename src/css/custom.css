@@ -391,21 +391,36 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
  * The main button and the card shadow follow the docs landing page.
  *----------------------------------------------------------------------------*/
 
+/* These pages hide their table of contents. Keep a margin on both sides and
+   cap the width, so the content doesn't run to the edge of the window. */
+@media (min-width: 997px) {
+  main > .container:has(.doc-cards) {
+    max-width: 68rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* The text column ends just past the second button, and the video takes
+   the rest of the row. */
 .doc-hero {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 22.5rem) minmax(0, 1fr);
   gap: 2rem;
   align-items: center;
   margin: 2.25rem 0 2.75rem;
 }
 
-/* Buttons first, then two short lines in the body text style. */
-.doc-start > p {
-  margin: 0.6rem 0 0;
+/* The buttons, the sentence, and the last line have the same space between
+   each, and sit centred against the video. */
+.doc-start {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.doc-start .doc-cta {
-  margin-bottom: 1.1rem;
+.doc-start > p {
+  margin: 0;
 }
 
 .doc-hero iframe {
@@ -475,8 +490,8 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.6);
 }
 
-/* Card titles are written as <h3> elements in the page, which keeps them out
-   of the table of contents and leaves off the heading anchor link. */
+/* Card titles are written as <h3> elements in the page, which leaves off
+   the heading anchor link that Markdown headings get. */
 .doc-card h3 {
   font-size: 1rem;
   margin: 0 0 0.5rem;

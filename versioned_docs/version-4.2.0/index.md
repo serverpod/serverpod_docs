@@ -3,6 +3,7 @@ slug: /framework
 sidebar_position: -1
 sidebar_label: Introduction
 sidebar_class_name: sidebar-introduction-icon
+hide_table_of_contents: true
 description: Serverpod is an open-source full-stack framework for Flutter, with type-safe APIs, a database, authentication, streaming endpoints, and deployment built in.
 ---
 
@@ -20,7 +21,7 @@ Serverpod is an open-source full-stack framework for Flutter, built from the gro
 
 </div>
 
-Serverpod is built for Flutter teams that want a Dart-only stack. It covers all common backend needs out of the box, including a Postgres or SQLite database, authentication, streaming endpoints, file uploads, and scheduling.
+Built for Flutter teams that want a Dart-only stack. It covers all common backend needs, including a database, authentication, streaming, file uploads, and scheduling.
 
 No coding experience? Use [App Studio](https://serverpod.dev/appstudio) instead.
 
