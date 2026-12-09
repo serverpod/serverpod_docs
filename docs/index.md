@@ -3,21 +3,129 @@ slug: /framework
 sidebar_position: -1
 sidebar_label: Introduction
 sidebar_class_name: sidebar-introduction-icon
-title: Introduction
-description: Serverpod is an open-source backend framework for Flutter developers. Write your server in Dart and call it from your app through generated, type-safe code.
+description: Serverpod is an open-source full-stack framework for Flutter, with type-safe APIs, a database, authentication, streaming endpoints, and deployment built in.
 ---
 
 # Introduction
 
 Serverpod is an open-source full-stack framework for Flutter, built from the ground up for agentic coding. You write your entire stack in Dart, define your data models in YAML, and call your server endpoints from your Flutter app through generated, type-safe Dart code. No REST contracts to maintain, no language-switching, and no boilerplate code.
 
-:::tip
+<div className="doc-hero">
+<div className="doc-start">
 
-If you are a Flutter developer, check out our **[Quickstart guide](./04-get-started/02-quickstart.md)** to get up and running in minutes. If you don't have Flutter installed and just want to try things out, get started with **[App Studio](https://serverpod.dev/appstudio)**.
+<div className="doc-cta">
 
-:::
+[Quickstart](./04-get-started/02-quickstart.md)
+[How Serverpod works](./04-get-started/03-how-it-works.md)
 
-<div style={{ position : 'relative', paddingBottom : '56.25%', height : '0' }}><iframe style={{ position : 'absolute', top : '0', left : '0', width : '100%', height : '100%' }} width="560" height="315" src="https://www.youtube-nocookie.com/embed/fQBlQUNxYWE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+
+Serverpod is built for Flutter teams that want a Dart-only stack. It covers all common backend needs out of the box, including a Postgres or SQLite database, authentication, streaming endpoints, file uploads, and scheduling.
+
+No coding experience? Use [App Studio](https://serverpod.dev/appstudio) instead.
+
+</div>
+<div>
+
+<div style={{ position : 'relative', paddingBottom : '56.25%', height : '0' }}><iframe style={{ position : 'absolute', top : '0', left : '0', width : '100%', height : '100%' }} width="560" height="315" src="https://www.youtube-nocookie.com/embed/fQBlQUNxYWE" title="Serverpod 4: Full-stack hot reload for AI agents" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+
+</div>
+</div>
+
+## Build your backend with Serverpod
+
+<div className="doc-cards">
+<div className="doc-card">
+
+<h3>Build your first app</h3>
+
+- [Create your first endpoint](./05-build-your-first-app/01-creating-endpoints.md)
+- [Create data models](./05-build-your-first-app/02-models-and-data.md)
+- [Manage the database](./05-build-your-first-app/03-working-with-the-database.md)
+- [Deploy your app](./05-build-your-first-app/05-deployment.md)
+
+</div>
+<div className="doc-card">
+
+<h3>Endpoints and APIs</h3>
+
+- [Endpoints](./06-concepts/02-endpoints-and-apis/01-working-with-endpoints.md)
+- [Error handling](./06-concepts/02-endpoints-and-apis/03-error-handling-and-exceptions.md)
+- [File uploads](./06-concepts/02-endpoints-and-apis/07-file-uploads.md)
+- [Caching](./06-concepts/02-endpoints-and-apis/06-caching.md)
+
+</div>
+<div className="doc-card">
+
+<h3>Data and the database</h3>
+
+- [Models](./06-concepts/03-data-and-the-database/01-models/01-working-with-models.md)
+- [Database queries](./06-concepts/03-data-and-the-database/02-database/02-crud.md)
+- [Migrations](./06-concepts/03-data-and-the-database/02-database/13-migrations.md)
+- [Offline sync](./06-concepts/03-data-and-the-database/02-database/17-offline-sync/index.md)
+
+</div>
+<div className="doc-card">
+
+<h3>Authentication</h3>
+
+- [Email sign-in](./06-concepts/04-authentication/05-providers/02-email/01-setup.md)
+- [Google sign-in](./06-concepts/04-authentication/05-providers/03-google/01-setup.md)
+- [Sign-in screen](./06-concepts/04-authentication/07-ui-components.md)
+- [Working with users](./06-concepts/04-authentication/04-working-with-users.md)
+
+</div>
+<div className="doc-card">
+
+<h3>Real-time and scheduling</h3>
+
+- [Streaming](./06-concepts/02-endpoints-and-apis/04-streaming.md)
+- [Server events](./06-concepts/02-endpoints-and-apis/05-server-events.md)
+- [Future calls](./06-concepts/06-scheduling/02-future-calls.md)
+- [Recurring tasks](./06-concepts/06-scheduling/03-recurring-tasks.md)
+
+</div>
+<div className="doc-card">
+
+<h3>Web server</h3>
+
+- [REST APIs and webhooks](./06-concepts/05-web-server/02-routing.md)
+- [Static files](./06-concepts/05-web-server/05-static-files.md)
+- [Server-side HTML](./06-concepts/05-web-server/06-server-side-html.md)
+- [Flutter web apps](./06-concepts/05-web-server/08-flutter-web.md)
+
+</div>
+<div className="doc-card">
+
+<h3>Testing</h3>
+
+- [Writing tests](./06-concepts/08-testing/02-writing-tests.md)
+- [Test configuration](./06-concepts/08-testing/03-configuration.md)
+- [Advanced examples](./06-concepts/08-testing/04-advanced-examples.md)
+- [Best practices](./06-concepts/08-testing/05-best-practices.md)
+
+</div>
+<div className="doc-card">
+
+<h3>Development tools</h3>
+
+- [Hot reload](./06-concepts/01-server-fundamentals/02-running-your-server.md#save-a-file-to-hot-reload)
+- [Serverpod CLI](./06-concepts/cli/introduction/introduction.md)
+- [Serverpod Insights](./10-tools/01-insights.md)
+- [Upgrading](./11-upgrading/index.md)
+
+</div>
+<div className="doc-card">
+
+<h3>Deploy and operate</h3>
+
+- [Serverpod Cloud](./08-deployments/01-deploy-to-serverpod-cloud.md)
+- [Self-hosting](./08-deployments/custom-hosting/01-choosing-a-strategy.md)
+- [Logging](./06-concepts/07-operations/02-logging.md)
+- [Scalability](./06-concepts/07-operations/06-scalability.md)
+
+</div>
+</div>
 
 ## Build with Dart everywhere
 
@@ -39,24 +147,3 @@ print(greeting); // Hello, World
 ```
 
 Endpoint methods on the server become typed methods in your app. Serverpod handles serialization, transport, and the code generation in between.
-
-## Who Serverpod is for
-
-Serverpod is built for Flutter teams that want a Dart-only stack: solo developers, app agencies, startups, and small teams shipping production apps without juggling languages. If your app uses Flutter, your team already knows Dart. If you'd rather ship features than struggle with infrastructure, Serverpod is a good fit.
-
-## What's included
-
-Serverpod covers all common backend needs out of the box:
-
-- **Code generation:** Server endpoints and the app stay in sync automatically. Define a method on the server, call it from the app as if it were local Dart code.
-- **Fast dev loop:** See your changes as you save. `serverpod start` regenerates code and hot reloads your server and app, and the `M` key creates and applies a database migration.
-- **Type-safe ORM:** Query Postgres or SQLite with Dart. Filters, relations, and joins are checked at compile time. Schema changes ship as versioned migrations.
-- **Client-side database:** Use the same models in your Flutter app through a generated local database, including migrations.
-- **Authentication:** Built-in sign-in with Google, Apple, GitHub, Microsoft, Firebase, email/password, passkeys, and more. Anonymous and custom providers supported.
-- **Real-time streams:** Stream Dart objects to your app over WebSockets without writing connection-management code.
-- **Deployment:** Deploy to [Serverpod Cloud](/cloud), managed hosting run by the Serverpod team, or self-host with Docker or on your own infrastructure. No vendor lock-in.
-- **Logging and monitoring:** Inspect requests, exceptions, and slow queries with [Serverpod Insights](./10-tools/01-insights.md), the desktop app that ships with Serverpod.
-- **File uploads:** Store in Amazon S3, Google Cloud Storage, or your database.
-- **Task scheduling:** Schedule a method to run later with type-safe future calls. They persist across server restarts.
-- **Caching:** Cache primitives and serializable models in-memory or in Redis.
-- **Web server:** Serve REST APIs, webhooks, and web pages with the built-in [web server](./06-concepts/05-web-server/01-overview.md), based on [Relic](https://docs.dartrelic.dev/).

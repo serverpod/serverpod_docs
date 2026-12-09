@@ -72,6 +72,8 @@
   --docs-line: #e5e7eb;
   --docs-line-strong: #d1d5db;
   --docs-surface-subtle: #f7f8fc;
+  /* Background of the main call-to-action buttons. */
+  --docs-cta-gradient: linear-gradient(135deg, #0a3d9e, #0b6be0);
   --docs-navbar-line: rgba(0, 0, 0, 0.05);
 
   /* Sidebar (left nav) */
@@ -382,6 +384,136 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 .markdown > h3 {
   --ifm-h3-font-size: 1.2rem !important;
+}
+
+/*------------------------------------------------------------------------------
+ * Introduction pages — start buttons beside a video, then link cards.
+ * The main button and the card shadow follow the docs landing page.
+ *----------------------------------------------------------------------------*/
+
+.doc-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: center;
+  margin: 2.25rem 0 2.75rem;
+}
+
+/* Buttons first, then two short lines in the body text style. */
+.doc-start > p {
+  margin: 0.6rem 0 0;
+}
+
+.doc-start .doc-cta {
+  margin-bottom: 1.1rem;
+}
+
+.doc-hero iframe {
+  border-radius: 12px;
+}
+
+/* Two buttons in a row. The first link is the main action, the second is
+   an outline button. */
+.doc-cta p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.doc-cta a,
+.doc-cta a:hover {
+  display: inline-block;
+  background: var(--docs-cta-gradient);
+  border: 1px solid transparent;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* Darken on hover. Lightening drops the label below AA contrast. */
+.doc-cta a:hover {
+  filter: brightness(0.93);
+}
+
+.doc-cta a + a,
+.doc-cta a + a:hover {
+  background: transparent;
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.doc-cta a + a:hover {
+  background: var(--docs-surface-subtle);
+  filter: none;
+}
+
+/* The browser's default ring is blue and disappears on the blue button. */
+.doc-cta a:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.doc-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.doc-card {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--docs-line);
+  border-radius: 12px;
+  padding: 1.15rem 1.1rem 1rem;
+  box-shadow: 0 6px 20px -10px rgba(12, 16, 67, 0.2);
+}
+
+[data-theme='dark'] .doc-card {
+  box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Card titles are written as <h3> elements in the page, which keeps them out
+   of the table of contents and leaves off the heading anchor link. */
+.doc-card h3 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+  color: var(--docs-ink);
+}
+
+.doc-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.doc-card li {
+  margin: 0.25rem 0;
+}
+
+/* Same blue and size as the links on the docs landing page. */
+.doc-card li a {
+  color: var(--ifm-link-color);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 996px) {
+  .doc-hero {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .doc-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .doc-cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 576px) {
