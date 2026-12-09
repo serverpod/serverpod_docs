@@ -115,7 +115,7 @@ The scaffolded development config also reserves port 8090 for the database and 8
 
 ### The HTTP adapter
 
-All three servers accept connections through an HTTP adapter. The default is `native`, a native adapter from the `relic_native` package that handles more requests per second than Dart's built-in HTTP server. On a platform that `relic_native` has no library for, Serverpod logs a warning and uses the built-in `dart:io` server instead.
+All three servers accept connections through an HTTP adapter. The default is `native`, a native adapter from the `relic_native` package that handles more requests per second than Dart's built-in HTTP server. It runs on Linux, macOS, and Windows. On any other platform, Serverpod logs a warning and uses the built-in `dart:io` server instead.
 
 To run on the `dart:io` server everywhere, set `httpAdapter` in your config file, or set the `SERVERPOD_HTTP_ADAPTER` environment variable:
 
