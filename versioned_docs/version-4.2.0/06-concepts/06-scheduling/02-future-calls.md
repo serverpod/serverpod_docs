@@ -231,7 +231,7 @@ class BusinessHoursRetryPolicy extends FutureCallRetryPolicy {
 }
 ```
 
-Serverpod stores the policy in the database with the scheduled call, so the class must be public and have a `toJson` method and a `fromJson` constructor that takes a `Map<String, dynamic>`. Generate the code after adding the class, the same way as for a new future call, so that Serverpod can load the policy when a retry is due.
+Serverpod stores the policy in the database with the scheduled call, so the class must be public and have a `toJson` method and a `fromJson` constructor that takes a `Map<String, dynamic>`. Generate the code after adding the class, the same way as for a new future call, so that Serverpod can load the policy when a retry is due. If you later remove the class or change it so a stored policy no longer loads, calls scheduled with it become [broken calls](configuration#broken-future-calls).
 
 The policy is saved again after each failed run. A policy can keep state between retries in its own fields, as long as `toJson` and `fromJson` include them.
 
