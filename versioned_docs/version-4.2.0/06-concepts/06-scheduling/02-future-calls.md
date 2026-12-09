@@ -237,7 +237,7 @@ The policy is saved again after each failed run. A policy can keep state between
 
 ## Inspect scheduled calls
 
-Scheduled calls are stored in the `serverpod_future_call` database table. You can query it to see what is pending, which helps when debugging why a call did or did not run.
+Scheduled calls are stored in the `serverpod_future_call` database table. You can query it to see what is pending, which helps when debugging why a call did or did not run. For a call with a retry policy, the `failedAttempts` column counts the runs that have failed so far.
 
 ## Execution timeout
 
