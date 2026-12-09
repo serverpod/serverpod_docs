@@ -234,7 +234,7 @@
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--docs-line);
   border-radius: 16px;
-  box-shadow: 0 6px 20px -10px rgba(12, 16, 67, 0.2);
+  box-shadow: var(--docs-card-shadow);
   transition:
     transform 150ms,
     box-shadow 150ms;
@@ -467,10 +467,6 @@
 
 [data-theme='dark'] .titleAccent {
   background-image: linear-gradient(to right, #5aa2ff, #7dd3fc);
-}
-
-[data-theme='dark'] .card {
-  box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.6);
 }
 
 [data-theme='dark'] .card:hover,
