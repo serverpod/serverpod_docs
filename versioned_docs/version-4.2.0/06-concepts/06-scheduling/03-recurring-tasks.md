@@ -70,9 +70,9 @@ This is why recurring calls should always be given an identifier when scheduled.
 
 ## Failure behavior
 
-Serverpod schedules the next run before it invokes the current one, so a recurring task keeps going even if one run throws. A failed run is logged and skipped, and the schedule continues. This is the opposite of a one-off call, which is not retried after a failure.
+Serverpod schedules the next run before it invokes the current one, so a recurring task keeps going even if one run throws. A failed run is logged and skipped, and the schedule continues.
 
-To run a failed run again before the next scheduled one, add a [retry policy](future-calls#retry-failed-calls) after the schedule. The retries run alongside the schedule, and every later run uses the same policy:
+To retry a failed run before the next scheduled one, add a [retry policy](future-calls#retry-failed-calls) after the schedule. The retries run alongside the schedule, and every later run uses the same policy:
 
 ```dart
 await pod.futureCalls
