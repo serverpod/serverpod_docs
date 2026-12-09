@@ -140,8 +140,8 @@ Serverpod comes with these policies:
 | Policy | Delay before each retry |
 | --- | --- |
 | `FixedDelayRetryPolicy` | The same `delay` every time. |
-| `LinearBackoffRetryPolicy` | Starts at `initialDelay` and grows by `increment` each time, up to an optional `maxDelay`. |
-| `ExponentialBackoffRetryPolicy` | Starts at `initialDelay` and is multiplied by `multiplier` (2 by default) each time, up to an optional `maxDelay`. |
+| `LinearBackoffRetryPolicy` | An `initialDelay` that grows by `increment` each time, up to an optional `maxDelay`. |
+| `ExponentialBackoffRetryPolicy` | An `initialDelay` that is multiplied by `multiplier` (2 by default) each time, up to an optional `maxDelay`. |
 | `RandomDelayRetryPolicy` | A random time between `min` and `max`. |
 | `CustomDelaysRetryPolicy` | The delays from a list, in order. The call is retried once per delay. |
 
