@@ -56,7 +56,7 @@ Serverpod(
 );
 ```
 
-A server configured this way always runs on the `dart:io` HTTP adapter, whatever `httpAdapter` is set to, and logs a warning about it at startup.
+A server configured this way runs on the `dart:io` HTTP adapter, whatever `httpAdapter` is set to. With the default `native` setting, it logs a warning about this at startup.
 
 ## Trust the server's certificate from your app
 
