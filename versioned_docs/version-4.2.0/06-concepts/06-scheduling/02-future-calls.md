@@ -133,7 +133,7 @@ await pod.futureCalls
     .doWork();
 ```
 
-This call is retried up to five times, waiting 30 seconds, then 1 minute, then 2 minutes, and so on. The `maxAttempts` value counts retries only, so the call runs at most six times. When the retries run out, the call is removed.
+This call is retried up to five times, waiting 30 seconds, then 1 minute, then 2 minutes, and so on. The `maxAttempts` value counts retries only, so the call runs at most six times. When the retries run out, the call is removed. Cancelling the call by its identifier also cancels its pending retries.
 
 Serverpod comes with these policies:
 
