@@ -12,37 +12,79 @@ Create a project in App Studio, then prompt your AI agent to build your app. The
 
 Each app you build has its own project, a folder on your computer that holds the app and its server.
 
-1. On the home screen, click **New Project**.
-2. Enter a **Project name**.
-3. Under **Location**, click **Choose** and select where to save the project.
-4. Under **External AI editor**, select your AI coding editor.
-5. Click **Create**.
+<div className="steps">
 
-App Studio creates the project and builds a sample app, which usually takes 1–2 minutes. While you wait, App Studio offers a prompt generator to help you draft your app idea.
+1. **Start a new project**
 
-When the project has started, the status shows **Running** and the sample app appears in the preview.
+   On the home screen, click **New Project**.
 
-:::note Try it out
+   ![The App Studio home screen with the New Project and Open Project buttons.](/img/app-studio/home-screen.webp)
 
-In the sample app, enter your name and click **Send** or press **Enter**. The server responds with `Hello [your_name]`, which confirms that the app and its server are running.
+2. **Enter the project details**
 
-:::
+   Enter a **Project name**. The name can't contain spaces.
+
+   Under **Location**, click **Choose** and select the folder to save the project in.
+
+   Under **External AI editor**, select your AI coding editor. App Studio sets up the project with the skills and MCP servers that the editor's AI agent needs to build your app.
+
+   Click **Create**.
+
+   ![The New Project window with a project name, a location, and Claude Code selected as the external AI editor.](/img/app-studio/new-project.webp)
+
+3. **Wait for the project to start**
+
+   App Studio builds and starts the sample app and its server. The first run takes a minute or two.
+
+   While you wait, you can use the [prompt generator](https://serverpod.dev/start-prompt) to draft your app idea, or click **Dismiss** to continue.
+
+   When the project has started, the status shows **Running** and the sample app appears in the preview.
+
+   ![App Studio with the status Running and the sample app in the preview.](/img/app-studio/sample-app-running.webp)
+
+4. **Try the sample app**
+
+   In the sample app, enter your name and click the **Send** icon or press **Enter**.
+
+   The server responds with `Hello [your_name]`, which confirms that the app and its server are running.
+
+</div>
 
 ## Prompt your agent
 
-1. In the App Studio toolbar, open the project in the editor you selected. For example, if you selected Cursor, click **Open in Cursor**.
-2. In the editor, instruct the AI agent to build your app. You can use the [prompt generator](https://serverpod.dev/start-prompt) to draft your idea. Here's an example prompt to try out:
+<div className="steps">
+
+1. **Open the project in your editor**
+
+   In the App Studio toolbar, click the button for the editor you selected. For example, if you selected Claude Code, click **Open in Claude Code**.
+
+2. **Describe what you want to build**
+
+   Instruct the AI agent to build your app. Here is an example prompt you can try:
 
    ```text
    Build a modern CRM for a B2B sales team. Users can manage companies, contacts, and deals. Use a sleek dark theme with vibrant accent colors, compact layouts, and data-rich dashboards.
    ```
 
-As your agent builds, App Studio recompiles the app and updates the live preview with each change. Keep prompting your agent to make changes or add features.
+   You can also use the [prompt generator](https://serverpod.dev/start-prompt) to draft a detailed prompt from your idea.
 
-If a change doesn't show up in the preview, [restart your app](/app-studio/preview-and-test#restart-your-app).
+3. **Review the result and keep prompting**
+
+   As your agent builds, App Studio recompiles the app and updates the live preview with each change.
+
+   Keep prompting your agent to make changes or add features. If a change doesn't show up in the preview, [restart your app](/app-studio/preview-and-test#restart-your-app).
+
+</div>
 
 ## Continue an existing project
 
-On the home screen, click **Open Project** and select the project folder, or choose a project under **Recent projects**.
+On the home screen, you can continue a project in two ways:
+
+- Click **Open Project** and select a project folder on your computer. This can be a Serverpod project that you didn't create in App Studio.
+- Choose a project under **Recent projects**, which lists the App Studio projects you worked on before.
 
 App Studio starts the app and its server. When the status shows **Running**, you can continue building.
+
+## Next steps
+
+To test the mobile and desktop versions of your app, see [Preview and test your app](/app-studio/preview-and-test).

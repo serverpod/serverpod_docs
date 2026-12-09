@@ -8,26 +8,50 @@ description: Deploy an app you built in App Studio to Serverpod Cloud, share it 
 
 # Deploy to Serverpod Cloud
 
-Now that you've built your app, you can share it publicly for anyone to use. Deploying it to [Serverpod Cloud](/cloud) gives your app a public web address that you can share.
+While you build, your app runs on your computer. To share it with other people, deploy it to [Serverpod Cloud](/cloud), which hosts it at a public web address.
 
 ## Before you start
 
 You need:
 
 - A project that runs in App Studio.
-- A Serverpod Cloud account. Create one in the [Serverpod Cloud console](https://console.serverpod.dev/). Your first project includes a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial).
+- A [Serverpod Cloud account](https://console.serverpod.dev/). Your first project includes a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial).
 
-## Ship your app to production
+## Deploy your app
 
-1. In the App Studio toolbar, click **Publish to Cloud**. The **Publish to Serverpod Cloud** window opens and runs `serverpod cloud launch` for you.
-2. In the browser window that opens, select your account. When you see _Login successful_, return to App Studio.
-3. When the **Publish to Serverpod Cloud** window asks whether to open the browser and create a new project, press **Enter**. If it lists your existing projects instead, use the arrow keys to select the option to create a new one, then press **Enter**.
-4. In the browser, enter a **Project ID** and click **Launch Project**. The ID becomes part of your app's web address.
-5. Return to App Studio and wait for the deployment to finish.
+<div className="steps">
 
-When the deployment finishes, your app is live at `https://<project-id>.serverpod.space`. The window shows a link that opens it. If the deployment fails, see [Recover from a failed deploy](/cloud/guides/recover-from-a-failed-deploy).
+1. **Start publishing**
 
-Whenever you make changes to your app, click **Publish to Cloud** again to deploy the updates.
+   In the App Studio toolbar, click **Publish to Cloud**.
+
+   The **Publish to Serverpod Cloud** window opens, and your browser opens the Serverpod Cloud sign-in page.
+
+   ![The Publish to Serverpod Cloud window, waiting for you to sign in to Serverpod Cloud in the browser.](/img/app-studio/publish-to-cloud.webp)
+
+2. **Sign in and create a Serverpod Cloud project**
+
+   In the browser, select your account.
+
+   Enter a **Project ID**, which becomes part of your app's web address. The **Starter** plan is selected by default, and your first Starter project is covered by the free trial.
+
+   Click **Launch Project**, then return to App Studio.
+
+3. **Wait for the deployment to finish**
+
+   The **Publish to Serverpod Cloud** window shows the deployment's progress. If the deployment fails, see [Recover from a failed deploy](/cloud/guides/recover-from-a-failed-deploy).
+
+   When it finishes, the window shows **Published to Serverpod Cloud**. Your app is live at the **Web** address, `https://<project-id>.serverpod.space`.
+
+   The window also shows the **API** address of your app's server and the **Insights** address that [Serverpod Insights](/tools/insights) connects to.
+
+   ![The Published to Serverpod Cloud window with the Web, API, and Insights addresses of the deployed app.](/img/app-studio/published-to-cloud.webp)
+
+</div>
+
+## Publish an update
+
+Whenever you change your app, click **Publish to Cloud** again. App Studio deploys your latest code to the same Serverpod Cloud project.
 
 ## Manage your live app
 
@@ -37,3 +61,4 @@ After you deploy, you manage your app in the [Serverpod Cloud console](https://c
 - Follow your [deployments](/cloud/concepts/deployments).
 - Set [passwords and environment variables](/cloud/concepts/passwords-secrets-env-vars).
 - Add a [custom domain](/cloud/concepts/custom-domains), if your plan includes it.
+- [Set up billing](/cloud/concepts/plans-and-billing#set-up-billing) to keep your app running after the free trial.
