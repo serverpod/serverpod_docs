@@ -113,7 +113,7 @@ The email provider includes built-in rate limiting to prevent abuse, with some s
 
 - **Failed login attempts**: Limited to 5 attempts per 5 minutes
 - **Password reset attempts**: Limited to 3 attempts per hour
-- **Registration attempts**: Limited to 3 attempts per email per hour, which caps how many verification emails one address can be sent
+- **Registration attempts**: Limited to 3 attempts per email per hour, which caps how many verification emails go to one address
 - **One-time code requests**: Limited to 5 requests per email per 15 minutes, reset by a successful sign-in
 - **Verification code attempts**: Limited to 3 attempts per code lifetime of 15 minutes
 
