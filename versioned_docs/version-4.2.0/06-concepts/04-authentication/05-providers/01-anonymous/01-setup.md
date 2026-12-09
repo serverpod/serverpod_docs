@@ -1,6 +1,6 @@
 ---
 sidebar_label: Setup
-description: Anonymous authentication lets users access your app without creating an account. Enable it in your Serverpod auth configuration to get started.
+description: Anonymous authentication is an experimental Serverpod auth provider that lets users access your app without creating an account first.
 ---
 
 # Set up anonymous sign-in
