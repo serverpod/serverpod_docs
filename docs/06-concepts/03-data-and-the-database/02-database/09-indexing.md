@@ -184,7 +184,7 @@ indexes:
 | `jsonbPathOps` | Supports only `@>` (containment)                   | Faster and smaller index when you only need containment queries |
 | `arrayOps`     | For array containment queries                      | Array-typed columns                                             |
 | `tsvectorOps`  | For full-text search                               | Text search with `tsvector` columns                             |
-| `trgmOps`      | Trigram matching on `String` fields                | `like`, `ilike`, and similarity searches on text                |
+| `trgmOps`      | Trigram matching on `String` fields                | `like` and `ilike` filters, and similarity searches in raw SQL  |
 
 :::tip
 If you only need containment queries (`@>`), use `jsonbPathOps`: it produces a smaller and faster index than the default `jsonbOps`.
