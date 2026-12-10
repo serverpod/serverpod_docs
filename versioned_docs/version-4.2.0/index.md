@@ -18,11 +18,11 @@ No REST contracts to maintain, no language switching, and no boilerplate code.
 <div className="intro-cta">
 
 [Quickstart](./04-get-started/02-quickstart.md)
-[How Serverpod Works](./04-get-started/03-how-it-works.md)
+[How Serverpod works](./04-get-started/03-how-it-works.md)
 
 </div>
 
-No coding experience? Use [Serverpod App Studio](https://serverpod.dev/appstudio) instead.
+No coding experience? Use [Serverpod App Studio<span className="intro-screen-reader-only"> (opens in new tab)</span>](https://serverpod.dev/appstudio) instead.
 
 </div>
 
@@ -51,148 +51,111 @@ Endpoint methods on the server become typed methods in your app. Serverpod handl
 
 </div>
 
+<div className="intro-note">
+
+**New to Serverpod?**
+
+[Build your first app](./05-build-your-first-app/01-creating-endpoints.md)
+
+</div>
+
 <div className="intro-video">
 
 <div style={{ position : 'relative', paddingBottom : '56.25%', height : '0' }}><iframe style={{ position : 'absolute', top : '0', left : '0', width : '100%', height : '100%' }} width="560" height="315" src="https://www.youtube-nocookie.com/embed/fQBlQUNxYWE" title="Serverpod 4: Full-stack hot reload for AI agents" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 </div>
 
-## Learn step by step
-
-<div className="intro-cards intro-cards-guides">
-<div className="intro-card intro-card-icon-phone">
-<div>
-
-### [Build your first app](./05-build-your-first-app/01-creating-endpoints.md)
-
-Build a complete Serverpod app, from your first endpoint to the database and deployment.
-
-</div>
-</div>
-<div className="intro-card intro-card-icon-growth">
-<div>
-
-### [Tutorials](./07-tutorials/01-fundamentals.md)
-
-Walk through backend fundamentals, real-time communication, and AI integration.
-
-</div>
-</div>
-</div>
-
-## Explore the framework docs
+## Explore by features
 
 <div className="intro-cards">
-<div className="intro-card intro-card-icon-server">
-<div>
+<div className="intro-card intro-icon-plug">
 
 ### Endpoints and APIs
 
-Write methods on the server and call them from Flutter as typed methods.
+Write server methods and call them from Flutter.
 
-- [Endpoints](./06-concepts/02-endpoints-and-apis/01-working-with-endpoints.md)
-- [Error handling](./06-concepts/02-endpoints-and-apis/03-error-handling-and-exceptions.md)
-- [File uploads](./06-concepts/02-endpoints-and-apis/07-file-uploads.md)
-- [Caching](./06-concepts/02-endpoints-and-apis/06-caching.md)
+- [Create an endpoint](./06-concepts/02-endpoints-and-apis/01-working-with-endpoints.md)
+- [Handle errors](./06-concepts/02-endpoints-and-apis/03-error-handling-and-exceptions.md)
 
 </div>
-</div>
-<div className="intro-card intro-card-icon-database">
-<div>
+<div className="intro-card intro-icon-database">
 
 ### Data and the database
 
-Define models in YAML and query your database with a type-safe ORM.
+Define models in YAML and query with a type-safe ORM.
 
-- [Models](./06-concepts/03-data-and-the-database/01-models/01-working-with-models.md)
-- [Database queries](./06-concepts/03-data-and-the-database/02-database/02-crud.md)
-- [Migrations](./06-concepts/03-data-and-the-database/02-database/13-migrations.md)
-- [Offline sync](./06-concepts/03-data-and-the-database/02-database/17-offline-sync/index.md)
+- [Define your models](./06-concepts/03-data-and-the-database/01-models/01-working-with-models.md)
+- [Add offline sync](./06-concepts/03-data-and-the-database/02-database/17-offline-sync/index.md)
 
 </div>
-</div>
-<div className="intro-card intro-card-icon-authentication">
-<div>
+<div className="intro-card intro-icon-lock">
 
 ### Authentication
 
-Add sign-in with email, passkeys, or providers such as Google and Apple.
+Sign in with email, passkeys, Google, or Apple.
 
-- [Email sign-in](./06-concepts/04-authentication/05-providers/02-email/01-setup.md)
-- [Google sign-in](./06-concepts/04-authentication/05-providers/03-google/01-setup.md)
-- [Sign-in screen](./06-concepts/04-authentication/07-ui-components.md)
-- [Working with users](./06-concepts/04-authentication/04-working-with-users.md)
+- [Add sign-in](./06-concepts/04-authentication/01-get-started.md)
+- [Work with users](./06-concepts/04-authentication/04-working-with-users.md)
 
 </div>
-</div>
-<div className="intro-card intro-card-icon-streaming">
-<div>
+<div className="intro-card intro-icon-zap">
 
 ### Real-time and scheduling
 
-Stream data in real time, and schedule tasks to run later.
+Stream data live and schedule tasks to run later.
 
-- [Streaming](./06-concepts/02-endpoints-and-apis/04-streaming.md)
-- [Server events](./06-concepts/02-endpoints-and-apis/05-server-events.md)
-- [Future calls](./06-concepts/06-scheduling/02-future-calls.md)
-- [Recurring tasks](./06-concepts/06-scheduling/03-recurring-tasks.md)
+- [Stream data](./06-concepts/02-endpoints-and-apis/04-streaming.md)
+- [Schedule tasks](./06-concepts/06-scheduling/02-future-calls.md)
 
 </div>
-</div>
-<div className="intro-card intro-card-icon-www">
-<div>
+<div className="intro-card intro-icon-globe">
 
 ### Web server
 
-Serve REST APIs, webhooks, static files, and HTML from the same server.
+Serve REST APIs, webhooks, static files, and HTML.
 
-- [REST and webhooks](./06-concepts/05-web-server/02-routing.md)
-- [Static files](./06-concepts/05-web-server/05-static-files.md)
-- [Server-side HTML](./06-concepts/05-web-server/06-server-side-html.md)
-- [Flutter web apps](./06-concepts/05-web-server/08-flutter-web.md)
+- [Add REST and webhooks](./06-concepts/05-web-server/02-routing.md)
+- [Serve a Flutter web app](./06-concepts/05-web-server/08-flutter-web.md)
 
 </div>
-</div>
-<div className="intro-card intro-card-icon-testing">
-<div>
+<div className="intro-card intro-icon-flask-conical">
 
 ### Testing
 
-Test your endpoints with Serverpod's built-in test tools.
+Test endpoints with Serverpod's built-in test tools.
 
-- [Writing tests](./06-concepts/08-testing/02-writing-tests.md)
-- [Test configuration](./06-concepts/08-testing/03-configuration.md)
-- [Advanced examples](./06-concepts/08-testing/04-advanced-examples.md)
-- [Best practices](./06-concepts/08-testing/05-best-practices.md)
+- [Write your first test](./06-concepts/08-testing/01-get-started.md)
+- [Testing best practices](./06-concepts/08-testing/05-best-practices.md)
 
 </div>
-</div>
-<div className="intro-card intro-card-icon-build">
-<div>
+<div className="intro-card intro-icon-wrench">
 
 ### Development tools
 
-Hot reload your server and app together, and inspect them in Serverpod Insights.
+Hot reload server and app, and inspect them in Serverpod Insights.
 
-- [Hot reload](./06-concepts/01-server-fundamentals/02-running-your-server.md#save-a-file-to-hot-reload)
-- [Serverpod CLI](./06-concepts/cli/introduction/introduction.md)
-- [Serverpod Insights](./10-tools/01-insights.md)
-- [Upgrading](./11-upgrading/index.md)
+- [Use hot reload](./06-concepts/01-server-fundamentals/02-running-your-server.md#save-a-file-to-hot-reload)
+- [Inspect with Insights](./10-tools/01-insights.md)
 
 </div>
-</div>
-<div className="intro-card intro-card-icon-deployment">
-<div>
+<div className="intro-card intro-icon-cloud-upload">
 
 ### Deploy and operate
 
 Deploy to Serverpod Cloud, or host it yourself.
 
-- [Serverpod Cloud](./08-deployments/01-deploy-to-serverpod-cloud.md)
-- [Self-hosting](./08-deployments/custom-hosting/01-choosing-a-strategy.md)
-- [Logging](./06-concepts/07-operations/02-logging.md)
-- [Scalability](./06-concepts/07-operations/06-scalability.md)
+- [Deploy to Serverpod Cloud](./08-deployments/01-deploy-to-serverpod-cloud.md)
+- [Self-host your server](./08-deployments/custom-hosting/01-choosing-a-strategy.md)
 
 </div>
+<div className="intro-card intro-icon-circle-arrow-up">
+
+### Upgrading
+
+Move your project to the latest Serverpod version.
+
+- [Upgrade to Serverpod 4](./11-upgrading/01-upgrade-to-four.md)
+- [See the changelog<span className="intro-screen-reader-only"> (opens in new tab)</span>](https://pub.dev/packages/serverpod/changelog)
+
 </div>
 </div>

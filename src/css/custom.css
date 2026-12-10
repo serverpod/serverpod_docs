@@ -72,10 +72,8 @@
   --docs-line: #e5e7eb;
   --docs-line-strong: #d1d5db;
   --docs-surface-subtle: #f7f8fc;
-  /* Resting shadow of the cards on the landing page. */
-  --docs-card-shadow: 0 6px 20px -10px rgba(12, 16, 67, 0.2);
-  /* Background of the main call-to-action buttons. */
-  --docs-cta-gradient: linear-gradient(135deg, #0a3d9e, #0b6be0);
+  /* Space between the sidebar's line and the content of a doc page. */
+  --docs-page-gutter: 2rem;
   --docs-navbar-line: rgba(0, 0, 0, 0.05);
 
   /* Sidebar (left nav) */
@@ -115,7 +113,6 @@ html[data-theme='dark'] {
   --docs-line: rgba(255, 255, 255, 0.12);
   --docs-line-strong: rgba(255, 255, 255, 0.24);
   --docs-surface-subtle: #2d2e31;
-  --docs-card-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.6);
   --docs-navbar-line: rgba(255, 255, 255, 0.05);
 }
 
@@ -390,15 +387,33 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 /*------------------------------------------------------------------------------
- * Introduction pages — a title and start buttons beside a code example,
- * then a video and link cards. Colors and type follow the Serverpod brand
- * guidelines at docs scale. The --intro-* tokens are scoped to these pages.
+ * Doc page gutter — on desktop, every doc page starts the same distance
+ * from the sidebar's line.
+ *----------------------------------------------------------------------------*/
+
+@media (min-width: 997px) {
+  [class*='docMainContainer'] > .container {
+    padding-left: var(--docs-page-gutter);
+    padding-right: var(--docs-page-gutter);
+  }
+}
+
+/* The gutter is wider when the window has room for it. */
+@media (min-width: 1280px) {
+  :root {
+    --docs-page-gutter: 3rem;
+  }
+}
+
+/*------------------------------------------------------------------------------
+ * Serverpod Framework introduction page — a title and start buttons beside a
+ * code example, a note for new readers, a video, then a grid of feature
+ * cards. Colors and type follow the Serverpod brand guidelines at docs scale.
+ * Text colors come from the theme. The --intro-* tokens are scoped to this
+ * page.
  *----------------------------------------------------------------------------*/
 
 .markdown:has(> .intro-code) {
-  --intro-ink: #111827;
-  --intro-ink-body: #1f2937;
-  --intro-ink-muted: #4b5563;
   --intro-action: #1973d6;
   --intro-action-hover: #1561b4;
   --intro-display-font: 'Inter', var(--ifm-font-family-base);
@@ -414,30 +429,28 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   --intro-code-string: #d798d9;
   --intro-code-comment: #8a8a8e;
 
-  /* Links and headings on these pages take the brand colors. */
+  /* Links and headings on this page take the brand colors. */
   --ifm-link-color: var(--intro-action);
   --ifm-link-hover-color: var(--intro-action-hover);
   --ifm-link-hover-decoration: none;
-  --ifm-heading-color: var(--intro-ink);
+  --ifm-heading-color: var(--docs-ink);
 }
 
-/* The button keeps its blue fill. Links follow the theme's lighter blue to
-   keep AA contrast on the dark background. */
+/* Links and icons follow the theme's lighter blue to keep AA contrast on the
+   dark background. The buttons keep their blue fill. */
 [data-theme='dark'] .markdown:has(> .intro-code) {
-  --intro-ink: var(--docs-ink);
-  --intro-ink-body: var(--ifm-color-content);
-  --intro-ink-muted: var(--ifm-color-content-secondary);
   --ifm-link-color: var(--ifm-color-primary);
   --ifm-link-hover-color: var(--ifm-color-primary-light);
 }
 
-/* These pages hide their table of contents. Keep a margin on both sides and
-   cap the width, so the content doesn't run to the edge of the window. */
 @media (min-width: 997px) {
+  /* The page hides its table of contents. Cap the content at 65rem, so it
+     doesn't run to the edge of the window. The page stays against the
+     sidebar instead of centering, so the distance from the sidebar's line
+     to the content is the same at every window width. */
   main > .container:has(.intro-code) {
-    max-width: 71rem;
-    padding-left: 3rem;
-    padding-right: 3rem;
+    max-width: calc(65rem + 2 * var(--docs-page-gutter));
+    margin-left: 0;
   }
 
   /* The title and the start block share the left column, and the code
@@ -480,31 +493,32 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 .markdown:has(> .intro-code) > header h1 {
   width: min-content;
   font-family: var(--intro-display-font);
-  font-size: 2.5rem;
+  font-size: 2.75rem;
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.025em;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .markdown:has(> .intro-code) > h2 {
   font-family: var(--intro-display-font);
-  font-size: 1.5rem;
+  font-size: 2.25rem;
   font-weight: 900;
-  line-height: 1.33;
-  margin: 3rem 0 1.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 4rem 0 1.75rem;
 }
 
 .intro-start > p {
   line-height: 1.5;
-  color: var(--intro-ink-muted);
+  color: var(--ifm-color-content-secondary);
   margin: 1rem 0 0;
 }
 
 .intro-start > p:first-child {
-  font-size: 1.125rem;
-  line-height: 1.55;
-  color: var(--intro-ink-body);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--ifm-font-color-base);
   margin-top: 0;
   text-wrap: pretty;
 }
@@ -512,6 +526,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 /* The line under the buttons. */
 .intro-start > p:last-child {
   font-size: 0.875rem;
+  margin-top: 1.25rem;
 }
 
 .intro-start > p:last-child a {
@@ -521,13 +536,13 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 /* Two buttons in a row. The first link is the main action, the second is
    a white button with a border. */
 .intro-cta {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
 }
 
 .intro-cta p {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 1rem;
   margin: 0;
 }
 
@@ -537,9 +552,10 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   border: 1px solid transparent;
   border-radius: 8px;
   color: #ffffff;
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 700;
   line-height: 1.5;
-  padding: 0.5625rem 1.25rem;
+  padding: 0.875rem 2rem;
 }
 
 .intro-cta a:hover {
@@ -549,7 +565,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 .intro-cta a + a {
   background: var(--ifm-background-surface-color);
   border-color: var(--docs-line-strong);
-  color: var(--intro-ink);
+  color: var(--ifm-heading-color);
 }
 
 .intro-cta a + a:hover {
@@ -636,13 +652,12 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 /* The line between the two code blocks, with a down arrow before it. */
 .intro-code-step {
-  --intro-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='m19 12-7 7-7-7'/%3E%3C/svg%3E");
   display: flex;
   align-items: center;
   gap: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.43;
-  color: var(--intro-ink-muted);
+  color: var(--ifm-color-content-secondary);
   margin: 0.75rem 0;
 }
 
@@ -652,8 +667,8 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   height: 1rem;
   flex: none;
   background: currentColor;
-  -webkit-mask: var(--intro-arrow) center / contain no-repeat;
-  mask: var(--intro-arrow) center / contain no-repeat;
+  -webkit-mask: url('/img/framework-intro/icon-arrow-down.svg') center / contain no-repeat;
+  mask: url('/img/framework-intro/icon-arrow-down.svg') center / contain no-repeat;
 }
 
 .intro-code > p:last-child {
@@ -663,8 +678,65 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   margin: 0.75rem 0 0;
 }
 
+/* The note under the title block: an icon, one line of text, and a button
+   to the first tutorial at the far end. */
+.intro-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  background: var(--docs-surface-subtle);
+  border: 1px solid var(--docs-line);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.intro-note::before {
+  content: '';
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--ifm-link-color);
+  -webkit-mask: url('/img/framework-intro/icon-layers.svg') center / contain no-repeat;
+  mask: url('/img/framework-intro/icon-layers.svg') center / contain no-repeat;
+}
+
+.intro-note p {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.intro-note strong {
+  color: var(--ifm-heading-color);
+}
+
+.intro-note p:last-child {
+  flex: none;
+}
+
+.intro-note a {
+  display: inline-block;
+  background: var(--intro-action);
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0.375rem 0.875rem;
+}
+
+.intro-note a:hover {
+  background: var(--intro-action-hover);
+}
+
+.intro-note a:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 2px;
+}
+
 .intro-video {
-  margin-top: 3rem;
+  margin-top: 4rem;
 }
 
 .intro-video iframe {
@@ -673,80 +745,71 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 .intro-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .intro-card {
   display: flex;
-  align-items: flex-start;
-  gap: 1rem;
+  flex-direction: column;
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--docs-line);
   border-radius: 12px;
-  padding: 1.25rem;
+  padding: 1.5rem;
 }
 
-/* The icon is decorative, so it is a background set by the card's
-   intro-card-icon-* class instead of an image in the page. */
+/* Icons are Lucide line icons, drawn as masks so they take the link color
+   in both themes. The card's intro-icon-* class picks the icon. */
 .intro-card::before {
   content: '';
-  flex: none;
-  width: 3.5rem;
-  height: 3.5rem;
-  background: var(--intro-card-icon) center / contain no-repeat;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--ifm-link-color);
+  -webkit-mask: var(--intro-icon) center / contain no-repeat;
+  mask: var(--intro-icon) center / contain no-repeat;
 }
 
-.intro-card-icon-phone {
-  --intro-card-icon: url('/img/framework-intro/phone.webp');
+.intro-icon-plug {
+  --intro-icon: url('/img/framework-intro/icon-plug.svg');
 }
 
-.intro-card-icon-growth {
-  --intro-card-icon: url('/img/framework-intro/growth.webp');
+.intro-icon-database {
+  --intro-icon: url('/img/framework-intro/icon-database.svg');
 }
 
-.intro-card-icon-server {
-  --intro-card-icon: url('/img/framework-intro/server.webp');
+.intro-icon-lock {
+  --intro-icon: url('/img/framework-intro/icon-lock.svg');
 }
 
-.intro-card-icon-database {
-  --intro-card-icon: url('/img/framework-intro/database.webp');
+.intro-icon-zap {
+  --intro-icon: url('/img/framework-intro/icon-zap.svg');
 }
 
-.intro-card-icon-authentication {
-  --intro-card-icon: url('/img/framework-intro/authentication.webp');
+.intro-icon-globe {
+  --intro-icon: url('/img/framework-intro/icon-globe.svg');
 }
 
-.intro-card-icon-streaming {
-  --intro-card-icon: url('/img/framework-intro/streaming.webp');
+.intro-icon-flask-conical {
+  --intro-icon: url('/img/framework-intro/icon-flask-conical.svg');
 }
 
-.intro-card-icon-www {
-  --intro-card-icon: url('/img/framework-intro/www.webp');
+.intro-icon-wrench {
+  --intro-icon: url('/img/framework-intro/icon-wrench.svg');
 }
 
-.intro-card-icon-testing {
-  --intro-card-icon: url('/img/framework-intro/testing.webp');
+.intro-icon-cloud-upload {
+  --intro-icon: url('/img/framework-intro/icon-cloud-upload.svg');
 }
 
-.intro-card-icon-build {
-  --intro-card-icon: url('/img/framework-intro/build.webp');
-}
-
-.intro-card-icon-deployment {
-  --intro-card-icon: url('/img/framework-intro/deployment.webp');
-}
-
-.intro-card > div {
-  flex: 1;
-  min-width: 0;
+.intro-icon-circle-arrow-up {
+  --intro-icon: url('/img/framework-intro/icon-circle-arrow-up.svg');
 }
 
 .intro-card h3 {
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  line-height: 1.5;
-  margin: 0;
+  line-height: 1.4;
+  margin: 1rem 0 0;
 }
 
 /* Card titles don't show the anchor link that headings get on hover. */
@@ -754,95 +817,120 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   display: none;
 }
 
-/* Two lines are reserved, so cards in a row keep their links aligned. */
 .intro-card p {
-  font-size: 0.875rem;
-  line-height: 1.43;
-  color: var(--intro-ink-muted);
-  margin: 0.25rem 0 0;
-  min-height: 2.86em;
+  line-height: 1.5;
+  color: var(--ifm-color-content-secondary);
+  margin: 0.375rem 0 0;
 }
 
+/* The links stay at the bottom of the card when a description is short.
+   An empty marker hides the bullets and, unlike list-style: none, keeps the
+   list announced as a list in Safari with VoiceOver. */
 .intro-card ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem 1rem;
-  list-style: none;
-  margin: 0.75rem 0 0;
-  padding: 0;
+  gap: 0.5rem;
+  list-style-type: '';
+  margin: auto 0 0;
+  padding: 0.75rem 0 0;
 }
 
-.intro-card li,
-.intro-card li + li {
+.intro-card li {
   margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.43;
 }
 
-/* The two guide cards have no link list. The title is the link, and it is
-   stretched over the whole card. */
-.intro-cards-guides .intro-card {
-  position: relative;
+.intro-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
 }
 
-.intro-cards-guides .intro-card:hover {
-  border-color: var(--intro-action);
-}
-
-.intro-cards-guides .intro-card p {
-  min-height: 0;
-}
-
-.intro-cards-guides h3 a {
-  color: inherit;
-}
-
-.intro-cards-guides h3 a::after {
+/* Each link ends with an arrow. */
+.intro-card a::after {
   content: '';
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  -webkit-mask: url('/img/framework-intro/icon-arrow-right.svg') center / contain no-repeat;
+  mask: url('/img/framework-intro/icon-arrow-right.svg') center / contain no-repeat;
+}
+
+/* Tells screen-reader users that a link opens a new tab. Not shown on
+   screen. */
+.intro-screen-reader-only {
   position: absolute;
-  inset: 0;
-  border-radius: 12px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.intro-cards-guides h3 a:focus-visible {
-  outline: none;
-}
-
-.intro-cards-guides h3 a:focus-visible::after {
-  outline: 2px solid var(--ifm-link-color);
-  outline-offset: 2px;
+@media (max-width: 1199px) {
+  .intro-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 767px) {
   .markdown:has(> .intro-code) > header h1 {
-    font-size: 2rem;
+    font-size: 2.25rem;
   }
 
   .markdown:has(> .intro-code) > h2 {
-    font-size: 1.375rem;
+    font-size: 1.75rem;
+    margin: 3rem 0 1.25rem;
   }
 
+  .intro-start > p:first-child {
+    font-size: 1.0625rem;
+  }
+
+  .intro-cta a {
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .intro-video {
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
   .intro-cards {
     grid-template-columns: 1fr;
-  }
-
-  .intro-card p {
-    min-height: 0;
+    gap: 1rem;
   }
 }
 
-/* On phones the icon sits above the text, which leaves the links enough
-   room to stay on one line each. */
-@media (max-width: 576px) {
-  .intro-card {
-    flex-direction: column;
-    gap: 0.75rem;
+/* On phones the note stays on one row. The icon, text, and button are
+   smaller, so they fit. On narrow phones the text wraps beside the button
+   instead of pushing it to a second row. */
+@media (max-width: 480px) {
+  .intro-note {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    padding: 0.75rem;
+  }
+
+  .intro-note::before {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .intro-note a {
+    padding: 0.375rem 0.625rem;
+    white-space: nowrap;
   }
 }
 
-@media (max-width: 380px) {
-  .intro-card ul {
-    grid-template-columns: 1fr;
+/* At 320px the icon, text, and button don't fit on one row. The icon is
+   decorative, so it is the one to go. */
+@media (max-width: 359px) {
+  .intro-note::before {
+    display: none;
   }
 }
 
