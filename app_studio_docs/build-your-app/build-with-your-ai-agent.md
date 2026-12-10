@@ -22,7 +22,7 @@ Each app you build has its own project, a folder on your computer that holds the
 
 2. **Enter the project details**
 
-   Enter a **Project name**. The name can't contain spaces.
+   Enter a **Project name**. Use lowercase letters, numbers, and underscores, starting with a letter.
 
    Under **Location**, click **Choose** and select the folder to save the project in.
 
@@ -36,7 +36,7 @@ Each app you build has its own project, a folder on your computer that holds the
 
    App Studio builds and starts the sample app and its server. The first run takes a minute or two.
 
-   While you wait, you can use the [prompt generator](https://serverpod.dev/start-prompt) to draft your app idea, or click **Dismiss** to continue.
+   While you wait, you can click **Prompt Generator** to turn your idea into a prompt, or click **Dismiss** to continue.
 
    When the project has started, the status shows **Running** and the sample app appears in the preview.
 
@@ -60,13 +60,11 @@ Each app you build has its own project, a folder on your computer that holds the
 
 2. **Describe what you want to build**
 
-   Instruct the AI agent to build your app. Here is an example prompt you can try:
+   Enter your prompt to instruct the AI agent to build your app. If you don't have a prompt yet, try this example:
 
    ```text
    Build a modern CRM for a B2B sales team. Users can manage companies, contacts, and deals. Use a sleek dark theme with vibrant accent colors, compact layouts, and data-rich dashboards.
    ```
-
-   You can also use the [prompt generator](https://serverpod.dev/start-prompt) to draft a detailed prompt from your idea.
 
 3. **Review the result and keep prompting**
 

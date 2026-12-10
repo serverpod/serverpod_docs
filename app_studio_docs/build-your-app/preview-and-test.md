@@ -10,7 +10,7 @@ import ButtonIcon from '@site/src/components/ButtonIcon';
 
 The preview runs your app inside App Studio, which lets you try it out as you build. Use the controls at the top right to change how your app is displayed or to restart it.
 
-![The App Studio preview with the sample app in the mobile view. The preview and restart controls are at the top right.](/img/app-studio/sample-app-running.webp)
+![The App Studio preview with a CRM app in the desktop view. The preview and restart controls are at the top right.](/img/app-studio/app-in-preview-desktop.webp)
 
 ## Switch between mobile and desktop
 

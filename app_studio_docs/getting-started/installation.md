@@ -23,8 +23,6 @@ You need:
 
 1. **Download App Studio**
 
-   Download App Studio for your operating system.
-
    <div className="button-links">
 
    [Download for macOS](https://serverpod.dev/appstudio-download/macos)
@@ -34,7 +32,9 @@ You need:
 
 2. **Install and open App Studio**
 
-   When the download finishes, install App Studio and open it.
+   On macOS, unzip the download, move App Studio to the **Applications** folder, and open it.
+
+   On Windows, run the installer and open App Studio.
 
 </div>
 
@@ -51,14 +51,14 @@ You need:
 
    **macOS**
 
-   Apple Command Line Tools, Flutter, and Serverpod
+   Apple's command line tools, Flutter, and Serverpod
 
    </div>
    <div>
 
    **Windows**
 
-   Developer Mode, Git, Flutter, and Serverpod
+   Developer Mode, Git for Windows, Flutter, and Serverpod
 
    </div>
    </div>
@@ -81,15 +81,21 @@ You need:
 
 1. **Start the uninstall**
 
-   On the home screen, go to the menu bar at the top of your screen. Open the **App Studio** menu and click **Uninstall**.
+   On macOS, open the **App Studio** menu in the menu bar and click **Uninstall**.
+
+   On Windows, open the **Help** menu and click **Uninstall App Studio**.
 
 2. **Choose the tools to remove**
 
-   **Uninstall Serverpod** and **Uninstall Flutter** are selected by default. To keep Flutter on your computer, deselect **Uninstall Flutter**.
+   The window lists the tools App Studio installed, and all of them are selected except Developer Mode. Deselect any tool you want to keep, then click **Uninstall**.
 
-   Click **Uninstall**.
+3. **Remove the app**
 
-   When you see that App Studio has been uninstalled, quit the app and delete it from your computer.
+   When you see that App Studio has been uninstalled, quit it.
+
+   On macOS, drag App Studio to the Trash.
+
+   On Windows, uninstall it from **Settings** > **Apps** > **Installed apps**.
 
 </div>
 

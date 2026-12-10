@@ -16,7 +16,7 @@ You need:
 
 - A Mac with Apple silicon or a Windows PC.
 - An AI coding editor (Antigravity, Claude Code, Codex, Cursor, OpenCode, or VS Code).
-- A [Serverpod Cloud account](https://console.serverpod.dev/). Your first project includes a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial).
+- A [Serverpod Cloud account](https://console.serverpod.dev/). Your first project can start with a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial).
 
 ## Set up App Studio
 
@@ -24,14 +24,16 @@ You need:
 
 1. **Download and open App Studio**
 
-   Download App Studio for your operating system, then install and open it.
-
    <div className="button-links">
 
    [Download for macOS](https://serverpod.dev/appstudio-download/macos)
    [Download for Windows](https://serverpod.dev/appstudio-download/windows)
 
    </div>
+
+   On macOS, unzip the download, move App Studio to the **Applications** folder, and open it.
+
+   On Windows, run the installer and open App Studio.
 
 2. **Review the required tools**
 
@@ -42,14 +44,14 @@ You need:
 
    **macOS**
 
-   Apple Command Line Tools, Flutter, and Serverpod
+   Apple's command line tools, Flutter, and Serverpod
 
    </div>
    <div>
 
    **Windows**
 
-   Developer Mode, Git, Flutter, and Serverpod
+   Developer Mode, Git for Windows, Flutter, and Serverpod
 
    </div>
    </div>
@@ -74,7 +76,7 @@ You need:
 
 2. **Enter the project details**
 
-   Enter a **Project name**. The name can't contain spaces.
+   Enter a **Project name**. Use lowercase letters, numbers, and underscores, starting with a letter.
 
    Under **Location**, click **Choose** and select the folder to save the project in.
 
@@ -88,7 +90,7 @@ You need:
 
    App Studio builds and starts the sample app and its server. The first run takes a minute or two.
 
-   While you wait, you can use the [prompt generator](https://serverpod.dev/start-prompt) to draft your app idea, or click **Dismiss** to continue.
+   While you wait, you can click **Prompt Generator** to turn your idea into a prompt, or click **Dismiss** to continue.
 
    When the project has started, the status shows **Running** and the sample app appears in the preview.
 
@@ -112,7 +114,7 @@ You need:
 
 2. **Prompt your agent**
 
-   Instruct the AI agent to build your app. Here is an example prompt you can try:
+   Enter your prompt to instruct the AI agent to build your app. If you don't have a prompt yet, try this example:
 
    ```text
    Build a modern CRM for a B2B sales team. Users can manage companies, contacts, and deals. Use a sleek dark theme with vibrant accent colors, compact layouts, and data-rich dashboards.

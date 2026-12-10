@@ -15,7 +15,7 @@ While you build, your app runs on your computer. To share it with other people, 
 You need:
 
 - A project that runs in App Studio.
-- A [Serverpod Cloud account](https://console.serverpod.dev/). Your first project includes a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial).
+- A [Serverpod Cloud account](https://console.serverpod.dev/). Your first project can start with a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial).
 
 ## Deploy your app
 
@@ -36,6 +36,8 @@ You need:
    Enter a **Project ID**, which becomes part of your app's web address. The **Starter** plan is selected by default, and your first Starter project is covered by the free trial.
 
    Click **Launch Project**, then return to App Studio.
+
+   If you're already signed in to Serverpod Cloud, no sign-in page opens. Instead, the window's terminal asks whether to create a new project, or lists the projects you already have. Choose to create a new project, and the browser opens the page to create it.
 
 3. **Wait for the deployment to finish**
 

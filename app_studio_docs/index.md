@@ -11,7 +11,9 @@ import DocCardList from '@theme/DocCardList';
 
 App Studio is a development environment for building full-stack applications with Flutter and Serverpod. It sets up your backend, database, and frontend, with native performance on iOS, Android, desktop, and the web.
 
-You don't need to set up any development tools on your device. All you need is your idea and an AI coding editor. You describe your app to the editor's AI agent, and the agent writes the code. App Studio runs your app locally with a live preview while you build. Projects built with App Studio are real, standalone applications that can be developed further outside of App Studio.
+App Studio installs the development tools for you. All you need is your idea and an AI coding editor. Projects you build are standalone apps that you can keep developing outside App Studio.
+
+![App Studio with a CRM app, built by an AI agent, running in the preview.](/img/app-studio/app-in-preview.webp)
 
 ## What can you do with App Studio?
 
@@ -33,6 +35,6 @@ You don't need to set up any development tools on your device. All you need is y
 
 - **People with an app idea:** Describe what you want in plain language. You don't need coding experience.
 - **Developers:** Try Flutter and Serverpod without setting up a development environment first.
-- **Startups and agencies:** Go from an idea to a released app on any platform.
+- **Startups and agencies:** Go from an idea to a live app.
 
 If you already have Flutter installed and prefer the terminal, use the [Serverpod Framework](/framework) instead.
