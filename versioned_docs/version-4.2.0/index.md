@@ -18,19 +18,22 @@ No REST contracts to maintain, no language switching, and no boilerplate code.
 <div className="doc-cta">
 
 [Quickstart](./04-get-started/02-quickstart.md)
-[How Serverpod works](./04-get-started/03-how-it-works.md)
+[How Serverpod Works](./04-get-started/03-how-it-works.md)
 
 </div>
 
-No coding experience? Use [App Studio](https://serverpod.dev/appstudio) instead.
+No coding experience? Use [Serverpod App Studio](https://serverpod.dev/appstudio) instead.
 
 </div>
 
 <div className="doc-code">
 
-```dart title="Server · greeting_endpoint.dart"
+```dart title="server / greeting_endpoint.dart"
 class GreetingEndpoint extends Endpoint {
-  Future<String> hello(Session session, String name) async {
+  Future<String> hello(
+    Session session,
+    String name,
+  ) async {
     return 'Hello, $name';
   }
 }
@@ -38,8 +41,9 @@ class GreetingEndpoint extends Endpoint {
 
 <p className="doc-code-step">Serverpod generates the client</p>
 
-```dart title="Flutter · main.dart"
-final greeting = await client.greeting.hello('World');
+```dart title="flutter / main.dart"
+final greeting =
+    await client.greeting.hello('World');
 print(greeting); // Hello, World
 ```
 
@@ -57,7 +61,7 @@ Endpoint methods on the server become typed methods in your app. Serverpod handl
 
 <div className="doc-cards doc-cards-guides">
 <div className="doc-card">
-<img src="/img/framework-intro/phone.webp" alt="" width="52" height="52" />
+<img src="/img/framework-intro/phone.webp" alt="" width="56" height="56" />
 <div>
 
 ### [Build your first app](./05-build-your-first-app/01-creating-endpoints.md)
@@ -67,7 +71,7 @@ Build a complete Serverpod app, from your first endpoint to the database and dep
 </div>
 </div>
 <div className="doc-card">
-<img src="/img/framework-intro/growth.webp" alt="" width="52" height="52" />
+<img src="/img/framework-intro/growth.webp" alt="" width="56" height="56" />
 <div>
 
 ### [Tutorials](./07-tutorials/01-fundamentals.md)
@@ -82,7 +86,7 @@ Walk through backend fundamentals, real-time communication, and AI integration.
 
 <div className="doc-cards">
 <div className="doc-card">
-<img src="/img/framework-intro/caching.webp" alt="" width="52" height="52" />
+<img src="/img/framework-intro/server.png" alt="" width="56" height="56" />
 <div>
 
 ### Endpoints and APIs
@@ -97,7 +101,7 @@ Write methods on the server and call them from Flutter as typed methods.
 </div>
 </div>
 <div className="doc-card">
-<img src="/img/framework-intro/database.webp" alt="" width="52" height="52" />
+<img src="/img/framework-intro/database.webp" alt="" width="56" height="56" />
 <div>
 
 ### Data and the database
@@ -112,7 +116,7 @@ Define models in YAML and query your database with a type-safe ORM.
 </div>
 </div>
 <div className="doc-card">
-<img src="/img/framework-intro/authentication.webp" alt="" width="52" height="52" />
+<img src="/img/framework-intro/authentication.webp" alt="" width="56" height="56" />
 <div>
 
 ### Authentication
@@ -127,7 +131,7 @@ Add sign-in with email, passkeys, or providers such as Google and Apple.
 </div>
 </div>
 <div className="doc-card">
-<img src="/img/framework-intro/streaming.webp" alt="" width="52" height="52" />
+<img src="/img/framework-intro/streaming.webp" alt="" width="56" height="56" />
 <div>
 
 ### Real-time and scheduling
@@ -142,7 +146,7 @@ Stream data in real time, and schedule tasks to run later.
 </div>
 </div>
 <div className="doc-card">
-<img src="/img/framework-intro/logs.webp" alt="" width="52" height="52" />
+<img src="/img/framework-intro/www.png" alt="" width="56" height="56" />
 <div>
 
 ### Web server
@@ -157,7 +161,7 @@ Serve REST APIs, webhooks, static files, and HTML from the same server.
 </div>
 </div>
 <div className="doc-card">
-<img src="/img/framework-intro/testing.webp" alt="" width="52" height="52" />
+<img src="/img/framework-intro/testing.webp" alt="" width="56" height="56" />
 <div>
 
 ### Testing
@@ -172,7 +176,7 @@ Test your endpoints with Serverpod's built-in test tools.
 </div>
 </div>
 <div className="doc-card">
-<img src="/img/framework-intro/hammer-wrench.webp" alt="" width="52" height="52" />
+<img src="/img/framework-intro/build.png" alt="" width="56" height="56" />
 <div>
 
 ### Development tools
@@ -187,7 +191,7 @@ Hot reload your server and app together, and inspect them in Serverpod Insights.
 </div>
 </div>
 <div className="doc-card">
-<img src="/img/framework-intro/deployment.webp" alt="" width="52" height="52" />
+<img src="/img/framework-intro/deployment.webp" alt="" width="56" height="56" />
 <div>
 
 ### Deploy and operate

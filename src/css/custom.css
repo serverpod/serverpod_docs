@@ -6,7 +6,7 @@
  * Fonts
  *----------------------------------------------------------------------------*/
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');
 
 /*------------------------------------------------------------------------------
  * Design tokens — light theme
@@ -72,7 +72,7 @@
   --docs-line: #e5e7eb;
   --docs-line-strong: #d1d5db;
   --docs-surface-subtle: #f7f8fc;
-  /* Resting shadow of the cards on the landing and introduction pages. */
+  /* Resting shadow of the cards on the landing page. */
   --docs-card-shadow: 0 6px 20px -10px rgba(12, 16, 67, 0.2);
   /* Background of the main call-to-action buttons. */
   --docs-cta-gradient: linear-gradient(135deg, #0a3d9e, #0b6be0);
@@ -391,38 +391,74 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 /*------------------------------------------------------------------------------
  * Introduction pages — a title and start buttons beside a code example,
- * then link cards. The main button and the card shadow follow the docs
- * landing page.
+ * then a video and link cards. Colors, type, and spacing follow the
+ * Serverpod brand guidelines, and are declared once as --intro-* tokens
+ * scoped to these pages.
  *----------------------------------------------------------------------------*/
 
-:root {
-  --docs-code-panel-bg: #0f1014;
-  --docs-code-panel-line: #23262f;
-  --docs-code-panel-text: #d7dce8;
-  --docs-code-panel-muted: #8b93a7;
-  --docs-code-panel-keyword: #6cb6ff;
-  --docs-code-panel-type: #7fd4e8;
-  --docs-code-panel-string: #f0b56a;
-  /* The green that the landing page pairs with its blues. */
-  --docs-accent-green: #24b24b;
+.markdown:has(> .doc-code) {
+  --intro-surface: #ffffff;
+  --intro-surface-hover: #f9fafb;
+  --intro-line: #e5e7eb;
+  --intro-line-strong: #d1d5db;
+  --intro-ink: #111827;
+  --intro-ink-body: #1f2937;
+  --intro-ink-muted: #4b5563;
+  --intro-ink-subtle: #6b7280;
+  /* Button fill. */
+  --intro-action: #1973d6;
+  --intro-action-hover: #1561b4;
+  --intro-on-action: #ffffff;
+  /* Text links. Lighter in the dark theme to keep AA contrast. */
+  --intro-link: #1973d6;
+  --intro-link-hover: #1561b4;
+
+  /* Code blocks are dark in both themes. */
+  --intro-code-bg: #1e1e1e;
+  --intro-code-line: #444444;
+  --intro-code-label: #9ca3af;
+  --intro-code-ink: #d6d6dd;
+  --intro-code-keyword: #96d0ce;
+  --intro-code-type: #95c1fb;
+  --intro-code-method: #e5b386;
+  --intro-code-string: #d798d9;
+  --intro-code-comment: #8a8a8e;
+
+  --intro-display-font: 'Inter', var(--ifm-font-family-base);
+}
+
+[data-theme='dark'] .markdown:has(> .doc-code) {
+  --intro-surface: var(--ifm-background-surface-color);
+  --intro-surface-hover: var(--docs-surface-subtle);
+  --intro-line: var(--docs-line);
+  --intro-line-strong: var(--docs-line-strong);
+  --intro-ink: var(--docs-ink);
+  --intro-ink-body: var(--ifm-color-content);
+  --intro-ink-muted: var(--ifm-color-content-secondary);
+  --intro-ink-subtle: var(--docs-muted);
+  --intro-link: var(--ifm-color-primary);
+  --intro-link-hover: var(--ifm-color-primary-light);
 }
 
 /* These pages hide their table of contents. Keep a margin on both sides and
    cap the width, so the content doesn't run to the edge of the window. */
 @media (min-width: 997px) {
   main > .container:has(.doc-cards) {
-    max-width: 66.5rem;
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
+    max-width: 71rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
   }
 
   /* The title and the start block share the left column, and the code
-     example spans both rows on the right, starting level with the
-     title's second line. Everything after them takes the full width. */
+     example spans both rows on the right. Everything after them takes the
+     full width. */
   .markdown:has(> .doc-code) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 3rem;
+    grid-template-columns: minmax(0, 47fr) minmax(0, 42fr);
+    /* The code example is taller than the left column. The second row takes
+       the extra height, so the title stays close to the text below it. */
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
   }
 
   .markdown:has(> .doc-code) > * {
@@ -441,108 +477,192 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
     align-self: start;
   }
 
+  /* The top margin matches the title's, so the two columns start level. */
   .markdown > .doc-code {
     grid-column: 2;
     grid-row: 1 / span 2;
     align-self: start;
-    margin-top: 3.5rem;
+    margin-top: 0.75rem;
     margin-bottom: 0;
   }
 }
 
-/* Heavier than other page titles, to balance the dark code example. The
-   width limit keeps the two words on separate lines. */
+/* The width limit keeps the two words on separate lines. */
 .markdown:has(> .doc-code) > header h1 {
   max-width: 8em;
-  font-size: 3rem;
-  font-weight: 800;
-  line-height: 1.08;
+  font-family: var(--intro-display-font);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 44px;
   letter-spacing: -0.025em;
-  margin-bottom: 1.75rem;
+  color: var(--intro-ink);
+  margin-bottom: 20px;
 }
 
-.doc-start {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+.markdown:has(> .doc-code) > h2 {
+  font-family: var(--intro-display-font);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 32px;
+  color: var(--intro-ink);
+  margin: 48px 0 20px;
+}
+
+.markdown:has(> .doc-code) a {
+  color: var(--intro-link);
+  text-decoration: none;
+}
+
+.markdown:has(> .doc-code) a:hover {
+  color: var(--intro-link-hover);
 }
 
 .doc-start > p {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--intro-ink-muted);
+  margin: 16px 0 0;
+}
+
+.doc-start > p:first-child {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--intro-ink-body);
+  margin-top: 0;
+  text-wrap: pretty;
+}
+
+/* The line under the buttons. */
+.doc-start > p:last-child {
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 16px;
+}
+
+.doc-start > p:last-child a {
+  font-weight: 600;
+}
+
+/* Two buttons in a row. The first link is the main action, the second is
+   a white button with a border. */
+.doc-cta {
+  margin-top: 24px;
+}
+
+.doc-cta p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin: 0;
 }
 
-/* The introduction is slightly larger than body text. */
-.doc-start > p:first-child {
-  font-size: 1.1rem;
-  text-wrap: pretty;
+.markdown .doc-cta a,
+.markdown .doc-cta a:hover {
+  display: inline-block;
+  background: var(--intro-action);
+  border: 0;
+  border-radius: 8px;
+  color: var(--intro-on-action);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  padding: 10px 20px;
+  text-decoration: none;
+}
+
+.markdown .doc-cta a:hover {
+  background: var(--intro-action-hover);
+}
+
+/* One pixel less padding makes room for the border, so both buttons are
+   the same size. */
+.markdown .doc-cta a + a,
+.markdown .doc-cta a + a:hover {
+  background: var(--intro-surface);
+  border: 1px solid var(--intro-line-strong);
+  color: var(--intro-ink);
+  padding: 9px 19px;
+}
+
+.markdown .doc-cta a + a:hover {
+  background: var(--intro-surface-hover);
+}
+
+/* The browser's default ring is blue and disappears on the blue button. */
+.doc-cta a:focus-visible {
+  outline: 2px solid var(--intro-link);
+  outline-offset: 2px;
 }
 
 .doc-code {
   min-width: 0;
-  margin-bottom: 3rem;
+  margin-top: 32px;
 }
 
-/* The code example is dark in both themes. Docusaurus sets token colors
-   inline, so each one is overridden here. */
+/* Docusaurus sets token colors inline, so each one is overridden here. */
 .doc-code .theme-code-block {
-  --prism-background-color: var(--docs-code-panel-bg) !important;
-  --prism-color: var(--docs-code-panel-text) !important;
-  background: var(--docs-code-panel-bg);
-  border: 1px solid var(--docs-code-panel-line);
-  border-radius: 10px;
-  box-shadow: 0 6px 18px -12px rgba(12, 16, 67, 0.35);
+  --prism-background-color: var(--intro-code-bg) !important;
+  --prism-color: var(--intro-code-ink) !important;
+  background: var(--intro-code-bg);
+  border: 1px solid var(--intro-code-line);
+  border-radius: 8px;
+  box-shadow: none;
   margin-bottom: 0;
 }
 
 .doc-code [class*='codeBlockTitle'] {
   background: transparent;
-  border-bottom: 1px solid var(--docs-code-panel-line);
-  color: var(--docs-code-panel-muted);
+  border-bottom: 1px solid var(--intro-code-line);
+  color: var(--intro-code-label);
   font-family: var(--ifm-code-font-family);
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 400;
-  padding: 0.4rem 0.9rem;
+  line-height: 16px;
+  padding: 8px 20px;
 }
 
 .doc-code pre,
 .doc-code pre code {
   background: transparent !important;
-  color: var(--docs-code-panel-text) !important;
-  font-size: 0.72rem;
-  line-height: 1.55;
+  color: var(--intro-code-ink) !important;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .doc-code pre code {
-  padding: 0.65rem 0.9rem;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  padding: 16px 20px;
 }
 
 .doc-code .token {
-  color: var(--docs-code-panel-text) !important;
+  color: var(--intro-code-ink) !important;
   font-style: normal !important;
 }
 
 .doc-code .token.keyword {
-  color: var(--docs-code-panel-keyword) !important;
+  color: var(--intro-code-keyword) !important;
 }
 
 .doc-code .token.class-name {
-  color: var(--docs-code-panel-type) !important;
+  color: var(--intro-code-type) !important;
 }
 
 .doc-code .token.string,
 .doc-code .token.string-literal .token {
-  color: var(--docs-code-panel-string) !important;
+  color: var(--intro-code-string) !important;
 }
 
 .doc-code .token.function {
-  color: #fff !important;
+  color: var(--intro-code-method) !important;
+}
+
+/* The method name is bold where it is declared, in the server example. */
+.doc-code > .theme-code-block:first-child .token.function {
   font-weight: 700;
 }
 
 .doc-code .token.comment {
-  color: var(--docs-code-panel-muted) !important;
+  color: var(--intro-code-comment) !important;
   font-style: italic !important;
 }
 
@@ -550,94 +670,58 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 .doc-code-step {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8rem;
-  color: var(--ifm-color-emphasis-700);
-  margin: 0.4rem 0 0.4rem 0.9rem;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--intro-ink-muted);
+  margin: 12px 0;
 }
 
 .doc-code-step::before {
   content: '';
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   flex: none;
-  background: var(--docs-accent-green);
+  background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='m19 12-7 7-7-7'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='m19 12-7 7-7-7'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .doc-code > p:last-child {
-  font-size: 0.85rem;
-  color: var(--ifm-color-emphasis-700);
-  margin: 0.6rem 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--intro-ink-subtle);
+  margin: 12px 0 0;
 }
 
-/* Two buttons in a row. The first link is the main action, the second is
-   an outline button. */
-.doc-cta p {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 0;
+.doc-video {
+  margin-top: 48px;
 }
 
-.doc-cta a,
-.doc-cta a:hover {
-  display: inline-block;
-  background: var(--docs-cta-gradient);
-  border: 1px solid transparent;
-  color: #fff;
-  font-weight: 600;
-  padding: 0.55rem 1.1rem;
-  border-radius: 8px;
-  text-decoration: none;
-}
-
-/* Darken on hover. Lightening drops the label below AA contrast. */
-.doc-cta a:hover {
-  filter: brightness(0.93);
-}
-
-.doc-cta a + a,
-.doc-cta a + a:hover {
-  background: transparent;
-  border: 1px solid var(--ifm-color-primary);
-  color: var(--ifm-color-primary);
-}
-
-.doc-cta a + a:hover {
-  background: var(--docs-surface-subtle);
-  filter: none;
-}
-
-/* The browser's default ring is blue and disappears on the blue button. */
-.doc-cta a:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
-  outline-offset: 2px;
+.doc-video iframe {
+  border-radius: 12px;
 }
 
 .doc-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem;
-  margin-bottom: 3rem;
+  gap: 20px;
 }
 
 .doc-card {
   display: flex;
   align-items: flex-start;
-  gap: 1.1rem;
-  background: var(--ifm-background-surface-color);
-  border: 1px solid var(--docs-line);
+  gap: 16px;
+  background: var(--intro-surface);
+  border: 1px solid var(--intro-line);
   border-radius: 12px;
-  padding: 1.4rem 1.5rem;
-  box-shadow: var(--docs-card-shadow);
+  padding: 20px;
 }
 
 .doc-card > img {
   flex: none;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
 }
 
 .doc-card > div {
@@ -646,9 +730,11 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 .doc-card h3 {
-  font-size: 1rem;
-  margin: 0 0 0.25rem;
-  color: var(--docs-ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--intro-ink);
+  margin: 0;
 }
 
 /* Card titles don't show the anchor link that headings get on hover. */
@@ -658,56 +744,46 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 /* Two lines are reserved, so cards in a row keep their links aligned. */
 .doc-card p {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--ifm-color-emphasis-800);
-  margin: 0 0 0.7rem;
-  min-height: 3em;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--intro-ink-muted);
+  margin: 4px 0 0;
+  min-height: 40px;
 }
 
 .doc-card ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 0.75rem;
-  row-gap: 0.3rem;
+  column-gap: 16px;
+  row-gap: 4px;
   list-style: none;
-  margin: 0;
+  margin: 12px 0 0;
   padding: 0;
 }
 
 .doc-card li,
 .doc-card li + li {
   margin: 0;
-  line-height: 1.5;
-}
-
-.doc-card li a {
-  color: var(--ifm-link-color);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
 }
 
 /* The two guide cards have no link list. The title is the link, and it is
    stretched over the whole card. */
-.doc-cards-guides {
-  margin-bottom: 1rem;
-}
-
 .doc-cards-guides .doc-card {
   position: relative;
 }
 
 .doc-cards-guides .doc-card:hover {
-  border-color: var(--ifm-color-primary);
+  border-color: var(--intro-action);
 }
 
 .doc-cards-guides .doc-card p {
   min-height: 0;
-  margin-bottom: 0;
 }
 
-.doc-cards-guides h3 a,
-.doc-cards-guides h3 a:hover {
+.markdown .doc-cards-guides h3 a,
+.markdown .doc-cards-guides h3 a:hover {
   color: inherit;
   text-decoration: none;
 }
@@ -724,33 +800,23 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 .doc-cards-guides h3 a:focus-visible::after {
-  outline: 2px solid var(--ifm-color-primary);
+  outline: 2px solid var(--intro-link);
   outline-offset: 2px;
 }
 
-.doc-video {
-  margin: 3rem 0 1.5rem;
-}
-
-.doc-video iframe {
-  border-radius: 12px;
-}
-
-@media (max-width: 996px) {
+@media (max-width: 767px) {
   .markdown:has(> .doc-code) > header h1 {
-    font-size: 2.25rem;
-    margin-bottom: 1.25rem;
+    font-size: 32px;
+    line-height: 36px;
   }
 
-  .doc-start {
-    margin-bottom: 1.75rem;
+  .markdown:has(> .doc-code) > h2 {
+    font-size: 22px;
+    line-height: 28px;
   }
-}
 
-@media (max-width: 768px) {
   .doc-cards {
     grid-template-columns: 1fr;
-    gap: 1rem;
   }
 
   .doc-card p {
@@ -763,13 +829,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 @media (max-width: 576px) {
   .doc-card {
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.15rem 1.1rem;
-  }
-
-  .doc-card > img {
-    width: 44px;
-    height: 44px;
+    gap: 12px;
   }
 }
 
