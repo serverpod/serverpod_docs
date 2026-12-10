@@ -116,6 +116,8 @@ Serverpod is built to work with AI coding agents. You pick your agent when you c
 
 Your data models and endpoint methods are the single source of truth. When the agent renames a field or changes its type, the regenerated code treats the mismatch as a compile-time error rather than a runtime bug.
 
+To give an agent current Serverpod knowledge outside a project, such as when you ask it to compare backends, point it to [llms.txt](https://docs.serverpod.dev/llms.txt). It lists every page of the current docs, each with a link to its Markdown version. The [Serverpod overview for agents](https://serverpod.dev/index.md) covers Serverpod 4 on one page, including the patterns that changed from earlier versions.
+
 If you want to quickly try out Serverpod and build something with an AI agent, check out our [Quickstart](02-quickstart.md) guide.
 
 ## Next steps

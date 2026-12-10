@@ -21,12 +21,14 @@ import {
   LANDING_TITLE,
   RELIC_URL,
 } from '@site/src/landing/metadata';
+import { SITE_URL } from '@site/plugins/markdown-export/urls';
 import styles from './index.module.css';
 
 /* global __SERVERPOD_OG_RENDER_FINGERPRINT__ */
 
 const DISCORD_URL = 'https://serverpod.dev/discord';
 const BUG_REPORT_URL = 'https://github.com/serverpod/serverpod/issues';
+const LLMS_TXT_URL = `${SITE_URL}/llms.txt`;
 
 const SUGGESTED_QUESTIONS = [
   'How do I add authentication?',
@@ -292,6 +294,15 @@ function StartingPoints() {
             </span>
           </Link>
         ))}
+        <Link to={LLMS_TXT_URL} target="_self" className={styles.row}>
+          <span className={styles.rowQuestion}>
+            I want my AI agent to read the docs
+          </span>
+          <span className={styles.rowLink}>
+            Give it llms.txt
+            <ArrowIcon />
+          </span>
+        </Link>
       </div>
     </section>
   );
