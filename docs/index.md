@@ -9,13 +9,13 @@ description: Serverpod is an open-source full-stack framework for Flutter, with 
 
 # Serverpod Framework
 
-<div className="doc-start">
+<div className="intro-start">
 
 An open-source full-stack framework for Flutter, built from the ground up for agentic coding. Define your data in YAML and call your server from Flutter through generated, type-safe code.
 
 No REST contracts to maintain, no language switching, and no boilerplate code.
 
-<div className="doc-cta">
+<div className="intro-cta">
 
 [Quickstart](./04-get-started/02-quickstart.md)
 [How Serverpod Works](./04-get-started/03-how-it-works.md)
@@ -26,7 +26,7 @@ No coding experience? Use [Serverpod App Studio](https://serverpod.dev/appstudio
 
 </div>
 
-<div className="doc-code">
+<div className="intro-code">
 
 ```dart title="server / greeting_endpoint.dart"
 class GreetingEndpoint extends Endpoint {
@@ -39,7 +39,7 @@ class GreetingEndpoint extends Endpoint {
 }
 ```
 
-<p className="doc-code-step">Serverpod generates the client</p>
+<p className="intro-code-step">Serverpod generates the client</p>
 
 ```dart title="flutter / main.dart"
 final greeting =
@@ -51,7 +51,7 @@ Endpoint methods on the server become typed methods in your app. Serverpod handl
 
 </div>
 
-<div className="doc-video">
+<div className="intro-video">
 
 <div style={{ position : 'relative', paddingBottom : '56.25%', height : '0' }}><iframe style={{ position : 'absolute', top : '0', left : '0', width : '100%', height : '100%' }} width="560" height="315" src="https://www.youtube-nocookie.com/embed/fQBlQUNxYWE" title="Serverpod 4: Full-stack hot reload for AI agents" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
@@ -59,9 +59,8 @@ Endpoint methods on the server become typed methods in your app. Serverpod handl
 
 ## Learn step by step
 
-<div className="doc-cards doc-cards-guides">
-<div className="doc-card">
-<img src="/img/framework-intro/phone.webp" alt="" width="56" height="56" />
+<div className="intro-cards intro-cards-guides">
+<div className="intro-card intro-card-icon-phone">
 <div>
 
 ### [Build your first app](./05-build-your-first-app/01-creating-endpoints.md)
@@ -70,8 +69,7 @@ Build a complete Serverpod app, from your first endpoint to the database and dep
 
 </div>
 </div>
-<div className="doc-card">
-<img src="/img/framework-intro/growth.webp" alt="" width="56" height="56" />
+<div className="intro-card intro-card-icon-growth">
 <div>
 
 ### [Tutorials](./07-tutorials/01-fundamentals.md)
@@ -84,9 +82,8 @@ Walk through backend fundamentals, real-time communication, and AI integration.
 
 ## Explore the framework docs
 
-<div className="doc-cards">
-<div className="doc-card">
-<img src="/img/framework-intro/server.png" alt="" width="56" height="56" />
+<div className="intro-cards">
+<div className="intro-card intro-card-icon-server">
 <div>
 
 ### Endpoints and APIs
@@ -100,8 +97,7 @@ Write methods on the server and call them from Flutter as typed methods.
 
 </div>
 </div>
-<div className="doc-card">
-<img src="/img/framework-intro/database.webp" alt="" width="56" height="56" />
+<div className="intro-card intro-card-icon-database">
 <div>
 
 ### Data and the database
@@ -115,8 +111,7 @@ Define models in YAML and query your database with a type-safe ORM.
 
 </div>
 </div>
-<div className="doc-card">
-<img src="/img/framework-intro/authentication.webp" alt="" width="56" height="56" />
+<div className="intro-card intro-card-icon-authentication">
 <div>
 
 ### Authentication
@@ -130,8 +125,7 @@ Add sign-in with email, passkeys, or providers such as Google and Apple.
 
 </div>
 </div>
-<div className="doc-card">
-<img src="/img/framework-intro/streaming.webp" alt="" width="56" height="56" />
+<div className="intro-card intro-card-icon-streaming">
 <div>
 
 ### Real-time and scheduling
@@ -145,8 +139,7 @@ Stream data in real time, and schedule tasks to run later.
 
 </div>
 </div>
-<div className="doc-card">
-<img src="/img/framework-intro/www.png" alt="" width="56" height="56" />
+<div className="intro-card intro-card-icon-www">
 <div>
 
 ### Web server
@@ -160,8 +153,7 @@ Serve REST APIs, webhooks, static files, and HTML from the same server.
 
 </div>
 </div>
-<div className="doc-card">
-<img src="/img/framework-intro/testing.webp" alt="" width="56" height="56" />
+<div className="intro-card intro-card-icon-testing">
 <div>
 
 ### Testing
@@ -175,8 +167,7 @@ Test your endpoints with Serverpod's built-in test tools.
 
 </div>
 </div>
-<div className="doc-card">
-<img src="/img/framework-intro/build.png" alt="" width="56" height="56" />
+<div className="intro-card intro-card-icon-build">
 <div>
 
 ### Development tools
@@ -190,8 +181,7 @@ Hot reload your server and app together, and inspect them in Serverpod Insights.
 
 </div>
 </div>
-<div className="doc-card">
-<img src="/img/framework-intro/deployment.webp" alt="" width="56" height="56" />
+<div className="intro-card intro-card-icon-deployment">
 <div>
 
 ### Deploy and operate
