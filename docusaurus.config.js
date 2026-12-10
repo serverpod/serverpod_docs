@@ -131,7 +131,7 @@ const config = {
         contextualSearch: true,
       },
       footer: {
-        copyright: `Copyright © ${new Date().getFullYear()} Serverpod authors.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Serverpod authors · Using an AI agent? Start from <a href="${SITE_URL}/llms.txt">llms.txt</a>.`,
       },
       prism: {
         theme: lightCodeTheme,
