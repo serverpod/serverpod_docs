@@ -26,6 +26,14 @@ $ serverpod cloud launch
 </div>
 </div>
 
+<div className="cloud-intro-trial">
+
+**Try your first Serverpod Cloud project free for a month.** No credit card required.
+
+[See plans and pricing](https://serverpod.dev/cloud#plans)
+
+</div>
+
 ## Explore by features
 
 <div className="cloud-intro-cards">

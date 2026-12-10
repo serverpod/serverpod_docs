@@ -731,7 +731,8 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 /*------------------------------------------------------------------------------
  * Serverpod Cloud introduction page — a title, a hero with the launch
- * command and the mascots, then a grid of feature cards. Colors and type
+ * command and the mascots, a free trial note, then a grid of feature cards.
+ * Colors and type
  * follow the Serverpod brand guidelines at docs scale. Text colors come from
  * the theme. The --cloud-intro-* tokens are scoped to this page.
  *----------------------------------------------------------------------------*/
@@ -858,7 +859,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 .cloud-intro-hero pre,
 .cloud-intro-hero pre code {
   background: transparent !important;
-  color: var(--cloud-intro-code-ink) !important;
 }
 
 .cloud-intro-hero pre code {
@@ -944,6 +944,63 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 .cloud-intro-hero a:focus-visible,
 .cloud-intro-hero button:focus-visible {
   outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* The free trial note under the hero: an icon, one line of text, and a
+   button to the plans at the far end. */
+.cloud-intro-trial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  background: var(--docs-surface-subtle);
+  border: 1px solid var(--docs-line);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.cloud-intro-trial::before {
+  content: '';
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--ifm-link-color);
+  -webkit-mask: url('/img/cloud-intro/icon-cloud.svg') center / contain no-repeat;
+  mask: url('/img/cloud-intro/icon-cloud.svg') center / contain no-repeat;
+}
+
+.cloud-intro-trial p {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.cloud-intro-trial strong {
+  color: var(--ifm-heading-color);
+}
+
+.cloud-intro-trial p:last-child {
+  flex: none;
+}
+
+.cloud-intro-trial a {
+  display: inline-block;
+  background: var(--cloud-intro-action);
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0.375rem 0.875rem;
+}
+
+.cloud-intro-trial a:hover {
+  background: var(--cloud-intro-action-hover);
+}
+
+.cloud-intro-trial a:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
   outline-offset: 2px;
 }
 
@@ -1049,6 +1106,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   border-radius: 12px;
 }
 
+/* The card's link ends with an arrow. */
 .cloud-intro-card a::after {
   content: '';
   flex: none;
@@ -1134,6 +1192,13 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   }
 }
 
+@media (max-width: 640px) {
+  .cloud-intro-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
 /* On phones the copy button drops its label, so the command fits on one
    line. */
 @media (max-width: 576px) {
@@ -1155,12 +1220,5 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
   .cloud-intro-hero .theme-code-block [class*='buttonGroup'] button[data-attr='copy-code'] {
     padding: 0.5rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .cloud-intro-cards {
-    grid-template-columns: 1fr;
-    gap: 1rem;
   }
 }
