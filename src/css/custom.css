@@ -1162,7 +1162,8 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   }
 }
 
-/* On narrow screens the mascots move under the text, to the right. */
+/* On narrow screens the mascots move under the text, to the right. They sit
+   beside the button while there is room for both. */
 @media (max-width: 767px) {
   .markdown:has(> .cloud-intro-hero) > header h1 {
     font-size: 2.25rem;
@@ -1183,7 +1184,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   .cloud-intro-hero::after {
     width: 9rem;
     justify-self: end;
-    margin: -0.5rem 0 0;
+    margin: -6rem 0 0;
   }
 
   .cloud-intro-hero h2 {
@@ -1222,8 +1223,30 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 /* On phones the copy button drops its label, so the command fits on one
-   line. */
+   line, and the mascots go under the button. In the free trial note, the
+   icon sits beside the first line of text and the button goes under the
+   text. */
 @media (max-width: 576px) {
+  .cloud-intro-hero::after {
+    margin-top: 0.5rem;
+  }
+
+  .cloud-intro-trial {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .cloud-intro-trial::before {
+    margin-top: 0.125rem;
+  }
+
+  .cloud-intro-trial p:last-child {
+    grid-column: 2;
+  }
+
   .cloud-intro-hero pre code {
     padding-right: 3.5rem;
   }
