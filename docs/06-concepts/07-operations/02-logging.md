@@ -4,11 +4,11 @@ description: Serverpod records a log entry for calls, queries, and your own mess
 
 # Logging
 
-Logging is how you find out what your server did after it did it: which calls ran, which queries were slow, and what failed. Serverpod records this for you, and you add your own messages on top.
+Logging shows you what your server did, including which calls ran, which queries were slow, and what failed. Serverpod records this for you, and you add your own messages on top.
 
 There are three kinds of record, and the difference matters for everything below:
 
-- **Session records** describe one unit of work, such as an endpoint call: how long it took, whether it failed, and which endpoint it hit.
+- **Session records** describe one unit of work, such as an endpoint call. Each one shows how long the work took, whether it failed, and which endpoint it hit.
 - **Query records** describe individual database queries run during that session.
 - **Log messages** are the entries you write yourself with `session.log`.
 
@@ -91,7 +91,7 @@ Persistent logging is unavailable on SQLite, which cannot handle the concurrent 
 :::
 
 :::info
-Every environment variable in the table takes a real value. Setting one to an empty string is not a way to unset it: the server fails to start. To turn a policy off, set the key to `null` in the config file instead.
+Every environment variable in the table takes a real value. If you set one to an empty string, the server fails to start. To turn a policy off, set the key to `null` in the config file instead.
 :::
 
 ## Purge old records

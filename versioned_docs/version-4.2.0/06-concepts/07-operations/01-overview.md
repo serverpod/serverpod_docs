@@ -4,7 +4,7 @@ description: Operations covers running Serverpod in production through logs, hea
 
 # Overview
 
-Once your server is written, the work shifts from building features to running them. This section covers what you need after deployment: seeing what the server is doing, proving to a host that it is healthy, securing the traffic it accepts, finding out when something breaks, scaling past a single process, and measuring it under load.
+Once your server is written, the work shifts from building features to running them. This section shows how to see what the server is doing, prove to a host that it is healthy, secure the traffic it accepts, find out when something breaks, scale past a single process, and measure it under load.
 
 Everything here works the same whether you deploy to [Serverpod Cloud](../../deployments/deploy-to-serverpod-cloud) or [host it yourself](../../deployments/custom-hosting/choosing-a-strategy), though the two differ in how much is set up for you.
 
