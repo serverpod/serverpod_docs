@@ -22,7 +22,7 @@ No REST contracts to maintain, no language switching, and no boilerplate code.
 
 </div>
 
-No coding experience? Use [Serverpod App Studio<span className="intro-screen-reader-only"> (opens in new tab)</span>](https://serverpod.dev/appstudio) instead.
+Don't have Flutter set up? Try [Serverpod App Studio](/app-studio) instead.
 
 </div>
 
@@ -53,7 +53,7 @@ Endpoint methods on the server become typed methods in your app. Serverpod handl
 
 <div className="intro-note">
 
-**New to Serverpod?**
+**Want to learn Serverpod step by step?**
 
 [Build your first app](./05-build-your-first-app/01-creating-endpoints.md)
 
@@ -65,7 +65,7 @@ Endpoint methods on the server become typed methods in your app. Serverpod handl
 
 </div>
 
-## Explore by features
+## Explore by feature
 
 <div className="intro-cards">
 <div className="intro-card intro-icon-plug">
@@ -76,6 +76,7 @@ Write server methods and call them from Flutter.
 
 - [Create an endpoint](./06-concepts/02-endpoints-and-apis/01-working-with-endpoints.md)
 - [Handle errors](./06-concepts/02-endpoints-and-apis/03-error-handling-and-exceptions.md)
+- [Upload files](./06-concepts/02-endpoints-and-apis/07-file-uploads.md)
 
 </div>
 <div className="intro-card intro-icon-database">
@@ -85,6 +86,7 @@ Write server methods and call them from Flutter.
 Define models in YAML and query with a type-safe ORM.
 
 - [Define your models](./06-concepts/03-data-and-the-database/01-models/01-working-with-models.md)
+- [Read and write data](./06-concepts/03-data-and-the-database/02-database/02-crud.md)
 - [Add offline sync](./06-concepts/03-data-and-the-database/02-database/17-offline-sync/index.md)
 
 </div>
@@ -92,10 +94,11 @@ Define models in YAML and query with a type-safe ORM.
 
 ### Authentication
 
-Sign in with email, passkeys, Google, or Apple.
+Sign in with email, Google, Apple, GitHub, and more.
 
 - [Add sign-in](./06-concepts/04-authentication/01-get-started.md)
 - [Work with users](./06-concepts/04-authentication/04-working-with-users.md)
+- [Customize the sign-in screen](./06-concepts/04-authentication/07-ui-components.md)
 
 </div>
 <div className="intro-card intro-icon-zap">
@@ -106,6 +109,7 @@ Stream data live and schedule tasks to run later.
 
 - [Stream data](./06-concepts/02-endpoints-and-apis/04-streaming.md)
 - [Schedule tasks](./06-concepts/06-scheduling/02-future-calls.md)
+- [Run recurring tasks](./06-concepts/06-scheduling/03-recurring-tasks.md)
 
 </div>
 <div className="intro-card intro-icon-globe">
@@ -115,6 +119,7 @@ Stream data live and schedule tasks to run later.
 Serve REST APIs, webhooks, static files, and HTML.
 
 - [Add REST and webhooks](./06-concepts/05-web-server/02-routing.md)
+- [Serve static files](./06-concepts/05-web-server/05-static-files.md)
 - [Serve a Flutter web app](./06-concepts/05-web-server/08-flutter-web.md)
 
 </div>
@@ -125,6 +130,7 @@ Serve REST APIs, webhooks, static files, and HTML.
 Test endpoints with Serverpod's built-in test tools.
 
 - [Write your first test](./06-concepts/08-testing/01-get-started.md)
+- [Write tests](./06-concepts/08-testing/02-writing-tests.md)
 - [Testing best practices](./06-concepts/08-testing/05-best-practices.md)
 
 </div>
@@ -132,10 +138,11 @@ Test endpoints with Serverpod's built-in test tools.
 
 ### Development tools
 
-Hot reload server and app, and inspect them in Serverpod Insights.
+Hot reload your server and app, and inspect your server in Serverpod Insights.
 
 - [Use hot reload](./06-concepts/01-server-fundamentals/02-running-your-server.md#save-a-file-to-hot-reload)
 - [Inspect with Insights](./10-tools/01-insights.md)
+- [Set up the language server](./10-tools/02-lsp.md)
 
 </div>
 <div className="intro-card intro-icon-cloud-upload">
@@ -146,6 +153,7 @@ Deploy to Serverpod Cloud, or host it yourself.
 
 - [Deploy to Serverpod Cloud](./08-deployments/01-deploy-to-serverpod-cloud.md)
 - [Self-host your server](./08-deployments/custom-hosting/01-choosing-a-strategy.md)
+- [Run in production](./06-concepts/07-operations/01-overview.md)
 
 </div>
 <div className="intro-card intro-icon-circle-arrow-up">
@@ -155,6 +163,7 @@ Deploy to Serverpod Cloud, or host it yourself.
 Move your project to the latest Serverpod version.
 
 - [Upgrade to Serverpod 4](./11-upgrading/01-upgrade-to-four.md)
+- [Serverpod 4 breaking changes](./11-upgrading/02-breaking-changes-in-four.md)
 - [See the changelog<span className="intro-screen-reader-only"> (opens in new tab)</span>](https://pub.dev/packages/serverpod/changelog)
 
 </div>
