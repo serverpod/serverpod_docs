@@ -4,7 +4,7 @@ description: Database relations in Serverpod link rows across tables with foreig
 
 # Relations
 
-A relation links rows in one table to rows in another through a foreign key, and the database keeps the link consistent. This is the alternative to embedding a model as a [`json` column](tables#data-representation): related data lives in its own table, can be queried on its own, and is never duplicated per row.
+A relation links rows in one table to rows in another through a foreign key, and the database keeps the link consistent. This is the alternative to embedding a model as a [`json` column](tables#data-representation). Related data lives in its own table, can be queried on its own, and is never duplicated per row.
 
 Relations are declared in the model file with the `relation` keyword. There are two forms:
 

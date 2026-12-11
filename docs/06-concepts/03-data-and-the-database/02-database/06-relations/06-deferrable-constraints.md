@@ -6,7 +6,7 @@ description: Deferrable foreign key constraints move the constraint check from t
 
 The database checks a foreign key at the end of every statement. Insert a child row before its parent exists and that statement fails, even when the parent is inserted a line later in the same transaction. Marking the relation as deferrable moves the check to the end of the transaction, so the rows only need to line up by the time it commits.
 
-This is what makes circular references between two tables writable: with a per-statement check, neither row can be written first.
+This is what makes circular references between two tables writable. With a per-statement check, neither row can be written first.
 
 ## Declare a deferrable relation
 

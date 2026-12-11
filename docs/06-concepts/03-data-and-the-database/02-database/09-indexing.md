@@ -136,7 +136,7 @@ indexes:
     type: brin
 ```
 
-If no type is specified, the default is `btree`. All [Postgres index types](https://www.postgresql.org/docs/current/indexes-types.html) are supported: `btree`, `hash`, `gist`, `spgist`, `gin`, and `brin`.
+If no type is specified, the default is `btree`. All [Postgres index types](https://www.postgresql.org/docs/current/indexes-types.html) are supported (`btree`, `hash`, `gist`, `spgist`, `gin`, and `brin`).
 
 :::info
 Index types other than `btree` are Postgres-only, including the GIN, vector, and geography indexes described below. On SQLite, indexes declared with other types are skipped when a migration is created, and a warning is logged.
@@ -187,7 +187,7 @@ indexes:
 | `trgmOps`      | Trigram matching on `String` fields                | `like` and `ilike` filters, and similarity searches in raw SQL  |
 
 :::tip
-If you only need containment queries (`@>`), use `jsonbPathOps`: it produces a smaller and faster index than the default `jsonbOps`.
+If you only need containment queries (`@>`), use `jsonbPathOps`, because it produces a smaller and faster index than the default `jsonbOps`.
 :::
 
 For details on configuring JSONB storage on your model fields, see [Storing serializable fields as JSONB](./tables#storing-serializable-fields-as-jsonb).
