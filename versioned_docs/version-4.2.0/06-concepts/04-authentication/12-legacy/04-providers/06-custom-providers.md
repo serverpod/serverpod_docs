@@ -64,7 +64,7 @@ When a user has been found or created, an auth token that is connected to the us
 
 To create an auth token, call the `signInUser` method in the `UserAuthentication` class, accessible as a static method, e.g. `UserAuthentication.signInUser`.
 
-The `signInUser` method takes four arguments: the first is the session object, the second is the user ID, the third is information about the method of authentication, and the fourth is a set of scopes granted to the auth token.
+The `signInUser` method takes four arguments. The first is the session object, the second is the user ID, the third is information about the method of authentication, and the fourth is a set of scopes granted to the auth token.
 
 ```dart
 var authToken = await UserAuthentication.signInUser(session, userInfo.id!, 'myAuthMethod', scopes: {
