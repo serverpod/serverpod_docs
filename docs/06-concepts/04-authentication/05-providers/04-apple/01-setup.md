@@ -76,7 +76,7 @@ Register the value you will use for `appleRedirectUri`, the server callback rout
 
    ![Register a New Key: review screen](/img/authentication/providers/apple/8-key-register.png)
 
-4. Download the `.p8` key file immediately: **you can only download it once**. Note the **Key ID** shown on this page.
+4. Download the `.p8` key file immediately, because **you can only download it once**. Note the **Key ID** shown on this page.
 
    ![Download Your Key: one-time download warning with Key ID visible](/img/authentication/providers/apple/8-key-download.png)
 
@@ -177,7 +177,7 @@ Start the server from your server project directory (for example, `my_project_se
 serverpod start
 ```
 
-Then create and apply the migration for the provider's tables: in the `serverpod start` terminal, press **M** to create and apply the migration.
+Then press **M** in the `serverpod start` terminal to create and apply the migration for the provider's tables.
 
 :::note
 Skipping the migration will cause the server to crash at runtime when the Apple provider tries to read or write user data. More detailed instructions can be found in the general [identity providers setup section](../../setup#identity-providers-configuration).
@@ -295,7 +295,7 @@ AppleSignInWidget(
 )
 ```
 
-This renders a Sign in with Apple button like this:
+This renders a Sign in with Apple button.
 
 ![Sign in with Apple button](/img/authentication/providers/apple/3-button.png)
 
@@ -329,7 +329,7 @@ Production runs out of the `production:` section of `passwords.yaml`, which is s
 
 Most credentials, like the Team ID, Key ID, and `.p8` private key, can be reused from development. The values that typically differ are the URLs (`appleRedirectUri` and `appleWebRedirectUri`), which should point at your production domain rather than your development tunnel. If you use a different App ID or Service ID for production, register them in the [Apple Developer Portal](https://developer.apple.com/account/resources/identifiers/list) first and use those identifiers below.
 
-Pick the path that matches your deployment:
+Pick the path that matches your deployment.
 
 #### Self-hosted
 
