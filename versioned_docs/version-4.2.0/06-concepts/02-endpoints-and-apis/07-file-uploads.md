@@ -71,7 +71,7 @@ Future<bool> verifyUpload(Session session, String path) async {
 
 ### Client-side code
 
-To upload a file from the app side, first request the upload description. Next, upload the file, from either a `Stream` or a `ByteData` object. When uploading from a `Stream`, pass the file length if you know it: without a length, a multipart upload buffers the whole file in memory. The uploader does not report upload progress. On failure it returns `false` with no status code and no exception, so a network error and a file that is too large look the same. Finally, verify the upload with the server.
+To upload a file from the app side, first request the upload description. Next, upload the file, from either a `Stream` or a `ByteData` object. When uploading from a `Stream`, pass the file length if you know it. Without a length, a multipart upload buffers the whole file in memory. The uploader does not report upload progress. On failure it returns `false` with no status code and no exception, so a network error and a file that is too large look the same. Finally, verify the upload with the server.
 
 ```dart
 final uploadDescription = await client.myEndpoint.getUploadDescription('myfile');
@@ -306,7 +306,7 @@ pod.addCloudStorage(
 );
 ```
 
-The `create` factory loads the service account JSON from `passwords.yaml` (key: `gcpServiceAccount`) or the environment variable `SERVERPOD_PASSWORD_gcpServiceAccount`:
+The `create` factory loads the service account JSON from `passwords.yaml` (under the `gcpServiceAccount` key) or the environment variable `SERVERPOD_PASSWORD_gcpServiceAccount`:
 
 ```yaml title="config/passwords.yaml"
 shared:

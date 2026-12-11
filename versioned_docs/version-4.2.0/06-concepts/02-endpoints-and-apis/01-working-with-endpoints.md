@@ -6,7 +6,7 @@ description: Endpoints expose server methods to a generated, typed client your F
 
 # Working with endpoints
 
-Endpoints are how your app talks to your server: you write a method on the server, and Serverpod generates a typed Dart method your app calls directly, with no REST layer, JSON parsing, or API contract to maintain. This page covers defining endpoints, calling them from your app, and pointing the app at each environment. The rest of this section builds on it, page by page: [sessions](./endpoints-and-apis/sessions), [error handling](./endpoints-and-apis/error-handling-and-exceptions), [streaming](./endpoints-and-apis/streaming), [server events](./endpoints-and-apis/server-events), and [file uploads](./endpoints-and-apis/file-uploads). See [Related](#related) for the full map.
+Endpoints are how your app talks to your server. You write a method on the server, and Serverpod generates a typed Dart method your app calls directly, with no REST layer, JSON parsing, or API contract to maintain. This page covers defining endpoints, calling them from your app, and pointing the app at each environment. The rest of this section builds on it, with pages on [sessions](./endpoints-and-apis/sessions), [error handling](./endpoints-and-apis/error-handling-and-exceptions), [streaming](./endpoints-and-apis/streaming), [server events](./endpoints-and-apis/server-events), and [file uploads](./endpoints-and-apis/file-uploads). See [Related](#related) for the full map.
 
 For the client code to be generated:
 
@@ -72,7 +72,7 @@ On a physical device, localhost is the device itself, so the app needs your mach
 1. Find your machine's LAN IP, with `ifconfig` on Linux/macOS or `ipconfig` on Windows.
 2. Set it as the server URL, either as `apiUrl` in `assets/config.json` or with `--dart-define=SERVER_URL=http://192.168.1.20:8080/`.
 
-Also set `publicHost` in the development config to the same IP, so URLs the server hands out, such as public file links, point somewhere the device can reach; see [Configuration](./server-fundamentals/configuration).
+Also set `publicHost` in the development config to the same IP, so URLs the server hands out, such as public file links, point somewhere the device can reach. See [Configuration](./server-fundamentals/configuration).
 
 To enable browser credentials for CORS or use platform-native HTTP clients, see [Configure HTTP calls](./endpoints-and-apis/configure-http-calls).
 
@@ -101,7 +101,7 @@ class PrivateEndpoint extends Endpoint {
 }
 ```
 
-If a call fails the check, the app receives a typed error; see [error handling](./endpoints-and-apis/error-handling-and-exceptions).
+If a call fails the check, the app receives a typed error. See [error handling](./endpoints-and-apis/error-handling-and-exceptions).
 
 For how users sign in and how scopes work, see [Authentication](./authentication/basics).
 

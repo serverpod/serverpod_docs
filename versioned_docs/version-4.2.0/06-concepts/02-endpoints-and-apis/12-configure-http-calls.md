@@ -4,7 +4,7 @@ description: HTTP transport for the generated client is configurable through htt
 
 # Configure HTTP calls
 
-Two situations call for customizing how your app sends requests: a web app that must include cookies on cross-origin calls, and apps that want the platform-native network stacks on iOS and Android. Both are handled by the `httpClientOverride` parameter on the generated `Client`, which swaps the underlying HTTP transport. The `serverUrl` in the examples below is the resolved server address from [calling endpoints](../endpoints-and-apis#call-an-endpoint-from-your-app).
+Two situations call for customizing how your app sends requests. One is a web app that must include cookies on cross-origin calls, and the other is an app that wants the platform-native network stacks on iOS and Android. Both are handled by the `httpClientOverride` parameter on the generated `Client`, which swaps the underlying HTTP transport. The `serverUrl` in the examples below is the resolved server address from [calling endpoints](../endpoints-and-apis#call-an-endpoint-from-your-app).
 
 ## Include CORS credentials on web
 
