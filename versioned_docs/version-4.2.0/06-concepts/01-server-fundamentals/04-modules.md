@@ -4,9 +4,9 @@ description: Serverpod modules are reusable packages that bundle server, client,
 
 # Modules
 
-Modules let you drop ready-made features into your server, such as authentication, or package your own server and app code for reuse across projects and on pub.dev. A module is similar to a Dart package but bundles server code, generated client code, and Flutter widgets, along with its own endpoints and database tables. Each module has its own namespace for endpoints and methods to minimize the risk of conflicts.
+Modules let you drop ready-made features into your server, such as authentication, or package your own server and app code for reuse across projects and on pub.dev. For example, the `serverpod_auth_core` and `serverpod_auth_idp` modules, both maintained by the Serverpod team, add complete user authentication to your project.
 
-The `serverpod_auth_core` and `serverpod_auth_idp` modules, both maintained by the Serverpod team, are examples: they add complete user authentication to your project.
+A module is similar to a Dart package but bundles server code, generated client code, and Flutter widgets, along with its own endpoints and database tables. Each module has its own namespace for endpoints and methods to minimize the risk of conflicts.
 
 ## Add a module to your project
 
@@ -25,7 +25,7 @@ dependencies:
 Use the same version as your Serverpod packages, such as `4.0.0`. All official packages share one version number, so matching versions work together. Pin the exact version rather than a caret range, so the packages stay in sync with the CLI.
 :::
 
-In your `config/generator.yaml`, you can optionally list the module and give it a `nickname`, which sets how you [reference the module's models](#reference-a-module-in-your-models). Without an entry, the module's own declared nickname is used; for the official modules that is the full package name.
+In your `config/generator.yaml`, you can optionally list the module and give it a `nickname`, which sets how you [reference the module's models](#reference-a-module-in-your-models). Without an entry, the module uses its own declared nickname, which for the official modules is the full package name.
 
 ```yaml
 modules:
@@ -35,7 +35,7 @@ modules:
 
 See [Configuration](./configuration#module-dependencies) for the full set of `generator.yaml` module options.
 
-Then fetch dependencies; one `dart pub get` anywhere in the workspace resolves every package:
+Then run `dart pub get` anywhere in the workspace to fetch dependencies for every package:
 
 ```bash
 dart pub get
@@ -47,7 +47,7 @@ Start the server, which regenerates your code so the module's endpoints and mode
 serverpod start
 ```
 
-The module adds tables to your database, so create and apply a migration: in the `serverpod start` terminal, press **M**.
+The module adds tables to your database, so create and apply a migration by pressing **M** in the `serverpod start` terminal.
 
 ### Add the client package
 
@@ -69,7 +69,7 @@ dependencies:
 
 ## Reference a module in your models
 
-You can reference a module's serializable classes from the model files in your project by adding the `module:` prefix, followed by the module's nickname. A module has exactly one effective nickname: the one you set in your `generator.yaml`, or, if you set none, the module's own declared nickname. For the official modules, the declared nickname is the full package name.
+You can reference a module's serializable classes from the model files in your project by adding the `module:` prefix, followed by the module's nickname. A module has exactly one effective nickname. It's the one you set in your `generator.yaml`, or the module's own declared nickname if you set none. For the official modules, the declared nickname is the full package name.
 
 With `nickname: auth` set for `serverpod_auth_core` in your `generator.yaml`, reference its `AuthUser` class as:
 

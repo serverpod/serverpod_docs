@@ -140,11 +140,15 @@ The `cacheTtl` option sets how long a result is reused before the check runs aga
 
 ## Health metrics
 
-Separately from the probes, Serverpod records numbers about itself: CPU, memory, and how long the database takes to respond. These go into the `serverpod_health_metric` and `serverpod_health_connection_info` tables, and Insights charts them.
+Separately from the probes, Serverpod records metrics about itself, such as CPU, memory, and how long the database takes to respond. These go into the `serverpod_health_metric` and `serverpod_health_connection_info` tables, and Insights charts them.
 
-Collection runs once per `healthCheckInterval`, one minute by default. Setting the interval to zero turns collection off. A few conditions apply: a cycle writes nothing when the database has not been used since the last one, collection only runs in the `monolith` and `maintenance` [server roles](../server-fundamentals/running-your-server#choose-a-server-role), and it does not run on Windows.
+Collection runs once per `healthCheckInterval`, one minute by default. Setting the interval to zero turns collection off. A few conditions apply:
 
-Older rows are folded up rather than kept forever: minute rows become hourly after two days, and hourly rows become daily after about a month.
+- A cycle writes nothing when the database has not been used since the last one.
+- Collection only runs in the `monolith` and `maintenance` [server roles](../server-fundamentals/running-your-server#choose-a-server-role).
+- Collection does not run on Windows.
+
+Older rows are folded up rather than kept forever. Minute rows become hourly after two days, and hourly rows become daily after about a month.
 
 ### Record your own metric
 
