@@ -920,6 +920,11 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   border-top: 1px solid var(--docs-line);
 }
 
+.footer__copyright a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /*------------------------------------------------------------------------------
  * Troubleshooting accordions
  *----------------------------------------------------------------------------*/
