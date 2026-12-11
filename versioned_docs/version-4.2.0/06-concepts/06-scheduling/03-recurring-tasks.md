@@ -74,11 +74,27 @@ This is why recurring calls should always be given an identifier when scheduled.
 
 ## Failure behavior
 
-Serverpod schedules the next run before it invokes the current one, so a recurring task keeps going even if one run throws. A failed run is logged and skipped, and the schedule continues. This is the opposite of a one-off call, which is not retried after a failure.
+Serverpod schedules the next run before it invokes the current one, so a recurring task keeps going even if one run throws. A failed run is logged and skipped, and the schedule continues.
+
+To retry a failed run before the next scheduled one, add a [retry policy](future-calls#retry-failed-calls) after the schedule. The retries run alongside the schedule, and every later run uses the same policy:
+
+```dart
+await pod.futureCalls
+    .callRecurring(identifier: 'nightly-cleanup')
+    .every(const Duration(hours: 24))
+    .withRetryPolicy(
+      const FixedDelayRetryPolicy(
+        maxAttempts: 3,
+        delay: Duration(minutes: 5),
+      ),
+    )
+    .example
+    .cleanUp();
+```
 
 ## Reschedule manually
 
-For an interval that changes from run to run, schedule the next call from inside the current one instead of using `callRecurring`. The call reschedules itself with whatever delay you compute:
+For an interval that depends on the result of each run, such as polling until a job finishes, schedule the next call from inside the current one instead of using `callRecurring`. The call reschedules itself with whatever delay you compute:
 
 ```dart
 class ExampleFutureCall extends FutureCall {
@@ -98,7 +114,7 @@ class ExampleFutureCall extends FutureCall {
 }
 ```
 
-Because this pattern reschedules from inside the method, a run that throws before it schedules the next one stops the loop. Prefer `callRecurring` for fixed schedules.
+Because this pattern reschedules from inside the method, a run that throws before it schedules the next one stops the loop. To have a failed run tried again, schedule each call with a [retry policy](future-calls#retry-failed-calls). Prefer `callRecurring` for fixed schedules.
 
 ## Related
 
