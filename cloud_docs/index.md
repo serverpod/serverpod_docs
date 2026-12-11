@@ -3,12 +3,12 @@ sidebar_position: -1
 sidebar_label: Introduction
 sidebar_class_name: sidebar-introduction-icon
 hide_table_of_contents: true
-description: Serverpod Cloud is a managed hosting platform for Serverpod apps. Deploy with one command, and Cloud runs your server, database, and file storage.
+description: Serverpod Cloud is managed hosting for Serverpod apps that runs your server, database, and file storage, and deploys with one command.
 ---
 
 # Serverpod Cloud
 
-Serverpod Cloud is a managed hosting platform for Serverpod apps with predictable pricing. It hosts your backend and web app, and ships your mobile app to TestFlight and Google Play.
+Serverpod Cloud is a managed hosting platform for Serverpod apps with predictable pricing. It hosts your backend and web app, and ships your mobile app to TestFlight and Google Play. Every project runs in Frankfurt, Germany, in the EU.
 
 <div className="cloud-intro-hero">
 <div>
@@ -34,7 +34,7 @@ $ serverpod cloud launch
 
 </div>
 
-## Explore by features
+## Explore by feature
 
 <div className="cloud-intro-cards">
 <div className="cloud-intro-card cloud-intro-icon-terminal">
@@ -50,7 +50,7 @@ Deploy and manage your Cloud projects from your terminal.
 
 ### Deployments
 
-Safe rollouts, with secrets and environment variables kept encrypted.
+Safe rollouts that switch traffic to your new version once it builds.
 
 [How deployments work](./concepts/deploying/deployments.md)
 
@@ -97,7 +97,7 @@ Autoscale with traffic, or scale to zero when idle.
 
 Watch logs, CPU, memory, and traffic as they happen.
 
-[Monitor your app](./concepts/running-and-monitoring/logs.md)
+[Monitor your app](./concepts/running-and-monitoring/metrics.md)
 
 </div>
 <div className="cloud-intro-card cloud-intro-icon-archive">
