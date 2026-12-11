@@ -72,8 +72,6 @@
   --docs-line: #e5e7eb;
   --docs-line-strong: #d1d5db;
   --docs-surface-subtle: #f7f8fc;
-  /* Space between the sidebar's line and the content of a doc page. */
-  --docs-page-gutter: 2rem;
   --docs-navbar-line: rgba(0, 0, 0, 0.05);
 
   /* Sidebar (left nav) */
@@ -387,25 +385,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 /*------------------------------------------------------------------------------
- * Doc page gutter — on desktop, every doc page starts the same distance
- * from the sidebar's line.
- *----------------------------------------------------------------------------*/
-
-@media (min-width: 997px) {
-  [class*='docMainContainer'] > .container {
-    padding-left: var(--docs-page-gutter);
-    padding-right: var(--docs-page-gutter);
-  }
-}
-
-/* The gutter is wider when the window has room for it. */
-@media (min-width: 1280px) {
-  :root {
-    --docs-page-gutter: 3rem;
-  }
-}
-
-/*------------------------------------------------------------------------------
  * Serverpod Framework introduction page — a title and start buttons beside a
  * code example, a note for new readers, a video, then a grid of feature
  * cards. Colors and type follow the Serverpod brand guidelines at docs scale.
@@ -444,13 +423,14 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 @media (min-width: 997px) {
-  /* The page hides its table of contents. Cap the content at 65rem, so it
-     doesn't run to the edge of the window. The page stays against the
-     sidebar instead of centering, so the distance from the sidebar's line
-     to the content is the same at every window width. */
+  /* The page hides its table of contents. Cap the content at 65rem with a
+     3rem margin on both sides, so it doesn't run to the edge of the window.
+     The page stays against the sidebar instead of centering. */
   main > .container:has(.intro-code) {
-    max-width: calc(65rem + 2 * var(--docs-page-gutter));
+    max-width: 71rem;
     margin-left: 0;
+    padding-left: 3rem;
+    padding-right: 3rem;
   }
 
   /* The title and the start block share the left column, and the code
