@@ -157,7 +157,7 @@ A scope is identified by its string name only. If two scope constants share the 
 
 When an endpoint lists multiple scopes in `requiredScopes`, the user must have all of them. Serverpod evaluates scopes with AND logic. There is no OR matching and no scope hierarchy.
 
-Consider a user management feature with two admin endpoints: one for aggregated user analytics and one for editing user data. Not every admin should be able to modify users, so the endpoints require different scope combinations:
+Consider a user management feature with two admin endpoints, one for aggregated user analytics and one for editing user data. Not every admin should be able to modify users, so the endpoints require different scope combinations:
 
 ```dart
 class UserAnalyticsEndpoint extends Endpoint {
@@ -284,7 +284,7 @@ The listener is triggered whenever the user's sign-in state changes.
 
 ### Validate the session and handle expiry
 
-Serverpod refreshes tokens automatically while the user stays signed in, so most apps never handle tokens directly. Expiry becomes visible only when the refresh token itself has expired or been revoked: the client can no longer refresh, and the stored session is no longer valid.
+Serverpod refreshes tokens automatically while the user stays signed in, so most apps never handle tokens directly. Expiry becomes visible only when the refresh token itself has expired or been revoked. At that point, the client can no longer refresh, and the stored session is no longer valid.
 
 Call `validateAuthentication` to check the current session against the server and sign the user out if it is no longer valid:
 

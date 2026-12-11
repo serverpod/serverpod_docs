@@ -5,14 +5,14 @@ description: Keep web sign-in tokens in httpOnly cookies so JavaScript can never
 
 # Set up authentication on the web
 
-Browsers have no secure storage: anything kept in `localStorage`, `sessionStorage`, or IndexedDB is readable by any JavaScript running on the page, so a single XSS vulnerability can steal a signed-in user's token and replay it from anywhere. Serverpod's cookie mode keeps web tokens in `httpOnly` cookies instead, which scripts cannot read. Cookie mode is opt-in and recommended for any app with signed-in users on the web.
+Browsers have no secure storage. Anything kept in `localStorage`, `sessionStorage`, or IndexedDB is readable by any JavaScript running on the page, so a single XSS vulnerability can steal a signed-in user's token and replay it from anywhere. Serverpod's cookie mode keeps web tokens in `httpOnly` cookies instead, which scripts cannot read. Cookie mode is opt-in and recommended for any app with signed-in users on the web.
 
-Native and desktop apps are unaffected: they keep their tokens in secure OS storage (such as the Keychain) and need no changes.
+Native and desktop apps are unaffected. They keep their tokens in secure OS storage (such as the Keychain) and need no changes.
 
 ## Before you start
 
 - A Serverpod project with the [authentication module](./setup) enabled.
-- Your app served over `https` in production. Auth cookies are marked `Secure` by default; relax this only for `http://localhost` during development.
+- Your app served over `https` in production. Auth cookies are marked `Secure` by default. Relax this only for `http://localhost` during development.
 
 ## Configure the server
 
@@ -25,9 +25,9 @@ allowedOrigins:
   - https://app.example.com
 ```
 
-For local development, use `secure: false` in `config/development.yaml` so the cookie is sent over `http://localhost`. The section must contain at least one field: an `authCookie:` key with no children is read as unset, and cookie auth stays off.
+For local development, use `secure: false` in `config/development.yaml` so the cookie is sent over `http://localhost`. The section must contain at least one field. An `authCookie:` key with no children is read as unset, and cookie auth stays off.
 
-`allowedOrigins` is required when `authCookie` is set: it backs the CSRF origin checks and credentialed CORS, which cannot use a wildcard origin. List every browser origin that calls your server. With cookie auth enabled, browsers on origins that are not in the list lose cross-origin access, including to public endpoints.
+The `allowedOrigins` list is required when `authCookie` is set. It backs the CSRF origin checks and credentialed CORS, which cannot use a wildcard origin. List every browser origin that calls your server. With cookie auth enabled, browsers on origins that are not in the list lose cross-origin access, including to public endpoints.
 
 Each field and its default:
 
@@ -55,16 +55,16 @@ client = Client(await serverUrl)
   ..authSessionManager = FlutterAuthSessionManager();
 ```
 
-Everything else is unchanged: sign-in flows, the `client.auth` session manager, and endpoint calls work as on other platforms. Setting `cookieAuth` to `true` on a non-web platform throws, since those transports have no browser cookie jar.
+Everything else is unchanged. Sign-in flows, the `client.auth` session manager, and endpoint calls work as on other platforms. Setting `cookieAuth` to `true` on a non-web platform throws, since those transports have no browser cookie jar.
 
 ## Verify
 
 1. Sign in from your web app with the browser's developer tools open.
-2. In the **Network** tab, inspect the sign-in response. It carries an `HttpOnly` `Set-Cookie` header: `serverpod_auth` holding the session token with server-side sessions, or `serverpod_auth_refresh` holding the refresh token with JWT. The cookie's token no longer appears in the response body. With JWT, the body still carries the short-lived access token, which the app keeps in memory.
+2. In the **Network** tab, inspect the sign-in response. It carries an `HttpOnly` `Set-Cookie` header. With server-side sessions, the cookie is `serverpod_auth` and holds the session token. With JWT, it is `serverpod_auth_refresh` and holds the refresh token. The cookie's token no longer appears in the response body. With JWT, the body still carries the short-lived access token, which the app keeps in memory.
 3. Confirm no token appears in **Local Storage** for your app's origin.
 4. Reload the page. The user is still signed in.
 
-If sign-in fails, check that every browser origin is listed in `allowedOrigins`, and on `http://localhost` that `authCookie.secure` is `false`. If the app throws `StateError: cookieAuth is enabled but the server returned the auth token in the response body`, the server's `authCookie` section is missing or has no fields; add at least one.
+If sign-in fails, check that every browser origin is listed in `allowedOrigins`, and on `http://localhost` that `authCookie.secure` is `false`. If the app throws `StateError: cookieAuth is enabled but the server returned the auth token in the response body`, the server's `authCookie` section is missing or has no fields. Add at least one field.
 
 ## How it works
 
@@ -76,7 +76,7 @@ If sign-in fails, check that every browser origin is listed in `allowedOrigins`,
 
 ## Cross-site request protection
 
-Cookie auth is protected against CSRF in layers: cookies default to `SameSite=Lax`, the server validates the request `Origin` against `allowedOrigins`, and the cookie only authenticates requests carrying a marker header set by the client, which a cross-site form cannot add without a CORS preflight. Nothing needs configuring beyond `allowedOrigins`. Set `sameSite: none` only if your app is embedded cross-site, and keep `secure: true` with it.
+Cookie auth is protected against CSRF in layers. Cookies default to `SameSite=Lax`, the server validates the request `Origin` against `allowedOrigins`, and the cookie only authenticates requests carrying a marker header set by the client, which a cross-site form cannot add without a CORS preflight. Nothing needs configuring beyond `allowedOrigins`. Set `sameSite: none` only if your app is embedded cross-site, and keep `secure: true` with it.
 
 ## Cross-subdomain cookies
 
@@ -92,7 +92,7 @@ By default the cookie is host-only.
 ## Local development
 
 - On `http://localhost`, set `authCookie.secure: false` so the browser accepts the cookies.
-- On a plain-`http` LAN address (testing from another device), browsers disable the Web Locks API outside secure contexts, so cross-tab refresh coordination is off. The client logs a warning, and refreshing in several tabs at the same moment can occasionally sign the user out. This is an artifact of the insecure test origin; production `https` deployments are unaffected.
+- On a plain-`http` LAN address (testing from another device), browsers disable the Web Locks API outside secure contexts, so cross-tab refresh coordination is off. The client logs a warning, and refreshing in several tabs at the same moment can occasionally sign the user out. This is an artifact of the insecure test origin. Production `https` deployments are unaffected.
 
 ## Related
 

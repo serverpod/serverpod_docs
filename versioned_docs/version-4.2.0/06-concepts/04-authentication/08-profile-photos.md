@@ -62,7 +62,7 @@ final profile = await client.modules.serverpod_auth_core.userProfileInfo.get();
 
 ### Restrict who can edit
 
-The built-in endpoint always acts on the signed-in user, so any signed-in user can edit their own photo. To add your own rules, override the method on your endpoint class. The legacy `serverpod_auth` module had a `userCanEditUserImage` flag for this; `serverpod_auth_idp` does not.
+The built-in endpoint always acts on the signed-in user, so any signed-in user can edit their own photo. To add your own rules, override the method on your endpoint class. The legacy `serverpod_auth` module had a `userCanEditUserImage` flag for this, but `serverpod_auth_idp` does not.
 
 ```dart
 class UserProfileEndpoint extends UserProfileEditBaseEndpoint {
@@ -207,7 +207,7 @@ pod.initializeAuthServices(
 
 The `defaultUserImageGenerator` function produces a solid-colored square with the first letter of the user name. It looks circular when you display it in a circular widget such as `CircleAvatar`.
 
-The server automatically validates and optimizes uploads: it decodes bytes (must be a valid image), square-crops to `userImageSize`, re-encodes as JPG or PNG per config, and stores the file in public storage.
+The server automatically validates and optimizes uploads. It decodes bytes (must be a valid image), square-crops to `userImageSize`, re-encodes as JPG or PNG per config, and stores the file in public storage.
 
 Recommended checks in the app (not enforced by the server):
 
