@@ -152,7 +152,7 @@ Start the server from your server project directory (e.g., `my_project_server/`)
 serverpod start
 ```
 
-Then create and apply the migration for the provider's tables: in the `serverpod start` terminal, press **M** to create and apply the migration.
+Then press **M** in the `serverpod start` terminal to create and apply the migration for the provider's tables.
 
 :::warning
 Skipping the migration will cause the server to crash at runtime when the GitHub provider tries to read or write user data. More detailed instructions can be found in the general [identity providers setup section](../../setup#identity-providers-configuration).
@@ -263,7 +263,7 @@ Future<void> initializeClient() async {
 }
 ```
 
-Replace `your-github-client-id` with the **Client ID** from your GitHub App, and `redirectUri` with the matching callback URL you registered: a reverse-DNS custom scheme for mobile, or the route URL from [Web](#web) for Flutter web. Swap the redirect URI for your production URL when deploying.
+Replace `your-github-client-id` with the **Client ID** from your GitHub App, and `redirectUri` with the matching callback URL you registered. That is a reverse-DNS custom scheme for mobile, or the route URL from [Web](#web) for Flutter web. Swap the redirect URI for your production URL when deploying.
 
 :::tip
 To keep these values out of `client.dart` and vary them per build, read them from `--dart-define`. See [Configuring client IDs on the app](./customizations#configuring-client-ids-on-the-app) for the pattern.
@@ -277,7 +277,7 @@ To customize the GitHub button or build a fully custom UI, see [Customizations](
 
 ## Publishing to production
 
-Before going live, complete the following steps:
+Before going live, complete the following steps.
 
 ### 1. Add the production callback URL
 

@@ -33,7 +33,7 @@ Before following this guide, make sure you have:
 
 ### Configure Facebook Login
 
-After creating your app, click the **Customize** button next to **"Authenticate and request data from users with Facebook Login"** on the **Dashboard** or **Use cases** page. This opens the customization page with the following menu options:
+After creating your app, click the **Customize** button next to **"Authenticate and request data from users with Facebook Login"** on the **Dashboard** or **Use cases** page. This opens the customization page with the menu options below.
 
 ![Use Case Customize](/img/authentication/providers/facebook/1-use-case-customize.png)
 
@@ -147,7 +147,7 @@ Start the server from your server project directory (for example, `my_project_se
 serverpod start
 ```
 
-Then create and apply the migration for the provider's tables: in the `serverpod start` terminal, press **M** to create and apply the migration.
+Then press **M** in the `serverpod start` terminal to create and apply the migration for the provider's tables.
 
 :::warning
 Skipping the migration will cause the server to crash at runtime when the Facebook provider tries to read or write user data. More detailed instructions can be found in the general [identity providers setup section](../../setup#identity-providers-configuration).
@@ -398,8 +398,8 @@ Go to **Use cases** > **Customize** > **Settings** and configure the following:
 
 - Confirm **Login with the JavaScript SDK** is set to **Yes** (from the [Settings step](#2-settings) above). Web sign-in fails with "JSSDK Option is Not Toggled" without it.
 - Under **Allowed Domains for the JavaScript SDK**, add all domains where your app will be accessible:
-  - Your development domain: `http://localhost:PORT` (for example, `http://localhost:8082` when serving the Flutter web build from Serverpod).
-  - Your production domain: `https://yourdomain.com`.
+  - **Your development domain:** `http://localhost:PORT` (for example, `http://localhost:8082` when serving the Flutter web build from Serverpod).
+  - **Your production domain:** `https://yourdomain.com`.
 
 This enables Facebook authentication on these domains. Without it, Facebook sign-in fails due to CORS restrictions.
 

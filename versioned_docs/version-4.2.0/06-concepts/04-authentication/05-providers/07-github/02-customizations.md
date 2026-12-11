@@ -219,11 +219,11 @@ You can also set these environment variables in your IDE's run configuration or 
 
 ### Separately-hosted Flutter web
 
-Use this flow when your Flutter web app and Serverpod are on different origins. Common cases: `flutter run -d chrome` locally with Serverpod on a separate port, or a CDN-hosted Flutter build with a separate API server.
+Use this flow when your Flutter web app and Serverpod are on different origins. Common cases are `flutter run -d chrome` locally with Serverpod on a separate port, and a CDN-hosted Flutter build with a separate API server.
 
 1. Place a static `auth.html` file in your Flutter project's `web/` folder. A single copy is shared across every identity provider that uses an OAuth2 redirect, so create it once. Follow [Web callback page (`auth.html`)](../../setup#web-callback-page-authhtml) in the authentication setup guide.
 
-2. Run Flutter on a fixed port. The examples use `49660`, but any free port works; keep it consistent everywhere:
+2. Run Flutter on a fixed port. The examples use `49660`, but any free port works. Keep it the same everywhere:
 
    ```bash
    flutter run -d chrome --web-port=49660

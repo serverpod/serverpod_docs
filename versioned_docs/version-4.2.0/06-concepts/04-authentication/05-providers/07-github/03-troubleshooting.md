@@ -13,8 +13,8 @@ Go through this before investigating a specific error. Most problems come from a
 
 #### GitHub Developer Settings
 
-- [ ] Created a **GitHub App** at [Developer Settings](https://github.com/settings/apps) (or an **OAuth App** if you specifically need one; OAuth Apps allow only a single Callback URL).
-- [ ] Registered every redirect URI you actually use under **Callback URL**: reverse-DNS custom schemes for mobile (e.g., `com.example.yourapp://auth`), and the appropriate web URL: `https://your-domain.com/auth/callback` for Serverpod-hosted Flutter web, or `https://your-domain.com/auth.html` for separately-hosted Flutter web. GitHub Apps accept up to 10 entries; OAuth Apps accept only one.
+- [ ] Created a **GitHub App** at [Developer Settings](https://github.com/settings/apps) (or an **OAuth App** if you specifically need one, though OAuth Apps allow only a single Callback URL).
+- [ ] Registered every redirect URI you actually use under **Callback URL**. That includes reverse-DNS custom schemes for mobile (e.g., `com.example.yourapp://auth`) and the web URL, which is `https://your-domain.com/auth/callback` for Serverpod-hosted Flutter web or `https://your-domain.com/auth.html` for separately-hosted Flutter web. GitHub Apps accept up to 10 entries, and OAuth Apps accept only one.
 - [ ] Set **Account permissions > Email addresses** to **Read-only** if you need the user's email.
 - [ ] Disabled **Active** under the Webhook section, unless you actually use webhooks for non-auth reasons.
 - [ ] Set **Where can this GitHub App be installed?** to **Any account** if users outside your account need to sign in.
@@ -41,7 +41,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 **Cause:** The `redirectUri` your Flutter app sent to GitHub does not exactly match any of the **Callback URL** entries on your GitHub App.
 
-**Resolution:** Open your GitHub App's settings and verify the **Callback URL** entries match your app's `redirectUri` exactly. The match is strict: scheme, host, port, path, casing, and trailing slashes all count.
+**Resolution:** Open your GitHub App's settings and verify the **Callback URL** entries match your app's `redirectUri` exactly. The match is strict, so scheme, host, port, path, casing, and trailing slashes all count.
 
 Common mistakes:
 
