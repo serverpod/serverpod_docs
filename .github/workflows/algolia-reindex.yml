@@ -7,10 +7,6 @@ on:
   schedule:
     # Daily at 04:00 UTC.
     - cron: '0 4 * * *'
-  # TEMPORARY: test run from this branch. Remove before merging.
-  push:
-    branches:
-      - SandPod/algolia-index-on-push
   workflow_dispatch:
     inputs:
       force:
@@ -38,7 +34,7 @@ jobs:
       - name: Check for docs changes
         id: changes
         run: |
-          if [ "${{ inputs.force }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${{ inputs.force }}" = "true" ]; then
             echo "Forced run."
             echo "changed=true" >> "$GITHUB_OUTPUT"
             exit 0
