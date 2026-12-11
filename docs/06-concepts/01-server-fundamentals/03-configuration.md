@@ -96,7 +96,7 @@ The three server blocks configure the API server your app talks to, the [Insight
 Serverpod supports both PostgreSQL and SQLite as database backends. A server that does not use a database leaves the `database` section out of every run mode file. Its models then can't use `table`, and `serverpod create-migration` won't create migrations.
 
 :::warning
-Every run mode must configure the same database backend, or none may configure a database. Otherwise, `serverpod generate` fails. The same setup in every run mode also keeps your development environment consistent with production.
+Either every run mode configures a database with the same backend, or none configures one. Otherwise, `serverpod generate` fails. The same setup in every run mode also keeps your development environment consistent with production.
 :::
 
 #### PostgreSQL
