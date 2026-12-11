@@ -6,7 +6,7 @@
  * Fonts
  *----------------------------------------------------------------------------*/
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&family=JetBrains+Mono:wght@500&display=swap');
 
 /*------------------------------------------------------------------------------
  * Design tokens — light theme
@@ -72,6 +72,8 @@
   --docs-line: #e5e7eb;
   --docs-line-strong: #d1d5db;
   --docs-surface-subtle: #f7f8fc;
+  /* Space between the sidebar's line and the content of a doc page. */
+  --docs-page-gutter: 2rem;
   --docs-navbar-line: rgba(0, 0, 0, 0.05);
 
   /* Sidebar (left nav) */
@@ -963,4 +965,543 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   display: table;
   margin: 0;
   width: 100%;
+}
+
+/*------------------------------------------------------------------------------
+ * Doc page gutter — on desktop, every doc page starts the same distance
+ * from the sidebar's line.
+ *----------------------------------------------------------------------------*/
+
+@media (min-width: 997px) {
+  [class*='docMainContainer'] > .container {
+    padding-left: var(--docs-page-gutter);
+    padding-right: var(--docs-page-gutter);
+  }
+}
+
+/* The gutter is wider when the window has room for it. */
+@media (min-width: 1280px) {
+  :root {
+    --docs-page-gutter: 3rem;
+  }
+}
+
+/*------------------------------------------------------------------------------
+ * Serverpod Cloud introduction page — a title, a hero with the launch
+ * command and the mascots, a free trial note, then a grid of feature cards.
+ * Colors and type
+ * follow the Serverpod brand guidelines at docs scale. Text colors come from
+ * the theme. The --cloud-intro-* tokens are scoped to this page.
+ *----------------------------------------------------------------------------*/
+
+.markdown:has(> .cloud-intro-hero) {
+  --cloud-intro-action: #1973d6;
+  --cloud-intro-action-hover: #1561b4;
+  --cloud-intro-display-font: 'Inter', var(--ifm-font-family-base);
+
+  /* Links and headings on this page take the brand colors. */
+  --ifm-link-color: var(--cloud-intro-action);
+  --ifm-link-hover-color: var(--cloud-intro-action-hover);
+  --ifm-link-hover-decoration: none;
+  --ifm-heading-color: var(--docs-ink);
+}
+
+/* Links and icons follow the theme's lighter blue to keep AA contrast on the
+   dark background. The hero keeps its own colors in both themes. */
+[data-theme='dark'] .markdown:has(> .cloud-intro-hero) {
+  --ifm-link-color: var(--ifm-color-primary);
+  --ifm-link-hover-color: var(--ifm-color-primary-light);
+}
+
+@media (min-width: 997px) {
+  /* The page hides its table of contents. Cap the content at 65rem, so it
+     doesn't run to the edge of the window. The page stays against the
+     sidebar instead of centering, so the distance from the sidebar's line
+     to the content is the same at every window width. */
+  main > .container:has(.cloud-intro-hero) {
+    max-width: calc(65rem + 2 * var(--docs-page-gutter));
+    margin-left: 0;
+  }
+}
+
+.markdown:has(> .cloud-intro-hero) > header h1 {
+  font-family: var(--cloud-intro-display-font);
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+.markdown:has(> .cloud-intro-hero) > header + p {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.markdown:has(> .cloud-intro-hero) > h2 {
+  font-family: var(--cloud-intro-display-font);
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 4rem 0 1.75rem;
+}
+
+/* The hero is a dark blue panel in both themes. The text is in the left
+   column and the mascots sit at the bottom of the right one. */
+.cloud-intro-hero {
+  --ifm-heading-color: #ffffff;
+  --cloud-intro-code-bg: #1e1e1e;
+  --cloud-intro-code-ink: #d6d6dd;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 2.5rem;
+  background: linear-gradient(180deg, #06175a 0%, #08327f 42%, #1a5eae 76%, #3f89d0 100%);
+  border-radius: 24px;
+  color: #ffffff;
+  margin-top: 2rem;
+  padding: 3rem 2.5rem 3rem 3rem;
+}
+
+.cloud-intro-hero > div {
+  max-width: 41.25rem;
+}
+
+/* The mascots are decorative, so they are a background instead of an image
+   in the page. */
+.cloud-intro-hero::after {
+  content: '';
+  width: 15.5rem;
+  aspect-ratio: 1200 / 1380;
+  background: url('/img/cloud-intro/mascots-cloud.webp') center / contain no-repeat;
+  margin-bottom: -0.5rem;
+}
+
+.cloud-intro-hero h2 {
+  font-family: var(--cloud-intro-display-font);
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  /* The width breaks the heading into two lines, after "first". */
+  max-width: 11em;
+  margin: 0 0 1.5rem;
+  text-wrap: balance;
+}
+
+/* Titles in the hero and the cards don't show the anchor link that headings
+   get on hover. */
+.cloud-intro-hero .hash-link,
+.cloud-intro-card .hash-link {
+  display: none;
+}
+
+.cloud-intro-hero p {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: #e6eefb;
+  margin: 0;
+}
+
+/* The command is dark in both themes, and its copy button stays visible
+   with a label. */
+.cloud-intro-hero .theme-code-block {
+  background: var(--cloud-intro-code-bg);
+  border: 1px solid #444444;
+  border-radius: 8px;
+  box-shadow: none;
+  margin: 2rem 0 0;
+}
+
+.cloud-intro-hero pre,
+.cloud-intro-hero pre code {
+  background: transparent !important;
+}
+
+.cloud-intro-hero pre code {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.6;
+  padding: 1.375rem 7rem 1.375rem 1.5rem;
+}
+
+.cloud-intro-hero .token {
+  color: var(--cloud-intro-code-ink) !important;
+}
+
+.cloud-intro-hero .theme-code-block [class*='buttonGroup'] {
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+}
+
+.cloud-intro-hero .theme-code-block [class*='buttonGroup'] button[data-attr='copy-code'] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #2a2a2a;
+  border: 1px solid #555555;
+  border-radius: 8px;
+  color: #f3f4f6;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  opacity: 1 !important;
+  padding: 0.625rem 1rem;
+}
+
+.cloud-intro-hero .theme-code-block [class*='buttonGroup'] button[data-attr='copy-code']:hover {
+  background: #353535;
+}
+
+.cloud-intro-hero .theme-code-block [class*='buttonGroup'] button[data-attr='copy-code']::after {
+  content: 'Copy';
+}
+
+/* The command is one short line, so the word wrap button is not needed. */
+.cloud-intro-hero .theme-code-block [class*='buttonGroup'] button:not([data-attr='copy-code']) {
+  display: none;
+}
+
+.cloud-intro-hero .theme-code-block [class*='copyButtonCopied']::after {
+  content: 'Copied' !important;
+}
+
+.cloud-intro-hero [class*='copyButtonIcons'] {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The link under the command is the page's main button. The ring around it
+   is a shadow, so it takes no space. */
+.cloud-intro-hero > div > p:last-child {
+  margin-top: 2.5rem;
+  padding: 0.5rem;
+}
+
+.cloud-intro-hero > div > p:last-child a {
+  display: inline-block;
+  background: var(--cloud-intro-action);
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 0.5rem rgba(255, 255, 255, 0.06),
+    0 0 0 calc(0.5rem + 1px) rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0.875rem 2rem;
+}
+
+.cloud-intro-hero > div > p:last-child a:hover {
+  background: var(--cloud-intro-action-hover);
+}
+
+/* The browser's default ring is blue and disappears on the blue panel. */
+.cloud-intro-hero a:focus-visible,
+.cloud-intro-hero button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* The free trial note under the hero: an icon, one line of text, and a
+   button to the plans at the far end. */
+.cloud-intro-trial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  background: var(--docs-surface-subtle);
+  border: 1px solid var(--docs-line);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.cloud-intro-trial::before {
+  content: '';
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--ifm-link-color);
+  -webkit-mask: url('/img/cloud-intro/icon-cloud.svg') center / contain no-repeat;
+  mask: url('/img/cloud-intro/icon-cloud.svg') center / contain no-repeat;
+}
+
+.cloud-intro-trial p {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.cloud-intro-trial strong {
+  color: var(--ifm-heading-color);
+}
+
+.cloud-intro-trial p:last-child {
+  flex: none;
+}
+
+.cloud-intro-trial a {
+  display: inline-block;
+  background: var(--cloud-intro-action);
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0.375rem 0.875rem;
+}
+
+.cloud-intro-trial a:hover {
+  background: var(--cloud-intro-action-hover);
+}
+
+.cloud-intro-trial a:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 2px;
+}
+
+.cloud-intro-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* The link is stretched over the whole card, so the card is one target. */
+.cloud-intro-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--docs-line);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: border-color 0.2s ease;
+}
+
+.cloud-intro-card:hover {
+  border-color: var(--ifm-link-color);
+}
+
+/* Icons are Lucide line icons, drawn as masks so they take the link color
+   in both themes. The card's cloud-intro-icon-* class picks the icon. */
+.cloud-intro-card::before {
+  content: '';
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--ifm-link-color);
+  -webkit-mask: var(--cloud-intro-icon) center / contain no-repeat;
+  mask: var(--cloud-intro-icon) center / contain no-repeat;
+}
+
+.cloud-intro-icon-terminal {
+  --cloud-intro-icon: url('/img/cloud-intro/icon-terminal.svg');
+}
+
+.cloud-intro-icon-cloud-upload {
+  --cloud-intro-icon: url('/img/cloud-intro/icon-cloud-upload.svg');
+}
+
+.cloud-intro-icon-database {
+  --cloud-intro-icon: url('/img/cloud-intro/icon-database.svg');
+}
+
+.cloud-intro-icon-smartphone {
+  --cloud-intro-icon: url('/img/cloud-intro/icon-smartphone.svg');
+}
+
+.cloud-intro-icon-globe {
+  --cloud-intro-icon: url('/img/cloud-intro/icon-globe.svg');
+}
+
+.cloud-intro-icon-activity {
+  --cloud-intro-icon: url('/img/cloud-intro/icon-activity.svg');
+}
+
+.cloud-intro-icon-chart-line {
+  --cloud-intro-icon: url('/img/cloud-intro/icon-chart-line.svg');
+}
+
+.cloud-intro-icon-archive {
+  --cloud-intro-icon: url('/img/cloud-intro/icon-archive.svg');
+}
+
+.cloud-intro-icon-arrow-right-left {
+  --cloud-intro-icon: url('/img/cloud-intro/icon-arrow-right-left.svg');
+}
+
+.cloud-intro-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1rem 0 0;
+}
+
+.cloud-intro-card p {
+  line-height: 1.5;
+  color: var(--ifm-color-content-secondary);
+  margin: 0.375rem 0 0;
+}
+
+/* The link stays at the bottom of the card when a description is short. */
+.cloud-intro-card p:last-child {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.cloud-intro-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.cloud-intro-card a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+/* The card's link ends with an arrow. */
+.cloud-intro-card a::after {
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  -webkit-mask: url('/img/cloud-intro/icon-arrow-right.svg') center / contain no-repeat;
+  mask: url('/img/cloud-intro/icon-arrow-right.svg') center / contain no-repeat;
+}
+
+.cloud-intro-card a:focus-visible {
+  outline: none;
+}
+
+.cloud-intro-card a:focus-visible::before {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1199px) {
+  .cloud-intro-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cloud-intro-hero::after {
+    width: 12rem;
+  }
+
+  .cloud-intro-hero pre code {
+    font-size: 0.9375rem;
+  }
+}
+
+/* On narrow screens the mascots move under the text, to the right. They sit
+   beside the button while there is room for both. */
+@media (max-width: 767px) {
+  .markdown:has(> .cloud-intro-hero) > header h1 {
+    font-size: 2.25rem;
+  }
+
+  .markdown:has(> .cloud-intro-hero) > h2 {
+    font-size: 1.75rem;
+    margin: 3rem 0 1.25rem;
+  }
+
+  .cloud-intro-hero {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 16px;
+    margin-top: 1.5rem;
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  .cloud-intro-hero::after {
+    width: 9rem;
+    justify-self: end;
+    margin: -6rem 0 0;
+  }
+
+  .cloud-intro-hero h2 {
+    font-size: 2.125rem;
+    margin-bottom: 1rem;
+  }
+
+  .cloud-intro-hero p {
+    font-size: 1.0625rem;
+  }
+
+  .cloud-intro-hero pre code {
+    font-size: 0.875rem;
+    padding: 1rem 6.5rem 1rem 1rem;
+  }
+
+  .cloud-intro-hero .theme-code-block [class*='buttonGroup'] {
+    right: 0.5rem;
+  }
+
+  .cloud-intro-hero .theme-code-block [class*='buttonGroup'] button[data-attr='copy-code'] {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .cloud-intro-hero > div > p:last-child a {
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .cloud-intro-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* On phones the copy button drops its label, so the command fits on one
+   line, and the mascots go under the button. In the free trial note, the
+   icon sits beside the first line of text and the button goes under the
+   text. */
+@media (max-width: 576px) {
+  .cloud-intro-hero::after {
+    margin-top: 0.5rem;
+  }
+
+  .cloud-intro-trial {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .cloud-intro-trial::before {
+    margin-top: 0.125rem;
+  }
+
+  .cloud-intro-trial p:last-child {
+    grid-column: 2;
+  }
+
+  .cloud-intro-hero pre code {
+    padding-right: 3.5rem;
+  }
+
+  .cloud-intro-hero .theme-code-block [class*='buttonGroup'] button[data-attr='copy-code']::after {
+    content: none !important;
+  }
+}
+
+/* On the narrowest phones the command is smaller, so it is not cut off. */
+@media (max-width: 380px) {
+  .cloud-intro-hero pre code {
+    font-size: 0.75rem;
+    padding: 0.875rem 2.75rem 0.875rem 0.75rem;
+  }
+
+  .cloud-intro-hero .theme-code-block [class*='buttonGroup'] button[data-attr='copy-code'] {
+    padding: 0.5rem;
+  }
 }
