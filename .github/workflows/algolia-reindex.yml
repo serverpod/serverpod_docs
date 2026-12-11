@@ -2,7 +2,7 @@ name: Algolia reindex
 
 # Asks the Algolia crawler to recrawl the live site once a day, but only when
 # the docs readers search by default changed since the last run: the latest
-# released Framework version and the Serverpod Cloud docs.
+# released Framework version, the Serverpod Cloud docs and the App Studio docs.
 on:
   schedule:
     # Daily at 04:00 UTC.
@@ -46,6 +46,8 @@ jobs:
             "versioned_sidebars/version-$latest-sidebars.json"
             "cloud_docs"
             "sidebarsCloud.js"
+            "app_studio_docs"
+            "sidebarsAppStudio.js"
             "versions.json"
           )
 
