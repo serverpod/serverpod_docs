@@ -605,6 +605,11 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   --sidebar-icon-color: currentColor;
 }
 
+.theme-doc-sidebar-menu .sidebar-icon-cloud .menu__link {
+  --sidebar-icon-mask: url('/img/sidebar-icon-cloud.svg');
+  --sidebar-icon-color: currentColor;
+}
+
 .theme-doc-sidebar-menu .sidebar-icon-custom-hosting > div.menu__list-item-collapsible > a.menu__link--sublist {
   --sidebar-icon-mask: url('/img/sidebar-icon-server.svg');
   --sidebar-icon-color: currentColor;
@@ -629,6 +634,232 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 .theme-doc-sidebar-menu .menu__link[href="https://pub.dev/packages/serverpod/changelog"] {
   --sidebar-icon-mask: url('/img/sidebar-icon-changelog.svg');
   --sidebar-icon-color: currentColor;
+}
+
+/*------------------------------------------------------------------------------
+ * Doc cards — flat and without icons in the App Studio docs
+ *----------------------------------------------------------------------------*/
+
+.plugin-id-app-studio .theme-doc-card-icon {
+  display: none;
+}
+
+.plugin-id-app-studio article:has(> .theme-doc-card-container) {
+  margin-bottom: 1rem;
+  padding: 0 0.5rem;
+}
+
+.plugin-id-app-studio section.row:has(.theme-doc-card-container) {
+  margin: 0 -0.5rem 1rem;
+}
+
+.plugin-id-app-studio .theme-doc-card-container {
+  height: 100%;
+  background: transparent;
+  border-color: var(--docs-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.plugin-id-app-studio .theme-doc-card-container:hover {
+  border-color: var(--docs-muted);
+  box-shadow: none;
+}
+
+.plugin-id-app-studio .theme-doc-card-heading {
+  margin-bottom: 1rem;
+  color: var(--ifm-color-primary);
+  font-size: 1rem;
+}
+
+.plugin-id-app-studio .theme-doc-card-description {
+  font-size: 0.9rem;
+  color: var(--ifm-color-content-secondary);
+  white-space: normal;
+}
+
+/*------------------------------------------------------------------------------
+ * Numbered steps — a numbered circle and a connecting line per step.
+ * Opt in on any docs page by wrapping an ordered list:
+ *
+ *   <div className="steps">
+ *
+ *   1. **Step title**
+ *
+ *      Step text, screenshots, and code, indented three spaces.
+ *
+ *   </div>
+ *
+ * Lists outside the wrapper are not affected.
+ *----------------------------------------------------------------------------*/
+
+.theme-doc-markdown .steps > ol {
+  --steps-marker-size: 1.75rem;
+  --steps-marker-gap: 1rem;
+
+  margin: 0 0 var(--ifm-leading);
+  padding: 0;
+  list-style: none;
+  counter-reset: steps;
+}
+
+.theme-doc-markdown .steps > ol > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1rem calc(var(--steps-marker-size) + var(--steps-marker-gap));
+  counter-increment: steps;
+}
+
+.theme-doc-markdown .steps > ol > li:last-child {
+  padding-bottom: 0;
+}
+
+/* The numbered circle */
+.theme-doc-markdown .steps > ol > li::before {
+  content: counter(steps);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--steps-marker-size);
+  height: var(--steps-marker-size);
+  border-radius: 50%;
+  background: var(--docs-surface-subtle);
+  color: var(--ifm-color-content);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  /* Center the digit itself, not its line box, which has more room below
+     the baseline than above the digit. */
+  text-box: trim-both cap alphabetic;
+}
+
+/* Browsers without text-box get a small nudge instead. */
+@supports not (text-box: trim-both cap alphabetic) {
+  .theme-doc-markdown .steps > ol > li::before {
+    padding-top: 1px;
+  }
+}
+
+/* The line that joins a step to the next one */
+.theme-doc-markdown .steps > ol > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--steps-marker-size) + 0.25rem);
+  bottom: 0.25rem;
+  left: calc(var(--steps-marker-size) / 2);
+  width: 1px;
+  background: var(--docs-line-strong);
+}
+
+/* A step title is a bold first line. It is semi-bold, not bold, so it reads
+   as a title without competing with bold button names in the step text. */
+.theme-doc-markdown .steps > ol > li > p:first-child > strong:only-child {
+  color: var(--ifm-heading-color);
+  /* 600, because the 500 of --ifm-font-weight-semibold falls back to regular
+     in fonts without a medium weight, such as Segoe UI on Windows. */
+  font-weight: 600;
+}
+
+.theme-doc-markdown .steps > ol > li > :last-child {
+  margin-bottom: 0;
+}
+
+/*------------------------------------------------------------------------------
+ * Info cards — side-by-side boxes for facts to read, such as what applies to
+ * each operating system. They are not links, so they have a tinted background
+ * and no hover state, unlike doc cards. Opt in on any docs page:
+ *
+ *   <div className="info-cards">
+ *   <div>
+ *
+ *   **Card title**
+ *
+ *   Card text.
+ *
+ *   </div>
+ *   </div>
+ *----------------------------------------------------------------------------*/
+
+.theme-doc-markdown .info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 var(--ifm-leading);
+}
+
+.theme-doc-markdown .info-cards > div {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--docs-line);
+  border-radius: 12px;
+  background: var(--docs-surface-subtle);
+  font-size: 0.9rem;
+}
+
+.theme-doc-markdown .info-cards > div > p:first-child {
+  margin-bottom: 0.25rem;
+  color: var(--ifm-heading-color);
+}
+
+.theme-doc-markdown .info-cards > div > :last-child {
+  margin-bottom: 0;
+}
+
+/*------------------------------------------------------------------------------
+ * Button links — Markdown links shown as buttons, for a step's main action
+ * such as a download. The links stay plain Markdown, so the Markdown export
+ * keeps their URLs. Opt in on any docs page:
+ *
+ *   <div className="button-links">
+ *
+ *   [Download for macOS](https://…)
+ *   [Download for Windows](https://…)
+ *
+ *   </div>
+ *----------------------------------------------------------------------------*/
+
+.theme-doc-markdown .button-links {
+  margin: 1rem 0 var(--ifm-leading);
+}
+
+.theme-doc-markdown .button-links > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.theme-doc-markdown .button-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ifm-button-padding-vertical) var(--ifm-button-padding-horizontal);
+  border-radius: var(--ifm-button-border-radius);
+  background: var(--ifm-color-primary);
+  color: var(--ifm-button-color);
+  font-weight: var(--ifm-button-font-weight);
+  text-decoration: none;
+  transition: background var(--ifm-button-transition-duration);
+}
+
+.theme-doc-markdown .button-links a:hover {
+  background: var(--ifm-color-primary-dark);
+  color: var(--ifm-button-color);
+  text-decoration: none;
+}
+
+/*------------------------------------------------------------------------------
+ * Framed image — a border and breathing room for a small close-up of the
+ * interface, which would otherwise run into the text around it. Opt in with
+ * <img className="framed-image" … />.
+ *----------------------------------------------------------------------------*/
+
+.theme-doc-markdown img.framed-image {
+  display: block;
+  margin: 1.25rem 0 1.5rem;
+  border: 1px solid var(--docs-line);
+  border-radius: 12px;
 }
 
 /*------------------------------------------------------------------------------

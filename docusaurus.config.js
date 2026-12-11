@@ -8,7 +8,6 @@ import {shipItAnnouncementBar} from './plugins/ship-it-banner/index.js';
 import {
   LANDING_TITLE,
   LANDING_DESCRIPTION,
-  APP_STUDIO_URL,
   RELIC_URL,
   API_REFERENCE_URL,
 } from './src/landing/metadata.js';
@@ -83,15 +82,17 @@ const config = {
         // The same navbar shows on every page. The "Docs" link beside the
         // logo is added in src/theme/Navbar/Logo, and the Framework version
         // picker lives in the docs sidebar.
+        //
+        // `doc` items are highlighted on every page of their docs. Outside
+        // the Framework docs, the Framework link opens the version the
+        // reader last picked, or the latest version.
         items: [{
-            href: APP_STUDIO_URL,
+            type: 'doc',
+            docId: 'index',
+            docsPluginId: 'app-studio',
             label: 'App Studio',
-            target: '_self',
             position: 'right',
           },
-          // `doc` items are highlighted on every page of their docs. Outside
-          // the Framework docs, the Framework link opens the version the
-          // reader last picked, or the latest version.
           {
             type: 'doc',
             docId: 'index',
@@ -163,6 +164,17 @@ const config = {
         routeBasePath: 'cloud',
         sidebarPath: require.resolve('./sidebarsCloud.js'),
         editUrl: 'https://github.com/serverpod/serverpod_cloud/tree/main/docs/docs/',
+        breadcrumbs: false,
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'app-studio',
+        path: 'app_studio_docs',
+        routeBasePath: 'app-studio',
+        sidebarPath: require.resolve('./sidebarsAppStudio.js'),
+        editUrl: 'https://github.com/serverpod/serverpod_docs/tree/main/',
         breadcrumbs: false,
       },
     ],
