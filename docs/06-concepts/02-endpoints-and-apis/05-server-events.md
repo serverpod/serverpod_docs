@@ -4,7 +4,7 @@ description: Server events in Serverpod post messages to named channels through 
 
 # Server events
 
-Serverpod has a built-in event system: post a message to a named channel, and every listener on that channel receives it, even on other servers in a cluster. It is how one user's action reaches everyone else, like the chat-room updates in [streaming's live example](./streaming#example-live-updates-for-a-filtered-query). You access it through `session.messages`.
+Serverpod has a built-in event system. When you post a message to a named channel, every listener on that channel receives it, even on other servers in a cluster. This is how one user's action reaches everyone else, like the chat-room updates in [streaming's live example](./streaming#live-updates-for-a-filtered-query). You access the event system through `session.messages`.
 
 ## Send messages
 
@@ -40,7 +40,7 @@ await session.messages.postMessage(
 
 ## Receive messages
 
-Serverpod provides two ways to handle incoming messages: by creating a stream that subscribes to a channel or by adding a listener to a channel.
+Serverpod provides two ways to handle incoming messages. You can create a stream that subscribes to a channel, or add a listener to a channel.
 
 ### Create a stream
 
@@ -99,4 +99,4 @@ In the above example, the listener is first added and then removed from the `use
 
 ## Broadcast revoked authentication
 
-The messaging interface also carries authentication revocation events: `session.messages.authenticationRevoked(userIdentifier, message)` notifies every server that a user's authentication changed, falling back to local delivery when Redis is disabled. For when and how to call it, see [handling revoked authentication](../authentication/custom-overrides#handling-revoked-authentication).
+The messaging interface also carries authentication revocation events. Calling `session.messages.authenticationRevoked(userIdentifier, message)` notifies every server that a user's authentication changed, falling back to local delivery when Redis is disabled. For when and how to call it, see [handling revoked authentication](../authentication/custom-overrides#handling-revoked-authentication).

@@ -12,7 +12,7 @@ Run it from your project's root folder or one of its package folders:
 serverpod start
 ```
 
-The interactive terminal shows a tab for the server and for each running app, with the most common actions along the bottom. Shortcuts are unshifted key presses: **M** means typing a lowercase `m`, while **Shift+M** produces the capital and triggers the variant. Press **H** for the full list of shortcuts, and **Q** to stop the session. If a session is already running for the project, `serverpod start` attaches to it instead of starting a second one. See [Run the stack in the background](#run-the-stack-in-the-background). While the session runs, it also exposes an MCP endpoint that AI agents can use to drive it. See the [`serverpod mcp-server` reference](../cli/commands/mcp-server).
+The interactive terminal shows a tab for the server and for each running app, with the most common actions along the bottom. Shortcuts are unshifted key presses. For example, **M** means typing a lowercase `m`, and **Shift+M** produces the capital and triggers the variant. Press **H** for the full list of shortcuts, and **Q** to stop the session. If a session is already running for the project, `serverpod start` attaches to it instead of starting a second one. See [Run the stack in the background](#run-the-stack-in-the-background). While the session runs, it also exposes an MCP endpoint that AI agents can use to drive it. See the [`serverpod mcp-server` reference](../cli/commands/mcp-server).
 
 New projects use an embedded PostgreSQL database that the server manages for you, so there is nothing else to start. See [Database backends](./configuration#database-backends) for how it is configured and how to use an external database instead.
 
@@ -30,18 +30,18 @@ By default, `serverpod start` watches your project. What happens when you save d
 - **Flutter assets and fonts:** relaunches the app.
 - **Configuration:** not watched, so press **R** after editing `config/`.
 
-The **R** key adapts to the situation. In watch mode, where saves already hot reload, **R** performs a hot restart: use it when a change cannot be hot reloaded, such as code that only runs at startup. If the project has errors instead, the session stays open and tells you what failed; the server boots automatically once a save fixes the errors, or press **R** to retry the build and start.
+The **R** key adapts to the situation. In watch mode, where saves already hot reload, **R** performs a hot restart. Use it when a change cannot be hot reloaded, such as code that only runs at startup. If the project has errors instead, the session stays open and tells you what failed. The server boots automatically once a save fixes the errors, or you can press **R** to retry the build and start.
 
 If the session keeps reporting compilation errors you already fixed, stop it, run [`serverpod clean`](../cli/commands/clean) to delete the cached server build, and start it again.
 
-To start without watching, pass `--no-watch`. Nothing reloads on save; there, **R** hot reloads on demand, and **Shift+R** restarts the server.
+To start without watching, pass `--no-watch`. Nothing then reloads on save. Instead, **R** hot reloads on demand, and **Shift+R** restarts the server.
 
 ## Manage migrations from the terminal
 
 Every time `serverpod start` boots the server, including restarts, it applies any pending migrations. While it runs, you handle further schema changes from the terminal without leaving the session:
 
 - **M** creates a migration from your current model changes and applies it.
-- **P** creates a repair migration to reconcile a database that has drifted from your migrations, and applies it. This shortcut is not shown in the bottom bar; press **H** to see it listed.
+- **P** creates a repair migration to reconcile a database that has drifted from your migrations, and applies it. This shortcut is not shown in the bottom bar. Press **H** to see it listed.
 - **A** applies pending migrations. Use it to retry after a failed apply.
 
 Hold **Shift** with **M** or **P** to force the migration past Serverpod's data-loss warning. A forced migration is applied immediately and **can permanently delete data**, so use it carefully. **Shift+M** still creates nothing when your models have no changes. For an empty migration, run [`serverpod create-migration --empty`](../cli/commands/create-migration). **Shift+P** creates a repair migration even when the database has not drifted. For how migrations work, see [Migrations](../data-and-the-database/database/migrations).
@@ -104,7 +104,7 @@ By default, `serverpod start` also runs the Flutter apps [set to launch automati
 serverpod start --no-flutter
 ```
 
-You can still launch an app on demand: press **Ctrl+R** in the terminal to open the app launch panel.
+You can still launch an app on demand. Press **Ctrl+R** in the terminal to open the app launch panel.
 
 If your project has a Docker Compose file (`docker-compose.yaml`, `compose.yaml`, or another standard name), `serverpod start` brings it up automatically when your database is a Postgres on `localhost` with no `dataPath`, and stops the services it started when the session ends. When that does not apply, for example an embedded or remote database with [Redis](../operations/redis) in Compose, pass `--docker` to start the stack anyway, or `--no-docker` to keep it off.
 
@@ -128,7 +128,7 @@ Manage the running stack with these commands:
 | `serverpod runner status` | Prints the stack's state, the API, Insights, web, and database addresses, and the path to its log file. |
 | `serverpod runner stop` | Stops the stack. |
 
-In a terminal that attached to a stack it did not start, **Q** asks before stopping it: press **Q** again to leave the stack running, or **Shift+Q** to stop it.
+In a terminal that attached to a stack it did not start, **Q** asks before stopping it. Press **Q** again to leave the stack running, or **Shift+Q** to stop it.
 
 Each server package runs one stack. A `serverpod start` with options that differ from the running stack's, such as `--no-watch`, fails and names the differences, so stop the stack first to change them. When another stack on the machine, for example in another worktree, holds the configured ports, the new stack moves to free ones. Check `serverpod runner status` for the addresses in use.
 
@@ -159,13 +159,13 @@ Outside `serverpod start`, the server is a plain Dart program you can run yourse
 dart run bin/main.dart --apply-migrations
 ```
 
-The server accepts arguments that control how it starts: `--mode` selects the run mode, `--role` selects the [server role](#choose-a-server-role), and `--apply-migrations` applies pending migrations during startup. Without `--apply-migrations`, the server still checks the database schema at startup. On a mismatch, it logs a warning and keeps running. See the [run options reference](../lookups/configuration-reference#run-options) for the full list, and the [Deploy](../../deployments/deploy-to-serverpod-cloud) section for running in production.
+The server accepts arguments that control how it starts. The `--mode` argument selects the run mode, `--role` selects the [server role](#choose-a-server-role), and `--apply-migrations` applies pending migrations during startup. Without `--apply-migrations`, the server still checks the database schema at startup. On a mismatch, it logs a warning and keeps running. See the [run options reference](../lookups/configuration-reference#run-options) for the full list, and the [Deploy](../../deployments/deploy-to-serverpod-cloud) section for running in production.
 
 ## Choose a server role
 
 In production, the `--role` argument controls which parts of the server run:
 
-- **`monolith`** (default) runs everything: the API, Insights, and web servers, plus [future calls](../scheduling/overview) and [health checks](../operations/health-checks).
+- **`monolith`** (default) runs the API, Insights, and web servers, plus [future calls](../scheduling/overview) and [health checks](../operations/health-checks).
 - **`serverless`** serves requests only. Future calls and [health metric collection](../operations/health-checks#health-metrics) are disabled, which fits platforms that start and stop instances on demand. The health probes still answer.
 - **`maintenance`** starts no servers. It performs one-shot work and exits, which fits CI jobs and scheduled maintenance tasks. With `--apply-migrations` or `--apply-repair-migration`, it applies the migrations and does nothing else. Without those flags, it runs any due future calls and one round of health checks. If a migration fails, or the database doesn't match the latest migration afterward, the process exits with code 1 in every run mode.
 
@@ -185,7 +185,7 @@ pod.experimental.shutdownTasks.addTask(#taskIdentifier, () async {
 });
 ```
 
-Each task is registered under an identifier you choose, used in log messages and to remove the task again. Any object works; `#taskIdentifier` above is a Dart symbol, which is a convenient way to write a constant name.
+Each task is registered under an identifier you choose, used in log messages and to remove the task again. Any object works. The `#taskIdentifier` above is a Dart symbol, which is a convenient way to write a constant name.
 
 ```dart
 pod.experimental.shutdownTasks.removeTask(#taskIdentifier);

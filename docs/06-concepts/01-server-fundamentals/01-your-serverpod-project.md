@@ -4,7 +4,7 @@ description: A Serverpod project is one Dart workspace with three packages, the 
 
 # Your Serverpod project
 
-A Serverpod project is one workspace holding three Dart packages: your server, a generated client, and your Flutter app. You write data models and endpoints on the server; Serverpod generates everything between them, so your app calls the server through typed Dart methods instead of hand-written networking code. Knowing what lives where makes every other page in this section easier to follow.
+A Serverpod project is one workspace that holds your server, a generated client, and your Flutter app, each a Dart package. You write data models and endpoints on the server, and Serverpod generates the code that connects them to your app. The app calls the server through typed Dart methods instead of hand-written networking code. Knowing what lives where makes every other page in this section easier to follow.
 
 Running `serverpod create myproject` generates one workspace with three packages:
 
@@ -15,7 +15,7 @@ myproject/
 └── myproject_flutter/   # Your Flutter app
 ```
 
-That is the whole mental model: you work in the server and the app, and Serverpod maintains the client between them. Everything else in the workspace supports those three, and the sections below introduce each piece as you need it.
+That is the whole mental model. You work in the server and the app, and Serverpod maintains the client between them. Everything else in the workspace supports those three, and the sections below introduce each piece as you need it.
 
 <details>
 <summary>Expand the full workspace tree.</summary>
@@ -54,25 +54,25 @@ myproject/
     └── assets/config.json        # The server URL the app reads at startup
 ```
 
-The exact set depends on your create-time choices: the auth endpoints and sign-in screen come with authentication, the web pieces with the web server option, and the MCP configs and skills with the editors you picked. The `AGENTS.md` file is always created.
+The exact set depends on your create-time choices. The auth endpoints and sign-in screen come with authentication, the web pieces with the web server option, and the MCP configs and skills with the editors you picked. The `AGENTS.md` file is always created.
 
 </p>
 </details>
 
 ## How the packages relate
 
-The Flutter app depends on the client package, and the client is how the app reaches the server: it holds a typed method for every endpoint you write. Neither the server nor the client depends on the other; instead, the server's `config/generator.yaml` points at the client package (`client_package_path`), and code generation writes the client's contents directly.
+The Flutter app depends on the client package, which holds a typed method for every endpoint you write. That is how the app reaches the server. Neither the server nor the client depends on the other. Instead, the server's `config/generator.yaml` points at the client package (`client_package_path`), and code generation writes the client's contents directly.
 
-The workspace is a Dart pub workspace: each package declares `resolution: workspace`, and a single `dart pub get` at the project root resolves all three.
+The workspace is a Dart pub workspace. Each package declares `resolution: workspace`, and a single `dart pub get` at the project root resolves all three.
 
 ## Where your code lives, and what is generated
 
 You write two kinds of source files on the server, and both can live anywhere under the server's `lib/`:
 
 - **Model files** (`.spy.yaml`) define your serializable classes and database tables. The template keeps them next to the code that uses them, such as `lib/src/greetings/greeting.spy.yaml`. See [Working with models](../data-and-the-database/models).
-- **Endpoints** are Dart classes extending `Endpoint`, such as `lib/src/greetings/greeting_endpoint.dart`. Each public method becomes a callable client method: `GreetingEndpoint.hello` is called as `client.greeting.hello(...)`. See [Working with endpoints](../endpoints-and-apis).
+- **Endpoints** are Dart classes extending `Endpoint`, such as `lib/src/greetings/greeting_endpoint.dart`. Each public method becomes a callable client method. For example, `GreetingEndpoint.hello` is called as `client.greeting.hello(...)`. See [Working with endpoints](../endpoints-and-apis).
 
-The scaffolded project follows the same pattern beyond the greeting example: `lib/src/auth/` holds the endpoints behind the default email sign-in, and `lib/src/web/` holds the routes the web server serves.
+The scaffolded project follows the same pattern beyond the greeting example. The `lib/src/auth/` folder holds the endpoints behind the default email sign-in, and `lib/src/web/` holds the routes the web server serves.
 
 From those, `serverpod generate` produces the bridge between server and app:
 
@@ -80,7 +80,7 @@ From those, `serverpod generate` produces the bridge between server and app:
 - In the client package, `lib/src/protocol/` gets the `Client` class with its typed endpoint methods, plus the same model classes for the app's side.
 - In `test/integration/test_tools/`, the generated [test tools](../testing/get-started).
 
-Generated code is overwritten on every run, so never edit it; the scaffolded analyzer config excludes it for that reason. While [`serverpod start`](./running-your-server) runs, generation happens automatically when you save; outside a session, run `serverpod generate` yourself.
+Generated code is overwritten on every run, so never edit it. The scaffolded analyzer config excludes it for that reason. While [`serverpod start`](./running-your-server) runs, generation happens automatically when you save. Otherwise, run `serverpod generate` yourself.
 
 The greeting example only demonstrates this pattern. You can [remove the example files](../../get-started/remove-the-example-code) before you [deploy](../../deployments/deploy-to-serverpod-cloud).
 
@@ -101,7 +101,7 @@ void run(List<String> args) async {
 }
 ```
 
-Endpoints need no registration: the generated `Serverpod` class already carries them all. Web routes, by contrast, are registered imperatively on `pod.webServer`, which is why the scaffolded `run()` contains route setup. When `pod.start()` runs, the server connects to the database, applies pending migrations when started with `--apply-migrations`, connects to Redis if enabled, brings up its servers, and starts background work such as [future calls](../scheduling/overview) and [health checks](../operations/health-checks).
+Endpoints need no registration, because the generated `Serverpod` class already carries them all. Web routes, by contrast, are registered imperatively on `pod.webServer`, which is why the scaffolded `run()` contains route setup. When `pod.start()` runs, the server connects to the database, applies pending migrations when started with `--apply-migrations`, connects to Redis if enabled, brings up its servers, and starts background work such as [future calls](../scheduling/overview) and [health checks](../operations/health-checks).
 
 ## The three servers
 
@@ -109,7 +109,7 @@ One Serverpod instance runs up to three servers, each on its own port in develop
 
 - **The API server (8080)** handles incoming endpoint calls from your app. This is the server your generated client talks to.
 - **The Insights server (8081)** is a separate, secret-protected server used by Serverpod's tooling. See [Insights](../../tools/insights).
-- **The web server (8082)** serves web content: HTML routes, static files, and your built Flutter web app. See [Web server](../web-server/overview).
+- **The web server (8082)** serves HTML routes, static files, and your built Flutter web app. See [Web server](../web-server/overview).
 
 The scaffolded development config also reserves port 8090 for the database and 8091 for [Redis](../operations/redis).
 
@@ -131,11 +131,11 @@ The server's `config/` directory holds one YAML file per [run mode](./configurat
 
 The `migrations/` directory starts with one migration that creates your initial schema, and grows as your models change. See [Migrations](../data-and-the-database/database/migrations).
 
-After the first server start, a gitignored `.serverpod/` directory also appears in the server package: it holds the [embedded database's](./configuration#database-backends) data files, one subdirectory per run mode, created by the server on demand.
+After the first server start, a gitignored `.serverpod/` directory also appears in the server package. It holds the [embedded database's](./configuration#database-backends) data files, one subdirectory per run mode, created by the server on demand.
 
 ## Editor and agent files
 
-The workspace ships ready for IDE debugging and AI agents: `.vscode/` contains attach configurations that connect the debugger to a running `serverpod start` session, and `AGENTS.md` instructs AI agents on how to work in the project.
+The workspace ships ready for IDE debugging and AI agents. The `.vscode/` directory contains attach configurations that connect the debugger to a running `serverpod start` session, and `AGENTS.md` instructs AI agents on how to work in the project.
 
 Each editor you pick at create time gets its own MCP config, which registers Serverpod's [MCP server](../cli/commands/mcp-server), and a skills folder:
 
