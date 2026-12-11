@@ -8,33 +8,63 @@ description: Install App Studio on your computer, then let it set up Flutter, Se
 
 # Installation
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 Install App Studio on your computer, then let it set up the development tools required to build and run your apps.
 
 ## Before you start
 
 You need:
 
-- A Mac with Apple silicon or a Windows PC.
+- A Mac with Apple silicon, a Windows PC, or a Linux PC.
 - An AI coding editor (Antigravity, Claude Code, Codex, Cursor, OpenCode, or VS Code).
 
 ## Install App Studio
 
 <div className="steps">
 
-1. **Download App Studio**
+1. **Download and open App Studio**
+
+   <Tabs>
+   <TabItem value="macos" label="macOS" default>
 
    <div className="button-links">
 
    [Download for macOS](https://serverpod.dev/appstudio-download/macos)
+
+   </div>
+
+   Unzip the download, move App Studio to the **Applications** folder, and open it.
+
+   </TabItem>
+   <TabItem value="windows" label="Windows">
+
+   <div className="button-links">
+
    [Download for Windows](https://serverpod.dev/appstudio-download/windows)
 
    </div>
 
-2. **Install and open App Studio**
+   Run the installer and open App Studio.
 
-   On macOS, unzip the download, move App Studio to the **Applications** folder, and open it.
+   </TabItem>
+   <TabItem value="linux" label="Linux">
 
-   On Windows, run the installer and open App Studio.
+   <div className="button-links">
+
+   [Download for Linux](https://serverpod.dev/appstudio-download/linux)
+
+   </div>
+
+   - Right-click the AppImage you downloaded and select **Properties**.
+   - Turn on **Executable as Program** or **Allow executing file as program**.
+   - Open App Studio.
+
+   If Git or curl isn't installed, App Studio shows a command to install them. Copy the command, run it in a terminal, then click **Check again**.
+
+   </TabItem>
+   </Tabs>
 
 </div>
 
@@ -59,6 +89,13 @@ You need:
    **Windows**
 
    Developer Mode, Git for Windows, Flutter, and Serverpod
+
+   </div>
+   <div>
+
+   **Linux**
+
+   System packages, Flutter, and Serverpod
 
    </div>
    </div>
