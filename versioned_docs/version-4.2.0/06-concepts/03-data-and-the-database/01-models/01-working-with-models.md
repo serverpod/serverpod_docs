@@ -12,7 +12,7 @@ The recommended file extension is `.spy.yaml` (.spy stands for "Serverpod YAML")
 
 The Serverpod CLI reads the model files when generating code and creating migrations. With `serverpod start` running, saving a model file regenerates the code. Outside a session, run `serverpod generate`.
 
-This page covers the model file format: classes, exceptions, enums, default values, and the generated Dart code. The other pages in this group build on it:
+This page covers the model file format for classes, exceptions, enums, and default values, and the Dart code generated from it. The other pages in this group build on it:
 
 - [Field types](./models/field-types): YAML types mapped to Dart, Postgres, SQLite, and JSON.
 - [Inheritance and polymorphism](./models/inheritance-and-polymorphism): share fields between models with `extends` and `sealed`, and use parent types in endpoints.
@@ -39,7 +39,7 @@ The following types can be used as field types. See [Field types](./models/field
 - **Collections**: [List](https://api.dart.dev/dart-core/List-class.html)s, [Map](https://api.dart.dev/dart-core/Map-class.html)s, and [Set](https://api.dart.dev/dart-core/Set-class.html)s of the supported types, with the type arguments specified. All supported types can also be used inside [Record](https://api.dart.dev/dart-core/Record-class.html)s.
 - **[dynamic](./models/dynamic-fields)**: holds any serializable value when the type is not known at compile time.
 
-Null safety is supported: append `?` to any type to make the field nullable. Once your classes are generated, you can use them as parameters or return types to [endpoint methods](../endpoints-and-apis).
+Null safety is supported. Append `?` to any type to make the field nullable. Once your classes are generated, you can use them as parameters or return types to [endpoint methods](../endpoints-and-apis).
 
 When values are sent between the server and the client, `bool`, `int`, `double`, and `String` pass through as native JSON. Other types convert:
 
@@ -106,7 +106,7 @@ Models can be saved to and read from the database. See the [Database](./database
 
 You can define models that you only use in the Flutter app, for example to hold local UI state or form data. Leave `serverOnly` unset so the class is generated for the client. There is no separate `clientOnly` flag.
 
-Place the `.spy.yaml` file anywhere in the server's `lib` directory. With `serverpod start` running, saving the file regenerates the code; otherwise run `serverpod generate`. Then import the class from the client package.
+Place the `.spy.yaml` file anywhere in the server's `lib` directory. With `serverpod start` running, saving the file regenerates the code. Otherwise, run `serverpod generate`. Then import the class from the client package.
 
 ```yaml
 class: CartItem
@@ -121,7 +121,7 @@ import 'package:your_client/your_client.dart';
 var item = CartItem(productId: 'sku-1', quantity: 2);
 ```
 
-The class is also generated on the server, which is harmless: without a `table` key no database table is created, and nothing requires you to use the class in an endpoint. Set `immutable: true` if you want value equality for Flutter state management. See [Immutable classes](#immutable-classes).
+The class is also generated on the server, which is harmless. Without a `table` key, no database table is created, and nothing requires you to use the class in an endpoint. Set `immutable: true` if you want value equality for Flutter state management. See [Immutable classes](#immutable-classes).
 
 If you want the YAML and generated classes in a package that both the server and the app depend on, use a [shared package](./models/shared-packages).
 
@@ -301,11 +301,11 @@ values:
   - bird
 ```
 
-The `serialized` keyword has two valid values: `byName` (the default) and `byIndex`. When using `byName` the string literal of the enum is used; when using `byIndex` the index value (0, 1, 2, etc.) is used.
+The `serialized` keyword has two valid values, `byName` (the default) and `byIndex`. When using `byName`, the string literal of the enum is used. When using `byIndex`, the index value (0, 1, 2, etc.) is used.
 
 :::warning
 
-Using `byIndex` is fragile: adding, removing, or reordering enum values silently changes the serialized form, which can corrupt persisted data. Only use `byIndex` when you need to maintain compatibility with existing data already serialized that way.
+Using `byIndex` is fragile, because adding, removing, or reordering enum values silently changes the serialized form, which can corrupt persisted data. Only use `byIndex` when you need to maintain compatibility with existing data already serialized that way.
 
 :::
 

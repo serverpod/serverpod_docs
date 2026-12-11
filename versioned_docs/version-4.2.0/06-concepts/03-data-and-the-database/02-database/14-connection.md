@@ -4,7 +4,7 @@ description: The database connection is defined in Serverpod's configuration and
 
 # Connection
 
-The connection details and password for the database live in the `config` directory of your server package, and Serverpod connects using them when the server starts. For local development, no setup is needed by default: the server runs an [embedded PostgreSQL](./embedded-postgres) and manages it for you. This page is for connecting to a database you run yourself: a local or Docker Postgres, a remote server, or a managed instance such as Cloud SQL or RDS.
+The connection details and password for the database live in the `config` directory of your server package, and Serverpod connects using them when the server starts. For local development, no setup is needed by default. The server runs an [embedded PostgreSQL](./embedded-postgres) and manages it for you. This page is for connecting to a database you run yourself, such as a local or Docker Postgres, a remote server, or a managed instance like Cloud SQL or RDS.
 
 ## Connection details
 
@@ -27,7 +27,7 @@ The `name` refers to the database name, `host` is the domain name or IP address 
 By default, Postgres listens on port 5432. Serverpod's development setups use port 8090 to avoid conflicts. If you host your own instance, double-check that the correct port is specified in your configuration files.
 :::
 
-SQLite projects need no connection details beyond a file path, and no password; see [Database backends](../../server-fundamentals/configuration#database-backends) for choosing and configuring a backend.
+SQLite projects need no connection details beyond a file path, and no password. See [Database backends](../../server-fundamentals/configuration#database-backends) for choosing and configuring a backend.
 
 ### Configure search paths
 
@@ -84,7 +84,7 @@ development:
 
 ## The development database
 
-By default, the development database is an [embedded PostgreSQL](./embedded-postgres), started and stopped with the server; see [Running your server](../../server-fundamentals/running-your-server). Nothing on this page is needed for it.
+By default, the development database is an [embedded PostgreSQL](./embedded-postgres), started and stopped with the server. See [Running your server](../../server-fundamentals/running-your-server). Nothing on this page is needed for it.
 
 Projects set up with the Docker alternative instead run their development database from the server package's `docker-compose.yaml`. To use it in a project configured for the embedded PostgreSQL, first remove `dataPath` from the run mode's configuration. Start the database from the root of the `server` package:
 
@@ -128,7 +128,7 @@ To connect to a remote Postgres server (that you have installed on a VPS or VDS)
 You can connect to a Google Cloud SQL Postgres instance in two ways:
 
 1. Setting up the _Public IP Authorized networks_ (with your Serverpod server IP) and changing the database host string to the _Cloud SQL public IP_.
-2. Using the _Connection String_ if you are hosting your Serverpod server on Google Cloud Run and changing the database host string to the Cloud SQL: `/cloudsql/my-project:server-location:database-name/.s.PGSQL.5432`.
+2. Using the _Connection String_ if you are hosting your Serverpod server on Google Cloud Run and changing the database host string to `/cloudsql/my-project:server-location:database-name/.s.PGSQL.5432` for Cloud SQL.
 
 The next step is to update the database password in `passwords.yaml` and the connection details for the desired environment in the `config` folder.
 
