@@ -27,7 +27,7 @@ SignInWidget(
 
 ## Using the `EmailOtpSignInWidget`
 
-The `EmailOtpSignInWidget` handles the complete email sign-in flow: requesting and verifying the one-time code, signing in to an existing account, and creating an account for a new email. It can also offer password sign-in and password reset.
+The `EmailOtpSignInWidget` handles the complete email sign-in flow. It requests and verifies the one-time code, signs in to an existing account, and creates an account for a new email. It can also offer password sign-in and password reset.
 
 You can customize the widget's behavior using its constructor parameters:
 
