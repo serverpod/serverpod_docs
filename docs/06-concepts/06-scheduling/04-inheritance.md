@@ -83,7 +83,7 @@ class ExcitedGreeter extends Greeter {
 
 Here `ExcitedGreeter` exposes a single `hello` that logs `Hello $name!!!`. To build on the parent's behavior instead of replacing it, call `super.hello(session, name)` from inside the override.
 
-The override must keep a signature compatible with the base method, following Dart's own rules: you can add optional parameters, but you cannot add required parameters or change the return type.
+The override must keep a signature compatible with the base method, following Dart's own rules. You can add optional parameters, but you cannot add required parameters or change the return type.
 
 ## Related
 
