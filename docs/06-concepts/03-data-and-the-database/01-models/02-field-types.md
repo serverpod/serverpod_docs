@@ -60,7 +60,7 @@ Collections, records, nested models, custom classes, and `dynamic` persist as `j
 
 ## Nullability
 
-A trailing `?` on the type makes the field nullable. Non-nullable fields are required constructor parameters. The `required` keyword is valid only on nullable fields: it makes the constructor parameter required while keeping the type nullable.
+A trailing `?` on the type makes the field nullable. Non-nullable fields are required constructor parameters. The `required` keyword is valid only on nullable fields. It makes the constructor parameter required while keeping the type nullable.
 
 ```yaml
 class: Person
@@ -79,8 +79,8 @@ Three encodings are involved when a value moves between the app, the server, and
 1. **Protocol JSON** (client and server): `toJson()` / `fromJson()` and on the server `toJsonForProtocol()`, which leaves out server-only fields.
    - `int`, `bool`, `double`, and `String` pass through as native JSON.
    - Every other type converts, as listed in the overview tables.
-2. **Postgres literals** used when writing SQL: UUIDs are quoted, `ByteData` is `\x` hex, vectors are `'[1,2,3]'`, geography is EWKT, and collections are JSON text.
-3. **SQLite literals** used by the [client-side database](../database/client-side-database): `bool` is `0` / `1`, `DateTime` is epoch milliseconds, `UuidValue` is a 16-byte blob, `ByteData` is `X'hex'`, and `jsonb` values use `jsonb(...)`.
+2. **Postgres literals** (used when writing SQL): UUIDs are quoted, `ByteData` is `\x` hex, vectors are `'[1,2,3]'`, geography is EWKT, and collections are JSON text.
+3. **SQLite literals** (used by the [client-side database](../database/client-side-database)): `bool` is `0` / `1`, `DateTime` is epoch milliseconds, `UuidValue` is a 16-byte blob, `ByteData` is `X'hex'`, and `jsonb` values use `jsonb(...)`.
 
 Protocol JSON for `DateTime` always uses `toUtc().toIso8601String()`. Postgres stores the value as `timestamp without time zone`, so stored values are UTC.
 
@@ -108,7 +108,7 @@ fields:
   published: bool, default=false
 ```
 
-SQLite stores `false` as `0` and `true` as `1`, and reads those integers back as bools. Ordering operators (`>`, `<`, `>=`, `<=`) are not available. Equality operators are: `equals`, `notEquals`, `inSet`, `notInSet`.
+SQLite stores `false` as `0` and `true` as `1`, and reads those integers back as bools. Ordering operators (`>`, `<`, `>=`, `<=`) are not available. The equality operators are `equals`, `notEquals`, `inSet`, and `notInSet`.
 
 ### int
 
@@ -120,7 +120,7 @@ fields:
 
 An `int` column is always 64-bit Postgres `bigint`, not `integer`. Serial IDs use `bigserial`. The `serial` default is valid only with `defaultPersist`, never with `default` or `defaultModel`. On SQLite, `serial` is supported only on the `id` column.
 
-The `Duration` type also uses Postgres `bigint`. The column type is the same; the meaning is not. A `Duration` value is milliseconds.
+The `Duration` type also uses Postgres `bigint`. The column type is the same, but the meaning is not. A `Duration` value is milliseconds.
 
 ### double
 
@@ -168,7 +168,7 @@ fields:
   blob: ByteData
 ```
 
-No YAML default. Postgres inserts use `\x` hex for `bytea`. SQLite uses a `BLOB` with `X'hex'` literals. On the wire, the protocol JSON is a Postgres-style string: `decode('<base64>', 'base64')`.
+No YAML default. Postgres inserts use `\x` hex for `bytea`. SQLite uses a `BLOB` with `X'hex'` literals. On the wire, the protocol JSON is a Postgres-style string in the form `decode('<base64>', 'base64')`.
 
 ### UuidValue
 
@@ -219,11 +219,11 @@ Changing the order of a `byIndex` enum changes the stored integers and can corru
 
 A field default is any of the enum's values. The enum's own `default` is the fallback when an unknown value is deserialized, not a column default. See [Handling unknown enum values](../models#handling-unknown-enum-values).
 
-Enhanced enum [properties](../models#enhanced-enums-with-properties) support `int`, `double`, `bool`, `String`, and their nullable forms. Those properties exist only on the generated Dart enum; they are not extra columns.
+Enhanced enum [properties](../models#enhanced-enums-with-properties) support `int`, `double`, `bool`, `String`, and their nullable forms. Those properties exist only on the generated Dart enum, not as extra columns.
 
 ## Collections and records
 
-Type arguments are required: `List<String>`, `Map<String, int>`, `Set<UuidValue>`. Untyped `List` or `Map` is rejected.
+Type arguments are required, as in `List<String>`, `Map<String, int>`, and `Set<UuidValue>`. Untyped `List` or `Map` is rejected.
 
 ```yaml
 class: Packed
@@ -240,7 +240,7 @@ fields:
 - `Set<T>` is also a JSON array. Order is not guaranteed after a round trip.
 - `Map<String, V>` is a JSON object.
 - `Map<K, V>` where `K` is not `String` is a JSON array of `{k, v}` objects, not a JSON object, because JSON object keys must be strings.
-- Records serialize positional fields under `"p"` and named fields under `"n"`. A record with only positional fields omits `"n"`; a record with only named fields omits `"p"`. A single-element record needs a trailing comma: `(int,)`.
+- Records serialize positional fields under `"p"` and named fields under `"n"`. A record with only positional fields omits `"n"`, and a record with only named fields omits `"p"`. A single-element record needs a trailing comma, as in `(int,)`.
 
 ```json
 {
@@ -270,8 +270,8 @@ The `address` field is stored as json on `company`. The `billingAddress` field i
 
 Serializable types (`List`, `Map`, `Set`, records, nested models, custom classes, and `dynamic`) default to Postgres `json` (SQLite `TEXT`). Setting `serializationDataType=jsonb` on the field, the class, or `serialize_as_jsonb_by_default: true` in `config/generator.yaml` stores them as:
 
-- Postgres: `jsonb`, which can use a [GIN index](../database/indexing#gin-indexes)
-- SQLite: `BLOB` via SQLite's `jsonb()` function
+- **Postgres:** `jsonb`, which can use a [GIN index](../database/indexing#gin-indexes)
+- **SQLite:** `BLOB` via SQLite's `jsonb()` function
 
 The `serializationDataType` keyword is not valid on primitives (`String`, `int`, `bool`, and the other core types). A GIN index requires every indexed field to be jsonb. See [Storing serializable fields as JSONB](../database/tables#storing-serializable-fields-as-jsonb).
 
@@ -284,7 +284,7 @@ fields:
   embedding: Vector(1536)
 ```
 
-Dimension is required: `Vector(1536)`, `HalfVector(1536)`, `SparseVector(10000)`, `Bit(256)`. The dimension must be at least 1.
+Dimension is required, as in `Vector(1536)`, `HalfVector(1536)`, `SparseVector(10000)`, and `Bit(256)`. The dimension must be at least 1.
 
 SQLite has no native vector type. Values are stored as text, vector query operators are not supported, and HNSW / IVFFLAT indexes are omitted.
 
@@ -301,11 +301,11 @@ fields:
   location: GeographyPoint
 ```
 
-Coordinates in EWKT are longitude then latitude: `SRID=4326;POINT(lon lat)`. No YAML defaults.
+Coordinates in EWKT are longitude then latitude, as in `SRID=4326;POINT(lon lat)`. No YAML defaults.
 
 Indexes are `gist` (default) or `spgist` only. Query operators are `intersects`, `distanceWithin`, `distance`, `contains`, and `within` (Postgres `ST_*` / `ST_GeogFromText`).
 
-Geography fields require PostGIS. On SQLite they are opaque EWKT strings: CRUD round-trips, spatial operators throw. See [Vector and geography fields](../database/vector-and-geography-fields#geography-fields) and [Upgrading to PostGIS support](../../../upgrading/upgrade-to-postgis).
+Geography fields require PostGIS. On SQLite they are plain EWKT strings. CRUD operations round-trip, but spatial operators throw. See [Vector and geography fields](../database/vector-and-geography-fields#geography-fields) and [Upgrading to PostGIS support](../../../upgrading/upgrade-to-postgis).
 
 ## Dynamic and custom classes
 
