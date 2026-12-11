@@ -12,7 +12,7 @@ The recommended file extension is `.spy.yaml` (.spy stands for "Serverpod YAML")
 
 The Serverpod CLI reads the model files when generating code and creating migrations. With `serverpod start` running, saving a model file regenerates the code. Outside a session, run `serverpod generate`.
 
-This page covers the model file format, which includes classes, exceptions, enums, default values, and the generated Dart code. The other pages in this group build on it:
+This page covers the model file format for classes, exceptions, enums, and default values, and the Dart code generated from it. The other pages in this group build on it:
 
 - [Field types](./models/field-types): YAML types mapped to Dart, Postgres, SQLite, and JSON.
 - [Inheritance and polymorphism](./models/inheritance-and-polymorphism): share fields between models with `extends` and `sealed`, and use parent types in endpoints.
