@@ -15,7 +15,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 - [ ] Created an app with the **Authenticate and request data from users with Facebook Login** use case at [Facebook for Developers](https://developers.facebook.com/apps).
 - [ ] Requested the permissions you need under **Use cases** > **Customize** > **Permissions and features** (`email` and `public_profile` are enough for basic sign-in).
-- [ ] For web and macOS: set **Login with the JavaScript SDK** to **Yes** and added every serving origin to **Allowed Domains for the JavaScript SDK**.
+- [ ] For web and macOS, set **Login with the JavaScript SDK** to **Yes** and added every serving origin to **Allowed Domains for the JavaScript SDK**.
 - [ ] Copied the **App ID** and **App secret** (**App settings** > **Basic**) and the **Client token** (**App settings** > **Advanced**).
 - [ ] Switched the app to **Live** mode (or added your account as a tester) so non-role users can sign in.
 
@@ -48,7 +48,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 **Cause:** The origin serving your Flutter web app is not listed in **Allowed Domains for the JavaScript SDK**.
 
-**Resolution:** Add every serving origin to **Use cases** > **Customize** > **Settings** > **Allowed Domains for the JavaScript SDK**, including `https://www.facebook.com`, your development origin (e.g., `http://localhost:8082`), and your production domain. The Facebook JavaScript SDK only works over `https` in production; `localhost` over `http` loads but logs a console warning. See [Web](./setup#web).
+**Resolution:** Add every serving origin to **Use cases** > **Customize** > **Settings** > **Allowed Domains for the JavaScript SDK**, including `https://www.facebook.com`, your development origin (e.g., `http://localhost:8082`), and your production domain. The Facebook JavaScript SDK only works over `https` in production. Locally, it loads over `http://localhost` but logs a console warning. See [Web](./setup#web).
 
 ## iOS sign-in fails after denying tracking permission
 
@@ -100,7 +100,7 @@ See [iOS](./setup#ios) for the full iOS configuration.
 
 **Resolution:**
 
-- Confirm the `email` permission is requested (it is included by default; see [Accessing Facebook APIs](./customizations#accessing-facebook-apis)).
+- Confirm the `email` permission is requested. It is included by default (see [Accessing Facebook APIs](./customizations#accessing-facebook-apis)).
 - If you do not strictly need an email, keep the default validator, which only checks `userIdentifier`. Avoid rejecting accounts without an email unless you must. See [Custom account validation](./customizations#custom-account-validation).
 - Surface a helpful message to the user instead of failing silently.
 
