@@ -12,7 +12,7 @@ Serverpod is an open-source full-stack framework for Flutter, built from the gro
 
 :::tip
 
-If you are a Flutter developer, check out our **[Quickstart guide](./04-get-started/02-quickstart.md)** to get up and running in minutes. If you don't have Flutter installed and just want to try things out, get started with **[App Studio](https://serverpod.dev/appstudio)**.
+If you are a Flutter developer, check out our **[Quickstart guide](./04-get-started/02-quickstart.md)** to get up and running in minutes. If you don't have Flutter installed and just want to try things out, get started with **[App Studio](/app-studio)**.
 
 :::
 
