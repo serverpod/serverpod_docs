@@ -846,10 +846,12 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 .cloud-intro-hero h2 {
   font-family: var(--cloud-intro-display-font);
-  font-size: 3rem;
+  font-size: 2.5rem;
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.025em;
+  /* The width breaks the heading into two lines, after "first". */
+  max-width: 11em;
   margin: 0 0 1.5rem;
   text-wrap: balance;
 }
