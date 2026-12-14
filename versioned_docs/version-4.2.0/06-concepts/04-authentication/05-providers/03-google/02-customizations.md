@@ -28,7 +28,7 @@ Both classes accept the same optional callbacks, such as `googleAccountDetailsVa
 
 When using `GoogleIdpConfig`, you must provide the client secret explicitly.
 
-You can load the secret in several ways.
+You can load the secret from a JSON string, a JSON file, or a JSON map.
 
 **From JSON string (recommended for production):**
 
