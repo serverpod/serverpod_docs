@@ -6,8 +6,8 @@ The new authentication module has separate migration documentation. This guide c
 
 ## Requirements
 
-- Dart SDK: 3.8.0+
-- Flutter SDK: 3.32.0+
+- **Dart SDK:** 3.8.0+
+- **Flutter SDK:** 3.32.0+
 
 ## Breaking changes summary
 
@@ -163,7 +163,7 @@ Future<WebWidget> build(...) => TemplateWidget(name: 'page', values: {...});
 
 ### Static route updates
 
-The `RouteStaticDirectory` class has been deprecated in favor of `StaticRoute.directory()`:
+The `RouteStaticDirectory` class has been deprecated in favor of `StaticRoute.directory()`.
 
 **Before:**
 
@@ -247,7 +247,7 @@ Besides minor interface changes described in this section, the legacy authentica
 
 ### Custom authentication handlers
 
-In the new authentication system, the default authentication header has changed from `Basic` to `Bearer` - which is now officially supported. This introduced a change for custom `AuthenticationHandler` implementations: the `token` parameter will now receive the token unwrapped from the `Bearer` prefix - just as it does for `Basic` tokens.
+In the new authentication system, the default authentication header has changed from `Basic` to `Bearer`, which is now officially supported. This changes custom `AuthenticationHandler` implementations. The `token` parameter now receives the token without the `Bearer` prefix, just as it does for `Basic` tokens.
 
 If your application relies on the default `authenticationHandler` function, no change is required. Only custom implementations that previously implemented `Bearer` authentication will need to be updated to expect the unwrapped token.
 

@@ -30,7 +30,7 @@ Run `serverpod help` to list the commands, or `serverpod help <command>` for the
 
 ## Global options
 
-A small set of options applies to every command: output verbosity (`-q` / `--quiet`, `-v` / `--verbose`), analytics (`-a` / `--analytics`), interactive prompts (`--interactive`), and experimental features (`--experimental-features`). The full list lives on the [Global options](../global_options/global_options.mdx) page.
+A small set of options applies to every command. They cover output verbosity (`-q` / `--quiet`, `-v` / `--verbose`), analytics (`-a` / `--analytics`), interactive prompts (`--interactive`), and experimental features (`--experimental-features`). The full list lives on the [Global options](../global_options/global_options.mdx) page.
 
 ## Environment variables
 

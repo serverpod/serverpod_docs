@@ -6,7 +6,7 @@ As a `serverpod` user, you can enable command line completion in most shells. Th
 
 ### Prerequisites
 
-Install [Carapace](https://carapace.sh/) for your platform:
+Install [Carapace](https://carapace.sh/) for your platform.
 
 **macOS:**
 
@@ -67,7 +67,7 @@ Restart your shell or run `source ~/.zshrc` to apply.
 
 Carapace supports fish, PowerShell, elvish, and more. After installing the completion spec with `serverpod completion install --tool carapace`, see the [Carapace setup documentation](https://carapace-sh.github.io/carapace-bin/setup.html) for instructions specific to your shell.
 
-## Alternative: Completely
+## Use Completely instead of Carapace
 
 The Serverpod CLI also supports [Completely](https://github.com/bashly-framework/completely), a lightweight alternative to Carapace that supports bash and zsh. Unlike Carapace, Completely does not require a separate tool running in your shell. It generates a standalone bash completion script.
 

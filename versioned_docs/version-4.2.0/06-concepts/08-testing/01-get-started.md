@@ -7,7 +7,7 @@ description: The Serverpod test tools call your endpoints like ordinary Dart fun
 
 Serverpod generates test tools that let you call your endpoints from a test the same way your app calls them, as ordinary Dart functions. Behind that call the tools run a real server against a real database, so a test exercises your endpoint, your models, and your queries together.
 
-That means no separate server to start, no HTTP client to write, and no mocked database. It also means these are integration tests: they check your code end to end rather than one class in isolation. Plain unit tests still work as they always do, and they need none of this.
+That means no separate server to start, no HTTP client to write, and no mocked database. It also means these are integration tests. They check your code end to end rather than one class in isolation. Plain unit tests still work as they always do, and they need none of this.
 
 Two things follow from that:
 
@@ -28,7 +28,7 @@ Either way you get `test/integration/test_tools/serverpod_test_tools.dart`. The 
 
 ## Write a test
 
-Import the generated file rather than the `serverpod_test` package: it carries the helpers and your endpoints together.
+Import the generated file rather than the `serverpod_test` package. The generated file carries the helpers and your endpoints together.
 
 ```dart
 import 'package:test/test.dart';

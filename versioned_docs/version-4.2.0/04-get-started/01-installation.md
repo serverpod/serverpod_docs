@@ -22,7 +22,7 @@ The installer checks what your machine already has, installs Flutter to `~/.serv
 curl -fsSL https://serverpod.dev/install.sh | sh -s -- --yes
 ```
 
-A Flutter you already have is used as it is when it is version 3.44.4 or later. An older one is reported with instructions to upgrade it; the installer never replaces a Flutter you manage yourself.
+A Flutter you already have is used as it is when it is version 3.44.4 or later. An older one is reported with instructions to upgrade it. The installer never replaces a Flutter you manage yourself.
 
 Open a new terminal when it finishes. Then check your setup with `serverpod doctor`.
 
@@ -111,7 +111,7 @@ $ dart pub global deactivate serverpod_cli
 $ serverpod doctor
 ```
 
-Add `--json` for machine-readable output. On macOS and Linux, `serverpod setup` fixes what doctor finds: it installs Flutter if none is found, installs the CLI if it is missing, and writes `~/.serverpod/env.sh` with the PATH entries Serverpod needs, sourced from your shell startup files. It asks before changing anything unless you pass `--yes`. Shells that read no startup file, such as the ones scripts and CI run `serverpod` in, need to source `~/.serverpod/env.sh` themselves.
+Add `--json` for machine-readable output. On macOS and Linux, `serverpod setup` fixes what doctor finds. It installs Flutter if none is found, installs the CLI if it is missing, and writes `~/.serverpod/env.sh` with the PATH entries Serverpod needs, sourced from your shell startup files. It asks before changing anything unless you pass `--yes`. Shells that read no startup file, such as the ones scripts and CI run `serverpod` in, need to source `~/.serverpod/env.sh` themselves.
 
 ### Install the VS Code extension (recommended)
 

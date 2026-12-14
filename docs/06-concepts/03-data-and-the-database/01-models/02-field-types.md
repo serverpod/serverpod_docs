@@ -11,7 +11,7 @@ Every model field has a YAML type that becomes a Dart type, a JSON encoding, and
 | YAML | Dart | Postgres | SQLite | JSON | Defaults |
 | --- | --- | --- | --- | --- | --- |
 | `bool` | `bool` | `boolean` | `INTEGER` (`0` / `1`) | `true` / `false` | `true`, `false` |
-| `int` | `int` | `bigint` | `INTEGER` | number | any int; `serial` only with `defaultPersist` |
+| `int` | `int` | `bigint` | `INTEGER` | number | any int, `serial` only with `defaultPersist` |
 | `double` | `double` | `double precision` | `REAL` | number | any double |
 | `String` | `String` | `text` | `TEXT` | string | quoted `'...'` or `"..."` |
 | `DateTime` | `DateTime` | `timestamp without time zone` | `INTEGER` (UTC epoch ms) | UTC ISO-8601 string | `now`, or `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'` |
