@@ -130,7 +130,7 @@ Serve REST APIs, webhooks, static files, and HTML.
 Test endpoints with Serverpod's built-in test tools.
 
 - [Write your first test](./06-concepts/08-testing/01-get-started.md)
-- [Write tests](./06-concepts/08-testing/02-writing-tests.md)
+- [Simulate sign-in and seed data](./06-concepts/08-testing/02-writing-tests.md)
 - [Testing best practices](./06-concepts/08-testing/05-best-practices.md)
 
 </div>
