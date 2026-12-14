@@ -41,19 +41,29 @@ If no previous migration exists it will create a migration assuming there is no 
 
 If the project has [client-side database](client-side-database) tables, matching SQLite migrations are also generated in the client package's `lib/migrations/` directory. They are applied on the device when the client database session opens.
 
+:::note
+Most changes to [synced tables](offline-sync) stop outdated apps from syncing until they update. See [Change a synced schema](offline-sync/schema-changes).
+:::
+
 See the [Pre-migration project upgrade path](../../../upgrading/archive/upgrade-to-one-point-two) section for more information on how to get started with migrations for any project created before migrations were introduced in Serverpod.
 
 ### Force create migration
 
-The command stops without creating a migration in two situations, and each has its own override flag:
+The `create-migration` command stops without creating a migration in two cases:
 
-- When no changes are detected between the latest migration and the schema the project requires, the command skips creating a migration. Pass `--empty` to create the migration anyway, for example as a starting point for [custom SQL](#writing-custom-sql).
-- When the change carries a risk of destroying data, the command aborts with a warning. Pass `--force` to override the warning and create the migration.
+- **No schema changes detected:** If the latest migration already matches the schema required by the project, no migration is created. Pass `--empty` to create an empty migration anyway, for example, as a starting point for [custom SQL](#writing-custom-sql).
+- **Potential data loss detected:** If the required schema changes will delete data from the database, the command aborts and displays a warning describing the affected tables or columns. Pass `--force` to create the migration despite these warnings.
 
 ```bash
-$ serverpod create-migration --force
 $ serverpod create-migration --empty
+$ serverpod create-migration --force
 ```
+
+:::warning
+Using `--force` approves deleting the flagged tables or columns when the migration runs. Before applying it, review the warning to verify that only the expected data will be removed.
+:::
+
+A common cause of data-loss warnings is adding a required field without a default to a table that already has rows. To avoid dropping the table, make the field nullable or give it a [database default](../models#default-values) before creating the migration.
 
 ### Tag migration
 
@@ -113,8 +123,13 @@ The `serverpod start` command handles migrations for you. Pending migrations are
 - Press **M** to create a migration from your model changes and apply it.
 - Press **P** to create a repair migration and apply it.
 - Press **A** to retry when applying a migration fails.
+- Hold **Shift** with **M** or **P** to force the migration.
 
-Hold **Shift** with **M** or **P** to force the migration. See [Running your server](../../server-fundamentals/running-your-server#manage-migrations-from-the-terminal) for the full set of shortcuts.
+:::warning
+When a migration risks data loss, **M** aborts and shows what will be deleted so you can review it. **Shift+M** applies the migration immediately without warning, permanently deleting the data.
+:::
+
+See [Running your server](../../server-fundamentals/running-your-server#manage-migrations-from-the-terminal) for the full set of shortcuts.
 
 ### In production or CI
 
@@ -256,3 +271,7 @@ $ dart run bin/main.dart --apply-repair-migration
 **Check the flag name when migrations do not apply.** The flag is `--apply-migrations`, plural. Passing the singular `--apply-migration` fails to parse, so Serverpod logs `Failed to parse command line arguments. Using default values.` and falls back to defaults. Migrations are not applied, and any other flags on the same command are dropped as well. If migrations are not running, check the flag spelling first.
 
 **Deleting a migration does not undo it.** Removing a migration directory does not roll the schema back. To undo a migration, create a repair migration targeting the version you want to return to and apply it, as described in [Rolling back migrations](#rolling-back-migrations). Only the schema is reverted; data is not.
+
+## Related
+
+- [Change a synced schema](offline-sync/schema-changes): which changes stop installed apps from syncing, and how to release them.

@@ -3,40 +3,42 @@
 ```console
 Fetch Serverpod Cloud logs.
 
-Usage: scloud log [arguments]
--h, --help                                                       Print this usage information.
--p, --project (mandatory)                                        The ID of the project.
-                                                                 Can be omitted for existing
-                                                                 projects that are linked (see the
-                                                                 "project link" command) or if a
-                                                                 global project context is set (see
-                                                                 the "settings set projectContext"
-                                                                 command).
-    --limit=<integer>                                            The maximum number of log records
-                                                                 to fetch.
-                                                                 (defaults to "50")
--u, --[no-]utc                                                   Display timestamps in UTC timezone
-                                                                 instead of local. Set
-                                                                 SERVERPOD_CLOUD_DISPLAY_UTC=true to
-                                                                 make UTC the default for all
-                                                                 commands.
-    --until=<YYYY-MM-DDtHH:MM:SSz or duration[us|ms|s|m|h|d]>    Fetch records from before this
-                                                                 timestamp. Accepts ISO date (e.g.
-                                                                 "2024-01-15T10:30:00Z") or relative
-                                                                 from now (e.g. "5m", "3h", "1d").
-    --since=<YYYY-MM-DDtHH:MM:SSz or duration[us|ms|s|m|h|d]>    Fetch records from after this
-                                                                 timestamp. Accepts ISO date (e.g.
-                                                                 "2024-01-15T10:30:00Z") or relative
-                                                                 from now (e.g. "5m", "3h", "1d").
-                                                                 Can also be specified as the first
-                                                                 argument.
-    --tail                                                       Tail the log and get real time
-                                                                 updates. Cannot be combined with
-                                                                 --since or --until.
-    --raw                                                        Print the log content exactly as
-                                                                 stored, without parsing.
+Usage: scloud log [<YYYY-MM-DDtHH:MM:SSz or duration[us|ms|s|m|h|d]>] --project=<project>
+       [--limit=<integer>] [--[no-]utc] [--until=<YYYY-MM-DDtHH:MM:SSz or duration[us|ms|s|m|h|d]>]
+       [--tail] [--raw]
+
+Options:
+-h, --help        Print this usage information.
+-p, --project     The ID of the project.
+                  Can be omitted for existing projects that are linked (see the "project link"
+                  command) or if a global project context is set (see the "settings set
+                  projectContext" command).
+                  env "SERVERPOD_CLOUD_PROJECT_ID"
+                  key "scloud:/project/projectId"
+                  key "settings:/project_context"
+                  (mandatory)
+--limit           The maximum number of log records to fetch.
+                  integer
+                  values: [0 - ] (defaults to "50")
+-u, --[no-]utc    Display timestamps in UTC timezone instead of local. Set
+                  SERVERPOD_CLOUD_DISPLAY_UTC=true to make UTC the default for all commands.
+                  env "SERVERPOD_CLOUD_DISPLAY_UTC"
+                  (defaults to "false")
+--until           Fetch records from before this timestamp. Accepts ISO date (e.g.
+                  "2024-01-15T10:30:00Z") or relative from now (e.g. "5m", "3h", "1d").
+                  YYYY-MM-DDtHH:MM:SSz or duration[us|ms|s|m|h|d]
+{0}, --since      Fetch records from after this timestamp. Accepts ISO date (e.g.
+                  "2024-01-15T10:30:00Z") or relative from now (e.g. "5m", "3h", "1d"). Can also be
+                  specified as the first argument.
+                  YYYY-MM-DDtHH:MM:SSz or duration[us|ms|s|m|h|d]
+--tail            Tail the log and get real time updates. Cannot be combined with --since or
+                  --until.
+                  (defaults to "false")
+--raw             Print the log content exactly as stored, without parsing.
+                  (defaults to "false")
 
 Run "scloud help" to see global options.
+
 
 
 Examples
@@ -92,6 +94,7 @@ Examples
 
 
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/log
+
 
 ```
 

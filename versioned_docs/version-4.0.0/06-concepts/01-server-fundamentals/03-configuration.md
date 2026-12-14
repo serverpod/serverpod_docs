@@ -322,16 +322,16 @@ See the [serialization documentation](../data-and-the-database/models/custom-ser
 
 ### Experimental features
 
-Experimental features are off by default and opted into per project with the `experimental_features` key. The current one is `databaseSync`, which enables [`database: sync`](../data-and-the-database/database/client-side-database#sync-tables-with-the-server) on table models; `all` enables every available feature:
+Experimental features are off by default and opted into per project with the `experimental_features` key. The current one is `databaseSync`, which enables [`database: sync`](../data-and-the-database/database/client-side-database#sync-tables-with-the-server) on table models:
 
 ```yaml
 experimental_features:
   databaseSync: true
 ```
 
-The `--experimental-features databaseSync` command line flag does the same for a single run.
+The `--experimental-features databaseSync` command line flag turns it on for a single run. To turn on every available feature, set `all: true` instead, or pass `--experimental-features all`.
 
-The `experimental_features` key only affects code generation. Experimental runtime APIs are on `pod.experimental` instead: `shutdownTasks` to [run code on shutdown](./running-your-server#run-code-on-shutdown), and `submitDiagnosticEvent` for [exception monitoring](../operations/exception-monitoring).
+The `experimental_features` key only affects code generation. Experimental runtime APIs are on `pod.experimental` instead, such as `shutdownTasks` to [run code on shutdown](./running-your-server#run-code-on-shutdown) and `submitDiagnosticEvent` for [exception monitoring](../operations/exception-monitoring). For every experimental and legacy feature and the page that documents it, see [Experimental and legacy features](../lookups/experimental-and-legacy-features).
 
 :::warning
 Experimental features may change or be removed in future versions.

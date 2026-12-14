@@ -34,6 +34,15 @@ module.exports = [{
     to: '/get-started/creating-endpoints',
   },
   {
+    // Removed in version 2.5.0
+    from: ['/get-started-with-mini'],
+    to: '/tutorials/real-time-communication',
+  },
+  {
+    from: ['/get-started/creating-project'],
+    to: '/quickstart',
+  },
+  {
     // Moved when scheduling was reorganized from a single page to a directory
     from: ['/concepts/scheduling', '/concepts/scheduling/setup'],
     to: '/concepts/scheduling/overview',
@@ -88,8 +97,11 @@ module.exports = [{
     to: '/cloud/reference/private-dependencies',
   },
   {
-    from: ['/cloud/reference/deployment/dart-sdk-versions'],
-    to: '/cloud/reference/dart-sdk-versions',
+    from: [
+      '/cloud/reference/deployment/dart-sdk-versions',
+      '/cloud/reference/dart-sdk-versions',
+    ],
+    to: '/cloud/reference/serverpod-and-dart-sdk-versions',
   },
   {
     from: ['/cloud/reference/project-id'],
@@ -349,5 +361,12 @@ module.exports = [{
   {
     from: ['/upgrading/upgrade-to-three'],
     to: '/upgrading/archive/upgrade-to-three',
+  },
+  {
+    // The framework introduction moved from the version root to /framework
+    // when the landing page took over the site root. The latest version's
+    // root is the landing page itself, so only /next needs a redirect.
+    from: ['/next'],
+    to: '/next/framework',
   },
 ];

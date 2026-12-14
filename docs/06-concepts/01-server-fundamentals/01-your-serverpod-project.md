@@ -82,6 +82,8 @@ From those, `serverpod generate` produces the bridge between server and app:
 
 Generated code is overwritten on every run, so never edit it; the scaffolded analyzer config excludes it for that reason. While [`serverpod start`](./running-your-server) runs, generation happens automatically when you save; outside a session, run `serverpod generate` yourself.
 
+The greeting example only demonstrates this pattern. You can [remove the example files](../../get-started/remove-the-example-code) before you [deploy](../../deployments/deploy-to-serverpod-cloud).
+
 ## The server entry point
 
 The server starts in `bin/main.dart`, which only calls the `run` function in `lib/server.dart`. That function creates the server from the generated `Serverpod` class, registers everything that is not an endpoint, and starts it:
@@ -110,6 +112,18 @@ One Serverpod instance runs up to three servers, each on its own port in develop
 - **The web server (8082)** serves web content: HTML routes, static files, and your built Flutter web app. See [Web server](../web-server/overview).
 
 The scaffolded development config also reserves port 8090 for the database and 8091 for [Redis](../operations/redis).
+
+### The HTTP adapter
+
+All three servers accept connections through an HTTP adapter. The default is `native`, a native adapter from the `relic_native` package that handles more requests per second than Dart's built-in HTTP server. It runs on Linux, macOS, and Windows. On any other platform, Serverpod logs a warning and uses the built-in `dart:io` server instead. On a CPU without hardware AES, such as a Raspberry Pi 4 or some low-end Atom, Celeron, and Pentium models, the server crashes at startup instead of falling back, so set `httpAdapter` to `io` there.
+
+To run on the `dart:io` server everywhere, set `httpAdapter` in your config file, or set the `SERVERPOD_HTTP_ADAPTER` environment variable:
+
+```yaml
+httpAdapter: io
+```
+
+Your endpoints, routes, and middleware work the same on both adapters. The difference you can run into is TLS, when the server [serves HTTPS itself](../operations/security-and-tls#serve-https-from-the-server).
 
 ## The config and migrations directories
 

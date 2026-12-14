@@ -7,8 +7,9 @@
 //   1. Every page in the plugin's manifest has a non-empty .md, and every
 //      sitemap route is a doc page, a stub, or a known non-doc route.
 //   2. No generated .md contains import lines, JSX residue, or snipsync
-//      markers (outside code fences), and every page file starts with an H1
-//      followed by its exact canonical URL.
+//      markers (outside code fences), every page file starts with an H1
+//      followed by its exact canonical URL, and only versioned pages carry
+//      the version notice after it.
 //   3. Every internal .md link in every generated file resolves to an
 //      emitted file (in-page links, llms.txt, and both llms-full.txt files).
 //   4. The llms selection is current-stable-only, and the framework and
@@ -141,6 +142,10 @@ for (const file of mdFiles(BUILD)) {
   const expectedCanonical = rel === 'index.md' ? SITE_URL : `${SITE_URL}${route}`;
   if ((lines[2] || '') !== expectedCanonical) {
     fail(`${rel}: canonical URL line is "${lines[2]}", expected "${expectedCanonical}"`);
+  }
+  const hasVersionNotice = /^This is (unreleased )?documentation for Serverpod /.test(lines[4] || '');
+  if (VERSIONED_ROUTE_RE.test(route) !== hasVersionNotice) {
+    fail(`${rel}: version notice ${hasVersionNotice ? 'on a current page' : 'missing'}`);
   }
 
   for (const match of prose.matchAll(MD_LINK_RE)) {

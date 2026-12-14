@@ -101,6 +101,17 @@ await User.db.find(
 
 In the example we fetch all users with a name not matching Alice or Bob. Rows with a `null` value in the column will be included in the result. If an empty set is used as an argument for the notInSet comparison, all rows will be included in the result.
 
+On a nullable column, the set can contain `null` to match rows without a value:
+
+```dart
+await User.db.find(
+  session,
+  where: (t) => t.nickname.inSet({'Ali', null})
+);
+```
+
+In the example we fetch all users whose nickname is Ali, and all users without a nickname. With `notInSet`, a set that contains `null` excludes the rows without a value instead of including them.
+
 ### Like
 
 Like performs pattern matching against `String` columns. The matcher is case-sensitive.

@@ -185,10 +185,11 @@ The following table shows the built-in secrets that Serverpod uses for its core 
 | Environment variable             | Passwords file | Default | Description                                                          |
 | -------------------------------- | -------------- | ------- | -------------------------------------------------------------------- |
 | SERVERPOD_PASSWORD_database      | database       | -       | The password for the database.                                        |
-| SERVERPOD_PASSWORD_serviceSecret | serviceSecret  | -       | The token used to connect with Insights. Must be at least 20 characters. |
+| SERVERPOD_PASSWORD_serviceSecret | serviceSecret  | -       | The token used to connect with Insights. Must be longer than 20 characters. |
+| SERVERPOD_PASSWORD_healthCheckSecrets | healthCheckSecrets | - | Comma-separated secrets that unlock the body of the [health probes](../operations/health-checks#response-format). Each must be longer than 20 characters. |
 | SERVERPOD_PASSWORD_redis         | redis          | -       | The password for the Redis server.                                    |
 
-Each built-in secret also has a dedicated environment variable: `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
+Each built-in secret also has a dedicated environment variable: `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, `SERVERPOD_HEALTH_CHECK_SECRETS`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
 
 ### Secrets for first-party packages
 
@@ -322,20 +323,13 @@ See the [serialization documentation](../data-and-the-database/models/custom-ser
 
 ### Experimental features
 
-Experimental features are off by default and opted into per project with the `experimental_features` key. The current one is `databaseSync`, which enables [`database: sync`](../data-and-the-database/database/client-side-database#sync-tables-with-the-server) on table models; `all` enables every available feature:
-
-```yaml
-experimental_features:
-  databaseSync: true
-```
-
-The `--experimental-features databaseSync` command line flag does the same for a single run.
-
-The `experimental_features` key only affects code generation. Experimental runtime APIs are on `pod.experimental` instead: `shutdownTasks` to [run code on shutdown](./running-your-server#run-code-on-shutdown), and `submitDiagnosticEvent` for [exception monitoring](../operations/exception-monitoring).
+Experimental runtime APIs are on `pod.experimental`, such as `shutdownTasks` to [run code on shutdown](./running-your-server#run-code-on-shutdown) and `submitDiagnosticEvent` for [exception monitoring](../operations/exception-monitoring). For every experimental and legacy feature and the page that documents it, see [Experimental and legacy features](../lookups/experimental-and-legacy-features).
 
 :::warning
 Experimental features may change or be removed in future versions.
 :::
+
+No code generation option needs an experimental switch. Serverpod ignores the `experimental_features` key in `generator.yaml`. Passing `--experimental-features databaseSync` stops the CLI with a usage error that reports `"databaseSync" is not in all`, so remove it from your commands and scripts. Tables with [`database: sync`](../data-and-the-database/database/offline-sync) work once your project depends on the `serverpod_offline_sync` module.
 
 ## Related
 

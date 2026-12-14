@@ -7,7 +7,9 @@ The next `serverpod start` recompiles from scratch, and the next `serverpod gene
 
 Only needed when `serverpod start` keeps reporting compilation errors that have already been fixed, or `serverpod generate` leaves bad output.
 
-Usage: serverpod clean [arguments]
+Usage: serverpod clean [--directory=<directory>]
+
+Options:
 -h, --help         Print this usage information.
 -d, --directory    The server directory (defaults to auto-detect from current directory).
 

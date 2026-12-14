@@ -1,5 +1,5 @@
 ---
-description: Diagnostic event handlers report exceptions from your code and from the framework to a monitoring service as they happen.
+description: Diagnostic event handlers are an experimental API that reports exceptions from your code and from the framework to a monitoring service as they happen.
 ---
 
 # Exception monitoring

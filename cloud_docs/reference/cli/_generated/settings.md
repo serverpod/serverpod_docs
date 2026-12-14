@@ -8,6 +8,8 @@ Commands that act on a project use it as a last resort, after command line argum
 variables, and the scloud.yaml project configuration file.
 
 Usage: scloud settings <subcommand> [arguments]
+
+Options:
 -h, --help    Print this usage information.
 
 Available subcommands:
@@ -17,7 +19,9 @@ Available subcommands:
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/settings
+
 
 ```
 
@@ -28,12 +32,16 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 List local CLI user settings.
 
-Usage: scloud settings list [arguments]
+Usage: scloud settings list
+
+Options:
 -h, --help    Print this usage information.
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/settings
+
 
 ```
 
@@ -42,14 +50,18 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 Set a local CLI user setting.
 
-Usage: scloud settings set [arguments]
--h, --help                Print this usage information.
-    --name (mandatory)    The name of the setting. Can be passed as the first argument.
+Usage: scloud settings set <name> (<value>)
+
+Options:
+-h, --help      Print this usage information.
+{0}, --name     The name of the setting. Can be passed as the first argument.
+                (mandatory)
 
 Value
-    --value               The value of the setting. Can be passed as the second argument.
+{1}, --value    The value of the setting. Can be passed as the second argument.
 
 Run "scloud help" to see global options.
+
 
 
 Examples
@@ -68,6 +80,7 @@ Examples
 
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/settings
 
+
 ```
 
 #### `unset`
@@ -75,11 +88,15 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 Unset a local CLI user setting.
 
-Usage: scloud settings unset [arguments]
--h, --help                Print this usage information.
-    --name (mandatory)    The name of the setting. Can be passed as the first argument.
+Usage: scloud settings unset <name>
+
+Options:
+-h, --help     Print this usage information.
+{0}, --name    The name of the setting. Can be passed as the first argument.
+               (mandatory)
 
 Run "scloud help" to see global options.
+
 
 
 Examples
@@ -93,5 +110,6 @@ Examples
     $ scloud settings unset projectContext
 
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/settings
+
 
 ```

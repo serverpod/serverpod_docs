@@ -45,7 +45,7 @@ Every time `serverpod start` boots the server, including restarts, it applies an
 - **P** creates a repair migration to reconcile a database that has drifted from your migrations, and applies it. This shortcut is not shown in the bottom bar; press **H** to see it listed.
 - **A** applies pending migrations. Use it to retry after a failed apply.
 
-Hold **Shift** with **M** or **P** to force the migration past Serverpod's warning that information may be destroyed, so force deliberately. **Shift+M** still creates nothing when your models have no changes. For an empty migration, run [`serverpod create-migration --empty`](../cli/commands/create-migration). **Shift+P** creates a repair migration even when the database has not drifted. For how migrations work, see [Migrations](../data-and-the-database/database/migrations).
+Hold **Shift** with **M** or **P** to force the migration past Serverpod's data-loss warning. A forced migration is applied immediately and **can permanently delete data**, so use it carefully. **Shift+M** still creates nothing when your models have no changes. For an empty migration, run [`serverpod create-migration --empty`](../cli/commands/create-migration). **Shift+P** creates a repair migration even when the database has not drifted. For how migrations work, see [Migrations](../data-and-the-database/database/migrations).
 
 ## Choose a run mode
 
@@ -132,6 +132,25 @@ Manage the running stack with these commands:
 In a terminal that attached to a stack it did not start, **Q** asks before stopping it: press **Q** again to leave the stack running, or **Shift+Q** to stop it.
 
 Each server package runs one stack. A `serverpod start` with options that differ from the running stack's, such as `--no-watch`, fails and names the differences, so stop the stack first to change them. When another stack on the machine, for example in another worktree, holds the configured ports, the new stack moves to free ones. Check `serverpod runner status` for the addresses in use.
+
+## Show alerts as desktop notifications
+
+Alerts, such as the email verification codes your server logs in development, appear in the `serverpod start` terminal. When you can't see that terminal, for example while an AI agent runs the stack, `serverpod start` can also show each alert as a desktop notification. New projects turn this on in the server's `pubspec.yaml`:
+
+```yaml
+serverpod:
+  enable_development_notifications: true
+```
+
+To turn notifications on in an existing project, add this key, then press **R** to restart the server, or **Shift+R** if you started with `--no-watch`. To turn them off, set the key to `false` or remove it.
+
+Notifications only appear in the `development` run mode, and never in CI or over SSH. On macOS, Windows, and WSL, they need no setup. On Linux, they need the `notify-send` command and a running notification service. Your operating system's notification settings can still hide them.
+
+To raise an alert from your own server code, call `session.alert`. In the terminal, **C** copies the part in angle brackets:
+
+```dart
+session.alert('Invite code for $email: <$code>');
+```
 
 ## Run the server directly
 

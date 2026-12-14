@@ -20,6 +20,16 @@ Build and deploy a full-stack Flutter and Serverpod app, hosted on the web, in 1
 
 ## Install Serverpod
 
+:::tip One-command setup
+On macOS (Apple silicon) and Linux (x86_64), one command installs Flutter if you have none and the Serverpod CLI, then sets up your PATH:
+
+```bash
+curl -fsSL https://serverpod.dev/install.sh | sh
+```
+
+Open a new terminal afterwards and continue with [Create your project](#create-your-project). See [Installation](./01-installation.md) for details.
+:::
+
 :::warning
 If you installed an earlier version of Serverpod with `dart pub global activate`, remove it before you install:
 
@@ -142,14 +152,14 @@ The agent will start building your app. It will manage your database and perform
 
 :::tip
 
-- If your app uses authentication, the verification code appears as an alert in the terminal running `serverpod start`. Press the `C` key to copy the code.
+- If your app uses authentication, the verification code appears as an alert in the terminal running `serverpod start` and as a [desktop notification](./concepts/server-fundamentals/running-your-server#show-alerts-as-desktop-notifications). Press the `C` key in the terminal to copy the code.
 - If the agent fails to reload the app, press the `R` key in the terminal running `serverpod start` to force a restart of the server and the app.
 
 :::
 
 ## Deploy your app to Serverpod Cloud
 
-Deploy your app to [Serverpod Cloud](/cloud), the hosting platform run by the Serverpod team, to make it publicly accessible. Your first project includes a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial) with no credit card required.
+Deploy your app to [Serverpod Cloud](/cloud), the hosting platform run by the Serverpod team, to make it publicly accessible. Your first project can start with a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial) with no credit card required.
 
 1. Create an account in the [Serverpod Cloud console](https://console.serverpod.dev/).
 

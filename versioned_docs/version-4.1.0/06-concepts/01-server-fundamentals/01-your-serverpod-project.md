@@ -82,6 +82,8 @@ From those, `serverpod generate` produces the bridge between server and app:
 
 Generated code is overwritten on every run, so never edit it; the scaffolded analyzer config excludes it for that reason. While [`serverpod start`](./running-your-server) runs, generation happens automatically when you save; outside a session, run `serverpod generate` yourself.
 
+The greeting example only demonstrates this pattern. You can [remove the example files](../../get-started/remove-the-example-code) before you [deploy](../../deployments/deploy-to-serverpod-cloud).
+
 ## The server entry point
 
 The server starts in `bin/main.dart`, which only calls the `run` function in `lib/server.dart`. That function creates the server from the generated `Serverpod` class, registers everything that is not an endpoint, and starts it:

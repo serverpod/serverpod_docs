@@ -3,22 +3,25 @@
 ```console
 Manage your serverpod app development
 
-Usage: serverpod <command> [arguments]
+Usage: serverpod [global-options] <command> [arguments]
 
 Global options:
--h, --help                     Print this usage information.
--q, --quiet                    Suppress all cli output. Is overridden by  -v, --verbose.
--v, --verbose                  Prints additional information useful for development. Overrides --q, --quiet.
--a, --[no-]analytics           Toggles if analytics data is sent. 
-                               (defaults to on)
-    --[no-]interactive         Enable interactive prompts. Automatically disabled in CI environments.
-    --version                  Prints the active version of the Serverpod CLI.
-    --experimental-features    Enable experimental features. Experimental features might be removed at any time.
+-h, --help                 Print this usage information.
+-q, --quiet                Suppress all cli output. Is overridden by  -v, --verbose.
+                           (defaults to "false")
+-v, --verbose              Prints additional information useful for development. Overrides --q, --quiet.
+                           (defaults to "false")
+-a, --[no-]analytics       Toggles if analytics data is sent. 
+                           (defaults to "true")
+--[no-]interactive         Enable interactive prompts. Automatically disabled in CI environments.
+--version                  Prints the active version of the Serverpod CLI.
+                           (defaults to "false")
+--experimental-features    Enable experimental features. Experimental features might be removed at any time.
 
 Available commands:
   clean                     Delete the cached server build and generation staleness stamp.
   cloud                     Manage Serverpod Cloud projects through the Serverpod Cloud.
-  completion                Command line completion commands
+  completion                Generate a shell completion script.
   create                    Creates a new Serverpod project, specify project name (must be lowercase with no special characters).
   create-migration          Creates a migration from the last migration to the current state of the database.
   create-repair-migration   Repairs the database by comparing the target state to what is in the live database instead of comparing to the latest migration.
@@ -35,5 +38,6 @@ Available commands:
   version                   Prints the active version of the Serverpod CLI.
 
 Run "serverpod help <command>" for more information about a command.
+
 ```
 

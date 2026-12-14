@@ -59,6 +59,7 @@ Ports, hosts, and connection settings for the API, Insights, and web servers, th
 | SERVERPOD_REDIS_REQUIRE_SSL                      | redis.requireSsl                    | false     | Indicates if SSL is required for the Redis connection                                                                                                                                                        |
 | SERVERPOD_MAX_REQUEST_SIZE                       | maxRequestSize                      | 524288    | The maximum size of API requests in bytes. Also caps file uploads that post to the API server.                                                                                                                |
 | SERVERPOD_VALIDATE_HEADERS                       | validateHeaders                     | true      | Validate HTTP headers using the typed API. Set to `false` to accept headers without the required formatting, for example an unwrapped token in the Authorization header.                                     |
+| SERVERPOD_HTTP_ADAPTER                           | httpAdapter                         | native    | The [HTTP adapter](../server-fundamentals/your-serverpod-project#the-http-adapter) the API, Insights, and web servers run on. Either `native` or `io`. With `native`, a platform without a native library falls back to `io`. |
 | SERVERPOD_ALLOWED_ORIGINS                        | allowedOrigins                      | -         | Browser origins allowed to make credentialed cross-origin calls, as `scheme://host[:port]`. A YAML list, or comma-separated in the environment variable. Required when `authCookie` is set. When set, browser WebSocket connections for [streaming](../endpoints-and-apis/streaming) from other origins are also rejected, with or without `authCookie`. See [Web authentication](../authentication/web-authentication).|
 | SERVERPOD_AUTH_COOKIE_NAME                       | authCookie.name                     | -         | Name of the auth cookie. Defaults to `serverpod_auth`. Setting any `authCookie` field enables cookie auth for web clients; an empty `authCookie` section is read as unset.                                   |
 | SERVERPOD_AUTH_COOKIE_REFRESH_NAME               | authCookie.refreshName              | -         | Name of the JWT refresh cookie. Defaults to `<name>_refresh`.                                                                                                                                                |
@@ -98,6 +99,7 @@ Secrets are read from `config/passwords.yaml` and can be overridden per secret t
 | `SERVERPOD_PASSWORD_<name>` | Any secret; the prefix is stripped (`SERVERPOD_PASSWORD_database` → `database`). |
 | SERVERPOD_DATABASE_PASSWORD     | database                                                                         |
 | SERVERPOD_SERVICE_SECRET        | serviceSecret                                                                    |
+| SERVERPOD_HEALTH_CHECK_SECRETS  | healthCheckSecrets                                                               |
 | SERVERPOD_REDIS_PASSWORD        | redis                                                                            |
 
 ## Code generation
@@ -114,7 +116,7 @@ Options for `config/generator.yaml`, which configures `serverpod generate`.
 | modules                       | map    | -                           | Module dependencies with optional nicknames.                                                |
 | extraClasses                  | list   | -                           | List of custom serializable classes to include in code generation.                          |
 | serialize_as_jsonb_by_default | bool   | false                       | When true, all serializable fields default to `jsonb` storage instead of `json`.            |
-| experimental_features         | map    | -                           | Experimental features. Available keys: `databaseSync` (enables `database: sync`) and `all`.  |
+| experimental_features         | map    | -                           | Experimental code generation features. No option needs it, so it has no effect.             |
 
 ## Related
 

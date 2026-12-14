@@ -24,7 +24,7 @@ You write a future call as a method on a class, generate the type-safe code, and
 
 A scheduled call runs **at least once**. Across all your running server instances, one instance claims each call and normally runs it a single time. If that instance crashes partway through, the call is picked up and run again by another instance, so a call can occasionally run more than once. Write work that is safe to repeat (for example, check whether the email was already sent before sending it).
 
-If the method itself throws an exception, Serverpod logs the error and does not retry the call. You are responsible for retrying failed work: schedule a new call if the work needs to happen. Recurring calls are the exception, since the next run is always scheduled regardless of whether the current one succeeds.
+If the method itself throws an exception, Serverpod logs the error and removes the call. To have it run again, schedule it with a [retry policy](future-calls#retry-failed-calls). Recurring calls are the exception, since the next run is always scheduled regardless of whether the current one succeeds.
 
 ## Where future calls run
 
