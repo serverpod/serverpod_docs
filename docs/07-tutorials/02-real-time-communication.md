@@ -12,7 +12,7 @@ Before you begin, make sure that you have [installed Serverpod](../installation)
 
 :::
 
-You can try out the final app here: [https://pixorama.live](https://pixorama.live)
+You can try out the final app at [https://pixorama.live](https://pixorama.live).
 
 ![Serverpod Insights](/img/tutorial/pixorama/pixorama.png)
 
@@ -42,7 +42,7 @@ Now, let's open the project in VS Code and explore the structure. The server cod
 
 First, we remove the template's example feature from `pixorama_server`, as we won't need it. Delete the `lib/src/greetings` directory and its test, `test/integration/greeting_endpoint_test.dart`.
 
-We'll create two new models: `ImageData` and `ImageUpdate`. Place them in the `lib/src/models` directory and call them `image_data.spy.yaml` and `image_update.spy.yaml`.
+We'll create two new models, `ImageData` and `ImageUpdate`. Place them in the `lib/src/models` directory and call them `image_data.spy.yaml` and `image_update.spy.yaml`.
 
 ```yaml
 # lib/src/models/image_data.spy.yaml
@@ -67,7 +67,7 @@ fields:
 
 The `ImageUpdate` model captures changes to individual pixels, including the pixel's index in the byte array and its new color value.
 
-With our models defined, start the project so Serverpod generates the Dart classes for them. Run the command from the project root and leave it running: it regenerates code and hot reloads the server every time you save a file.
+With our models defined, start the project so Serverpod generates the Dart classes for them. Run the command from the project root and leave it running. It regenerates code and hot reloads the server every time you save a file.
 
 ```bash
 serverpod start
@@ -385,14 +385,13 @@ serverpod start
 `serverpod start` runs the server and opens the Flutter app, and hot reloads both as you save changes.
 
 :::info
-To pick the device yourself, run `serverpod start --no-flutter`, then change to the `pixorama_flutter` directory and run `flutter run -d chrome`. Running `flutter run` next to the app `serverpod start` opened also works: each instance is another drawing client.
+To pick the device yourself, run `serverpod start --no-flutter`, then change to the `pixorama_flutter` directory and run `flutter run -d chrome`. Running `flutter run` next to the app `serverpod start` opened also works. Each instance is another drawing client.
 :::
 
 You can also start a second instance of the app to see real-time updates reflected across both instances.
 
 ## Conclusion
 
-This project was a brief introduction to building real-time apps with Flutter and Serverpod. With less than a page of code on the server side, we created a collaborative drawing app that's both fun and functional. You can find the full Pixorama code on GitHub here:
-[https://github.com/serverpod/pixorama](https://github.com/serverpod/pixorama)
+This project was a brief introduction to building real-time apps with Flutter and Serverpod. With less than a page of code on the server side, we created a collaborative drawing app that's both fun and functional. You can find the full Pixorama code on GitHub at [https://github.com/serverpod/pixorama](https://github.com/serverpod/pixorama).
 
 Happy coding!
