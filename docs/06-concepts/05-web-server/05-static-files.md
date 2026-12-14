@@ -128,7 +128,7 @@ Every `StaticRoute` automatically supports HTTP conditional requests through Rel
 - **If-Modified-Since** - Client sends timestamp, server returns 304 if not
   modified
 
-These work automatically without configuration:
+These work automatically without configuration.
 
 **Initial request:**
 
