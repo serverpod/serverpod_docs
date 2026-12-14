@@ -42,7 +42,7 @@ You run the whole project with one command:
 $ serverpod start
 ```
 
-This starts your server, launches your Flutter app, and watches your code. When you make a change, Serverpod instantly regenerates the client, hot reloads the server, and reloads your app.
+This starts your server, launches your Flutter app, and watches your code. When you save a change, Serverpod regenerates the client and hot reloads your server and app.
 
 :::tip
 
