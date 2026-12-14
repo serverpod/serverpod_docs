@@ -111,7 +111,7 @@ $ dart pub global deactivate serverpod_cli
 $ serverpod doctor
 ```
 
-Add `--json` for machine-readable output. On macOS and Linux, `serverpod setup` fixes what doctor finds: it installs Flutter if none is found, installs the CLI if it is missing, and writes `~/.serverpod/env.sh` with the PATH entries Serverpod needs, sourced from your shell startup files. It asks before changing anything unless you pass `--yes`. Shells that read no startup file, such as the ones scripts and CI run `serverpod` in, need to source `~/.serverpod/env.sh` themselves.
+Add `--json` for machine-readable output. On macOS and Linux, `serverpod setup` fixes what doctor finds. It installs Flutter if none is found, installs the CLI if it is missing, and writes `~/.serverpod/env.sh` with the PATH entries Serverpod needs, sourced from your shell startup files. It asks before changing anything unless you pass `--yes`. Shells that read no startup file, such as the ones scripts and CI run `serverpod` in, need to source `~/.serverpod/env.sh` themselves.
 
 ### Install the VS Code extension (recommended)
 

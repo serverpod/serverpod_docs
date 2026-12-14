@@ -83,7 +83,7 @@ In the `serverpod start` terminal:
 
 - Press **R** to hot restart.
 
-Enter some ingredients and tap **Generate Recipe**. The result now shows the author and date alongside the recipe:
+Enter some ingredients and tap **Generate Recipe**. The result now shows the author and date alongside the recipe.
 
 ![Flutter Recipe App](/img/getting-started/flutter-web-ingredients.png)
 
