@@ -22,7 +22,7 @@ The `serverpod_auth_bridge` and `serverpod_auth_migration` packages are experime
 - Dart SDK 3.12.2 or later.
 - Flutter SDK 3.44.4 or later (only if you are migrating the Flutter app).
 - Postgres 16 or later, or SQLite3.
-- The new auth packages at `4.0.0`: the server, client, and Flutter variants of `serverpod_auth_core`, `serverpod_auth_idp`, and `serverpod_auth_bridge`, plus the server and client variants of `serverpod_auth_migration`. [Add the new auth packages](#add-the-new-auth-packages) shows which ones each `pubspec.yaml` needs.
+- The new auth packages at `4.0.0`, which are the server, client, and Flutter variants of `serverpod_auth_core`, `serverpod_auth_idp`, and `serverpod_auth_bridge`, plus the server and client variants of `serverpod_auth_migration`. [Add the new auth packages](#add-the-new-auth-packages) shows which ones each `pubspec.yaml` needs.
 - Back up your production database.
 - Commit your current state on a clean branch.
 - Restore a copy of production data into a staging environment and rehearse this guide against it before running it for real.
@@ -222,7 +222,7 @@ Future<void> runMigration(Serverpod pod) async {
 
 Run this as a one-off from a dedicated entry point, not on a request path. The simplest pattern is a script under `<project>_server/bin/migrate.dart` that imports the helper above and invokes it once on a started `Serverpod` instance. Don't start that instance with `--role maintenance`, because a maintenance process exits on its own and can cut the migration short. Do not call `runMigration` from inside an endpoint or future call.
 
-The migration is idempotent: re-running `migrateUsers` skips users that already have a row in `serverpod_auth_migration_migrated_user`. The returned count is "users selected this run," not "new users created."
+The migration is idempotent. Re-running `migrateUsers` skips users that already have a row in `serverpod_auth_migration_migrated_user`. The returned count is "users selected this run," not "new users created."
 
 ## Wire up sign-in for migrated users
 
@@ -302,7 +302,7 @@ The legacy database tables stay untouched, so you can still roll back to the leg
 Remove the legacy packages once your clients have moved to the new stack. Work through these steps in order:
 
 1. Remap your own fields and relations off the legacy integer user IDs, and drop the columns that still reference `userInfoId`.
-2. Remove the code that uses bridge and migration symbols: `LegacySessionTokenManager`, `enableLegacyClientSupport`, the `runMigration` helper, `bin/migrate.dart`, and `initAndImportLegacySessionIfNeeded`. Replace the password-importing endpoint with a plain endpoint that extends `EmailIdpBaseEndpoint`.
+2. Remove the code that uses the bridge and migration symbols (`LegacySessionTokenManager`, `enableLegacyClientSupport`, the `runMigration` helper, `bin/migrate.dart`, and `initAndImportLegacySessionIfNeeded`). Replace the password-importing endpoint with a plain endpoint that extends `EmailIdpBaseEndpoint`.
 3. Remove the legacy, bridge, and migration packages from the server `pubspec.yaml`, then from the client, then from the Flutter app.
 4. Create a migration. It drops the legacy, bridge, and migration tables, so `serverpod create-migration` aborts with a warning until you pass `--force`. See [Force create migration](../concepts/data-and-the-database/database/migrations#force-create-migration).
 

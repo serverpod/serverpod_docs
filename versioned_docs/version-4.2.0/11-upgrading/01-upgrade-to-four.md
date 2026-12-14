@@ -9,7 +9,7 @@ description: Upgrade a Serverpod 3.4 project to 4.0 and switch to serverpod star
 
 Serverpod 4.0 (Jetstream) adds `serverpod start`, one command that runs your server, database, and Flutter app together with hot reload. Upgrade your 3.4 project to 4.0, then run it with `serverpod start`.
 
-The upgrade itself takes about 15 minutes: update the CLI and your dependencies, regenerate your code, and create one migration.
+The upgrade itself takes about 15 minutes. You update the CLI and your dependencies, regenerate your code, and create one migration.
 
 Compile errors after you regenerate are expected. Most match a section on [Breaking changes in 4.0](./breaking-changes-in-four). Plan for more time if breaking changes affect your code, or if you have a Dockerfile or CI workflows to update.
 
@@ -120,7 +120,7 @@ $ serverpod create-migration --tag "upgrade-4-0" --force
 
 :::note
 
-Without `--force`, the command stops with a warning, because this migration changes the authentication module's rate-limit table. The change is safe: accounts, sessions, and other auth data are untouched. The only side effect is that the counters in that table reset to zero.
+Without `--force`, the command stops with a warning, because this migration changes the authentication module's rate-limit table. The change is safe. Accounts, sessions, and other auth data are untouched. The only side effect is that the counters in that table reset to zero.
 
 If you don't use the authentication module, there is no warning, and the flag changes nothing.
 
@@ -136,7 +136,7 @@ This step applies if you compile your server, or if your project has the GitHub 
 
 ### Update the server build
 
-If you compile your server with `dart compile exe`, for example in the `Dockerfile` in `<project>_server`, switch to `dart build cli`. The 4.0 server has native build hooks that `dart compile exe` doesn't support. Instead of a single static binary, the new command produces a bundle: an executable plus its native libraries.
+If you compile your server with `dart compile exe`, for example in the `Dockerfile` in `<project>_server`, switch to `dart build cli`. The 4.0 server has native build hooks that `dart compile exe` doesn't support. Instead of a single static binary, the new command produces a bundle of an executable plus its native libraries.
 
 If you deploy with the Dockerfile, copy the updated one from the [4.0 framework template](https://github.com/serverpod/serverpod/blob/main/templates/serverpod_templates/projectname_server/Dockerfile) or a fresh 4.0 project's `<project>_server/Dockerfile`. Compared with the 3.4 Dockerfile, the new one:
 
@@ -194,7 +194,7 @@ database:
   dataPath: .serverpod/development/pgdata
 ```
 
-For `test.yaml`, use a separate directory, as new projects do: `dataPath: .serverpod/test/pgdata`.
+For `test.yaml`, set `dataPath: .serverpod/test/pgdata` to use a separate directory, as new projects do.
 
 The data directory holds a complete database, so keep it out of version control. Upgrading doesn't add the ignore rule that new projects get, so add this line to `<project>_server/.gitignore`:
 
@@ -295,11 +295,11 @@ Then, from your project's root folder, pull the skills for your editor:
 $ skills get --ide <editor>
 ```
 
-Replace `<editor>` with the editor you use: `antigravity`, `claude`, `cline`, `codex`, `copilot`, `cursor`, or `opencode`. For VS Code, or to install the skills in the `.agents` folder, use `generic`.
+Replace `<editor>` with your editor's name. The supported values are `antigravity`, `claude`, `cline`, `codex`, `copilot`, `cursor`, or `opencode`. For VS Code, or to install the skills in the `.agents` folder, use `generic`.
 
 ### Register the MCP servers
 
-Your agent uses two MCP servers: **Serverpod** and **Dart**. Register them in your editor's config file, at a path relative to your project's root folder. For Claude, create `.mcp.json`:
+Your agent uses two MCP servers, **Serverpod** and **Dart**. Register them in your editor's config file, at a path relative to your project's root folder. For Claude, create `.mcp.json`:
 
 ```json
 {
@@ -329,9 +329,9 @@ Each editor reads the servers from its own file:
 | Codex | `.codex/config.toml` | Codex's TOML format. Pass `--force-roots-fallback` to `dart mcp-server`. |
 | OpenCode | `opencode.json` | OpenCode's `mcp` format. |
 
-In the Codex and OpenCode formats, register the same two commands as the sample: `serverpod mcp-server --server-dir <project>_server` and `dart mcp-server`.
+In the Codex and OpenCode formats, register the same two commands as the sample, `serverpod mcp-server --server-dir <project>_server` and `dart mcp-server`.
 
-If you are using Cursor, enable the **Serverpod** and **Dart** MCP servers: open **Customize** in the sidebar, click **MCPs**, and turn on both servers.
+If you are using Cursor, enable the **Serverpod** and **Dart** MCP servers. Open **Customize** in the sidebar, click **MCPs**, and turn on both servers.
 
 ## What's new in 4.0
 
@@ -356,7 +356,7 @@ If you are using Cursor, enable the **Serverpod** and **Dart** MCP servers: open
 
 ### Port conflicts on startup
 
-If you run more than one Serverpod server on the same machine, the servers can conflict on the default ports: 8080 for the main server and 8090 for the database. Stop the other server, or run on different ports.
+If you run more than one Serverpod server on the same machine, the servers can conflict on the default ports (8080 for the main server and 8090 for the database). Stop the other server, or run on different ports.
 
 ### The server stops because the database doesn't match
 

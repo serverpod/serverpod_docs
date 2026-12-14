@@ -174,7 +174,7 @@ Serverpod has moved and renamed the generated SQL file for the complete database
 
 ## Initialize the migration system
 
-If your project was created before migrations were introduced in Serverpod, you need to run a one-time setup to make it compatible with the new migration system. There are two guides to help you upgrade: one for projects that don't need to preserve any data and another for those that do.
+If your project was created before migrations were introduced in Serverpod, you need to run a one-time setup to make it compatible with the new migration system. There are two guides to help you upgrade, one for projects that don't need to preserve any data and one for projects that do.
 
 The guides assume that you have already installed Serverpod 1.2 and that you have a project created with an earlier version of Serverpod.
 
