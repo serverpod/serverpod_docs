@@ -26,7 +26,7 @@ $ serverpod cloud launch
 </div>
 </div>
 
-<div className="cloud-intro-trial">
+<div className="landing-note landing-icon-cloud">
 
 **Try your first Serverpod Cloud project free for a month.** No credit card required.
 
@@ -36,8 +36,8 @@ $ serverpod cloud launch
 
 ## Explore by feature
 
-<div className="cloud-intro-cards">
-<div className="cloud-intro-card cloud-intro-icon-terminal">
+<div className="landing-cards landing-cards-linked">
+<div className="landing-card landing-icon-terminal">
 
 ### Cloud CLI
 
@@ -46,7 +46,7 @@ Deploy and manage your Cloud projects from your terminal.
 [Set up the Cloud CLI](./getting-started/installation.md)
 
 </div>
-<div className="cloud-intro-card cloud-intro-icon-cloud-upload">
+<div className="landing-card landing-icon-cloud-upload">
 
 ### Deployments
 
@@ -55,7 +55,7 @@ Safe rollouts that switch traffic to your new version once it builds.
 [How deployments work](./concepts/deploying/deployments.md)
 
 </div>
-<div className="cloud-intro-card cloud-intro-icon-database">
+<div className="landing-card landing-icon-database">
 
 ### Database
 
@@ -64,7 +64,7 @@ A managed PostgreSQL database, set up for you.
 [Manage your database](./concepts/data/database.md)
 
 </div>
-<div className="cloud-intro-card cloud-intro-icon-smartphone">
+<div className="landing-card landing-icon-smartphone">
 
 ### App publishing
 
@@ -73,7 +73,7 @@ Upload your Flutter app to TestFlight and Google Play.
 [Publish your app](./concepts/app-publishing.md)
 
 </div>
-<div className="cloud-intro-card cloud-intro-icon-globe">
+<div className="landing-card landing-icon-globe">
 
 ### Custom domains
 
@@ -82,7 +82,7 @@ Use your own domain, with certificates handled for you.
 [Add a custom domain](./concepts/domains-and-delivery/custom-domains.md)
 
 </div>
-<div className="cloud-intro-card cloud-intro-icon-activity">
+<div className="landing-card landing-icon-activity">
 
 ### Scaling
 
@@ -91,7 +91,7 @@ Autoscale with traffic, or scale to zero when idle.
 [Configure scaling](./concepts/running-and-monitoring/compute.md)
 
 </div>
-<div className="cloud-intro-card cloud-intro-icon-chart-line">
+<div className="landing-card landing-icon-chart-line">
 
 ### Logs and metrics
 
@@ -100,7 +100,7 @@ Watch logs, CPU, memory, and traffic as they happen.
 [Monitor your app](./concepts/running-and-monitoring/metrics.md)
 
 </div>
-<div className="cloud-intro-card cloud-intro-icon-archive">
+<div className="landing-card landing-icon-archive">
 
 ### File storage
 
@@ -109,7 +109,7 @@ Private and public storage for your app's uploads.
 [Use file storage](./concepts/data/storage.md)
 
 </div>
-<div className="cloud-intro-card cloud-intro-icon-arrow-right-left">
+<div className="landing-card landing-icon-arrow-right-left">
 
 ### Move from self-hosting
 
