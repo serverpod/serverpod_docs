@@ -232,4 +232,4 @@ Then enter some ingredients and tap **Generate Recipe**. The app calls your endp
 
 ## Next steps
 
-You've created an endpoint and called it from your app, passing a string back and forth. Next, you'll return structured data using a Serverpod model, with serialization handled for you. Leave `serverpod start` running; you'll keep building on the same app.
+You've created an endpoint and called it from your app, passing a string back and forth. Next, you'll return structured data using a Serverpod model, with serialization handled for you. Leave `serverpod start` running. You'll keep building on the same app.

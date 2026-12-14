@@ -68,7 +68,7 @@ Save the file. The client regenerates so `generateRecipe` now returns a `Recipe`
 
 ## Show it in your app
 
-In `recipe_screen.dart`, the call now returns a `Recipe` object, so assigning `result` to a string no longer compiles. `_resultMessage` itself stays a `String?`; you just format the `Recipe`'s fields into it. In `_callGenerateRecipe`, update the success `setState`:
+In `recipe_screen.dart`, the call now returns a `Recipe` object, so assigning `result` to a string no longer compiles. `_resultMessage` itself stays a `String?`. You just format the `Recipe`'s fields into it. In `_callGenerateRecipe`, update the success `setState`:
 
 ```dart
       setState(() {

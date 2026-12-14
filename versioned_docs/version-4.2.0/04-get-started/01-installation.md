@@ -22,7 +22,7 @@ The installer checks what your machine already has, installs Flutter to `~/.serv
 curl -fsSL https://serverpod.dev/install.sh | sh -s -- --yes
 ```
 
-A Flutter you already have is used as it is when it is version 3.44.4 or later. An older one is reported with instructions to upgrade it; the installer never replaces a Flutter you manage yourself.
+A Flutter you already have is used as it is when it is version 3.44.4 or later. An older one is reported with instructions to upgrade it. The installer never replaces a Flutter you manage yourself.
 
 Open a new terminal when it finishes. Then check your setup with `serverpod doctor`.
 

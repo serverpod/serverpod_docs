@@ -283,11 +283,11 @@ Throw `CloudStorageException` subclasses on failure, not generic errors.
 | Method | Role |
 | --- | --- |
 | `storeFile` | Server-side write. Honor `StoreFileOptions.preventOverwrite` and `metadata`, or throw `CloudStorageUnsupportedOperationException`. |
-| `storeUnverifiedFile` | Client upload through `/serverpod_cloud_storage`. Not on `CloudStorage`; override it on `DatabaseCloudStorage`. |
+| `storeUnverifiedFile` | Client upload through `/serverpod_cloud_storage`. Not on `CloudStorage`. Override it on `DatabaseCloudStorage`. |
 | `retrieveFile` | Return bytes, or throw `CloudStorageFileNotFoundException`. |
 | `retrieveFileWithStat` | Bytes plus metadata for public and temporary HTTP GET. Not on `CloudStorage`. |
 | `statFile` | Size and metadata. |
-| `fileExists` | True if the file is available. Override it on a `DatabaseCloudStorage` subclass; the parent queries the database instead of calling `statFile`. |
+| `fileExists` | True if the file is available. Override it on a `DatabaseCloudStorage` subclass. The parent queries the database instead of calling `statFile`. |
 | `deleteFile` | No-op if the file is missing. |
 | `publicDownloadUrl` | Public HTTP URL, or `CloudStorageUnsupportedOperationException`. |
 | `temporaryDownloadUrl` | Time-limited URL, or unsupported. |

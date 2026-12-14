@@ -8,7 +8,7 @@ description: Free video course on the Serverpod framework. Build a complete app 
 
 # Serverpod Academy
 
-[Serverpod Academy](https://academy.serverpod.dev) is a free video course on the Serverpod framework. Get Started gets you to a running server; the Academy is the deep dive.
+[Serverpod Academy](https://academy.serverpod.dev) is a free video course on the Serverpod framework. Get Started gets you to a running server. The Academy is the deep dive.
 
 The course is an introduction to professional backend development. You'll cover the concerns you'd hit shipping a real app, such as databases, security, caching, and unit testing.
 
