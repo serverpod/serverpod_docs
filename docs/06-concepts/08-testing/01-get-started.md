@@ -28,7 +28,7 @@ Either way you get `test/integration/test_tools/serverpod_test_tools.dart`. The 
 
 ## Write a test
 
-Import the generated file rather than the `serverpod_test` package, because it carries the helpers and your endpoints together.
+Import the generated file rather than the `serverpod_test` package. The generated file carries the helpers and your endpoints together.
 
 ```dart
 import 'package:test/test.dart';

@@ -302,7 +302,7 @@ The legacy database tables stay untouched, so you can still roll back to the leg
 Remove the legacy packages once your clients have moved to the new stack. Work through these steps in order:
 
 1. Remap your own fields and relations off the legacy integer user IDs, and drop the columns that still reference `userInfoId`.
-2. Remove the code that uses the bridge and migration symbols (`LegacySessionTokenManager`, `enableLegacyClientSupport`, the `runMigration` helper, `bin/migrate.dart`, and `initAndImportLegacySessionIfNeeded`). Replace the password-importing endpoint with a plain endpoint that extends `EmailIdpBaseEndpoint`.
+2. Remove the code that uses the bridge and migration symbols (`LegacySessionTokenManager`, `enableLegacyClientSupport`, the `runMigration` helper, and `initAndImportLegacySessionIfNeeded`), and delete `bin/migrate.dart`. Replace the password-importing endpoint with a plain endpoint that extends `EmailIdpBaseEndpoint`.
 3. Remove the legacy, bridge, and migration packages from the server `pubspec.yaml`, then from the client, then from the Flutter app.
 4. Create a migration. It drops the legacy, bridge, and migration tables, so `serverpod create-migration` aborts with a warning until you pass `--force`. See [Force create migration](../concepts/data-and-the-database/database/migrations#force-create-migration).
 

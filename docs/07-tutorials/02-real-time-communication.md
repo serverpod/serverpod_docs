@@ -385,7 +385,7 @@ serverpod start
 `serverpod start` runs the server and opens the Flutter app, and hot reloads both as you save changes.
 
 :::info
-To pick the device yourself, run `serverpod start --no-flutter`, then change to the `pixorama_flutter` directory and run `flutter run -d chrome`. Running `flutter run` next to the app `serverpod start` opened also works. Each instance is another drawing client.
+To pick the device yourself, run `serverpod start --no-flutter`, then change to the `pixorama_flutter` directory and run `flutter run -d chrome`. You can also leave the app that `serverpod start` opened running and start another one with `flutter run`. Each instance is another drawing client.
 :::
 
 You can also start a second instance of the app to see real-time updates reflected across both instances.

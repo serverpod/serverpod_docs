@@ -9,7 +9,7 @@ description: Build a Serverpod endpoint that turns a list of ingredients into an
 
 # Create your first endpoint
 
-You'll build a recipe generator, a Serverpod endpoint that takes a list of ingredients, asks Google's Gemini API for a recipe, and returns it to your Flutter app. Along the way you'll see that calling your server is as simple as calling a local method.
+You'll build a recipe generator with a Serverpod endpoint that takes a list of ingredients, sends them to Google's Gemini API to generate a recipe, and returns it to your Flutter app. Along the way, you'll see that calling your server is as simple as calling a local method.
 
 Prefer to have an AI agent build an app for you? Follow the [Quickstart](../04-get-started/02-quickstart.md) instead. This guide takes the hands-on path. You'll build the recipe app yourself, so you understand each piece.
 
