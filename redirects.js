@@ -3,7 +3,7 @@
 // plugin (which turns each source into a "moved to" .md stub), and by
 // util/verify_markdown_export.js.
 
-module.exports = [{
+const moves = [{
     // Moved in version 1.1.1
     from: ['/concepts/authentication'],
     to: '/concepts/authentication/setup',
@@ -370,3 +370,5 @@ module.exports = [{
     to: '/next/framework',
   },
 ];
+
+module.exports = [...moves, ...require('./removed-version-redirects.json')];
