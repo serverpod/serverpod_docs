@@ -219,7 +219,7 @@ Changing the order of a `byIndex` enum changes the stored integers and can corru
 
 A field default is any of the enum's values. The enum's own `default` is the fallback when an unknown value is deserialized, not a column default. See [Handling unknown enum values](../models#handling-unknown-enum-values).
 
-Enhanced enum [properties](../models#enhanced-enums-with-properties) support `int`, `double`, `bool`, `String`, and their nullable forms. Those properties exist only on the generated Dart enum, not as extra columns.
+Enhanced enum [properties](../models#enhanced-enums-with-properties) support `int`, `double`, `bool`, `String`, and their nullable forms. These properties are generated only as fields on the Dart enum and are not stored as separate database columns.
 
 ## Collections and records
 
