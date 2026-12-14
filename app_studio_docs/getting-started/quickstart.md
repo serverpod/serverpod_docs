@@ -162,7 +162,7 @@ Your app is now running on your computer. To share it with other people, publish
 
 1. **Create a Serverpod Cloud account**
 
-   [Sign up for Serverpod Cloud](https://console.serverpod.dev/). Your first project includes a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial), with no credit card required.
+   [Sign up for Serverpod Cloud](https://console.serverpod.dev/). Your first Starter project includes a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial), with no credit card required.
 
    If you already have an account, skip this step.
 
