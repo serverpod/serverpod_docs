@@ -38,6 +38,10 @@ Offline sync is a [module](../../../server-fundamentals/modules) with a server p
 
 The `pub add` command picks the newest version that works with your project's Serverpod version.
 
+:::note
+If you build with an AI agent, the `serverpod-offline-sync` agent skill teaches it how to model and use synced tables. A project set up before Serverpod 4.2 doesn't have it. To add it, run `skills get --ide <editor>` from your project's root folder, as described in [Install the agent skills](../../../../upgrading/upgrade-to-four#install-the-agent-skills).
+:::
+
 ## Mark the tables to sync
 
 :::warning

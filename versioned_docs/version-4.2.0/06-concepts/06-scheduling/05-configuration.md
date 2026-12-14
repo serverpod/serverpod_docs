@@ -38,7 +38,7 @@ If you schedule a call while it is off, the server throws a `StateError` with th
 
 ### Enable or disable execution
 
-The `futureCall.executionEnabled` option turns future call execution on or off for a server. It is `true` by default. Unlike `futureCall.enabled`, it does not stop calls from being scheduled; they are stored and run by any server that has execution enabled. Set it to `false` in environments where background tasks should not run, such as a staging server where you want to test API behavior without triggering scheduled work.
+The `futureCall.executionEnabled` option turns future call execution on or off for a server. It is `true` by default. Unlike `futureCall.enabled`, it does not stop calls from being scheduled. They are stored and run by any server that has execution enabled. Set it to `false` in environments where background tasks should not run, such as a staging server where you want to test API behavior without triggering scheduled work.
 
 ```yaml
 futureCall:
@@ -72,6 +72,7 @@ A scheduled call becomes broken when the code needed to run it no longer matches
 - Removing the method the call points to.
 - Changing a future call method's signature so the stored parameters no longer deserialize.
 - Changing a model used as a parameter so the stored data no longer deserializes.
+- Removing or changing a [retry policy](future-calls#write-your-own-policy) class so the stored policy no longer loads.
 
 A broken call fails at runtime when the server tries to execute it. You are responsible for keeping calls backward compatible, but Serverpod can detect and remove broken calls for you.
 

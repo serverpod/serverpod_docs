@@ -129,6 +129,33 @@ await authController.resetPassword(email, verificationCode, password);
 
 After the password has been reset you have to call the `signIn` method to log in. This can be achieved by either letting the user type in the details again or chaining the `resetPassword` and `signIn` methods for a seamless UX.
 
+## Require the email for password resets
+
+The app sends the user's email along with the verification code when it resets a password, and the server only accepts a code that was issued to that user. Apps built with an older version of the auth packages send the code alone. The server still accepts those resets by default, so that older app builds keep working.
+
+Once your users are on an app build that sends the email, turn the older behavior off by setting `requireEmailForPasswordReset` in your `AuthConfig`:
+
+```dart
+auth.AuthConfig.set(auth.AuthConfig(
+  requireEmailForPasswordReset: true,
+  // ... the rest of your configuration ...
+));
+```
+
+:::warning
+With this option on, app builds that do not send the email can no longer reset passwords. They need Serverpod 4.2, 3.4.14, or 2.9.6 or later.
+:::
+
+If you call the endpoint directly instead of using `EmailAuthController`, pass the email yourself:
+
+```dart
+await client.modules.auth.email.resetPassword(
+  verificationCode,
+  password,
+  email: email,
+);
+```
+
 ## Password storage security
 
 Serverpod provides some additional configurable options to provide extra layers of security for stored password hashes.

@@ -117,7 +117,7 @@ For each call to includeList (nested or not) the Serverpod Framework will perfor
 
 ### Filter and sort
 
-When working with large datasets, it's often necessary to [filter](./filtering) and [sort](./sorting) the records to retrieve the most relevant data. Serverpod offers methods to refine the included list of related objects:
+When working with large datasets, it's often necessary to [filter](./filtering) and [sort](./sorting) the records to retrieve the most relevant data. Serverpod offers methods to refine the included list of related objects.
 
 #### Filter
 
@@ -172,13 +172,13 @@ var company = await Company.db.findById(
 );
 ```
 
-The example above retrieves the next 10 employees starting from the 11th record:
+The example above retrieves the next 10 employees starting from the 11th record.
 
 Combined, these methods let you query, filter, and sort relational data efficiently.
 
 ## Attach and detach relations
 
-Managing relationships between tables is a common task. Serverpod provides methods to link (attach) and unlink (detach) related records:
+Managing relationships between tables is a common task. Serverpod provides methods to link (attach) and unlink (detach) related records.
 
 ### Attach single row
 

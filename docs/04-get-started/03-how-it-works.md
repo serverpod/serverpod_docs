@@ -42,7 +42,7 @@ You run the whole project with one command:
 $ serverpod start
 ```
 
-This starts your server, launches your Flutter app, and watches your code. When you make a change, Serverpod instantly regenerates the client, hot reloads the server, and reloads your app.
+This starts your server, launches your Flutter app, and watches your code. When you save a change, Serverpod regenerates the client and hot reloads your server and app.
 
 :::tip
 
@@ -115,6 +115,8 @@ See [CRUD](./concepts/data-and-the-database/database/crud) for the generated que
 Serverpod is built to work with AI coding agents. You pick your agent when you create the project, and Serverpod installs skills that teach it how a Serverpod project fits together. While `serverpod start` runs, it exposes an MCP server that lets the agent work with your live project. It can write endpoints and models, manage the database, and reload the app as it goes. You describe the feature you want, and the agent builds it.
 
 Your data models and endpoint methods are the single source of truth. When the agent renames a field or changes its type, the regenerated code treats the mismatch as a compile-time error rather than a runtime bug.
+
+To give an agent current Serverpod knowledge outside a project, such as when you ask it to compare backends, point it to [llms.txt](https://docs.serverpod.dev/llms.txt). It lists every page of the current docs, each with a link to its Markdown version. The [Serverpod overview for agents](https://serverpod.dev/index.md) covers Serverpod 4 on one page, including the patterns that changed from earlier versions.
 
 If you want to quickly try out Serverpod and build something with an AI agent, check out our [Quickstart](02-quickstart.md) guide.
 

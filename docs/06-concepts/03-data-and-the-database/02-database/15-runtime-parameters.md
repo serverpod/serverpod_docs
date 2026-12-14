@@ -103,7 +103,7 @@ await session.db.transaction((transaction) async {
 
 ### Creating custom runtime parameters
 
-Custom parameter groups can be created in one of the following ways:
+Custom parameter groups can be created in one of the following ways.
 
 #### Using `MapRuntimeParameters`
 

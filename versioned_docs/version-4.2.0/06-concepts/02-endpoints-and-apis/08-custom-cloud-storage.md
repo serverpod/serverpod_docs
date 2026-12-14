@@ -4,7 +4,7 @@ description: A custom CloudStorage that stores uploaded files on local disk or a
 
 # Custom cloud storage
 
-Store files on a NAS, a local disk, or another object store when AWS, Google Cloud Storage, or Cloudflare R2 are not the right fit. A custom backend implements `CloudStorage` and is registered with `pod.addCloudStorage` before the server starts. Serverpod does not ship a local filesystem package yet, so this page is the workaround: subclass the default database storage and write bytes to disk.
+Store files on a NAS, a local disk, or another object store when AWS, Google Cloud Storage, or Cloudflare R2 are not the right fit. A custom backend implements `CloudStorage` and is registered with `pod.addCloudStorage` before the server starts. Serverpod does not ship a local filesystem package yet, so this page shows a workaround that subclasses the default database storage and writes bytes to disk.
 
 The [file uploads](./file-uploads) page covers the default database backend and the GCP, S3, and R2 packages. Use this page when those are not enough.
 
@@ -25,7 +25,7 @@ The `FileUploader` never calls `CloudStorage`. It POSTs or PUTs to the URL insid
 **Through your API server** (database storage, local disk, NAS):
 
 1. An authorized endpoint calls `session.storage.createUploadDescription`.
-2. Storage inserts a short-lived auth row and returns a URL on your API server: `/serverpod_cloud_storage?method=upload&storage=...&path=...&key=...`.
+2. Storage inserts a short-lived auth row and returns a URL on your API server in the form `/serverpod_cloud_storage?method=upload&storage=...&path=...&key=...`.
 3. The app POSTs the raw bytes to that URL.
 4. The server checks the auth row and calls `storeUnverifiedFile` (not `storeFile`).
 5. An authorized endpoint calls `session.storage.verifyUpload`.
@@ -45,7 +45,7 @@ The built-in upload URL only accepts a `DatabaseCloudStorage`. Extend that class
 
 Keep using `FileUploader` against the API server. Extend `DatabaseCloudStorage` so the upload URL stays registered. Keep the inherited `createUploadDescription`, `publicDownloadUrl`, and `temporaryDownloadUrl`. Those create the auth row and the `/serverpod_cloud_storage` URLs. Override every method that reads or writes bytes, including `storeUnverifiedFile` and `retrieveFileWithStat`, which the upload URL calls and which are not on `CloudStorage`.
 
-The database is still required. Upload auth and temporary download tokens live in tables; the file bytes go to disk.
+The database is still required. Upload auth and temporary download tokens live in tables, and the file bytes go to disk.
 
 ```dart title="lib/src/cloud_storage/local_storage.dart"
 import 'dart:io' as io;
@@ -254,7 +254,7 @@ Object-store uploads (S3, GCP, R2) go to the provider, so `maxRequestSize` does 
 
 ## Authorize the upload endpoints
 
-The upload URL is a capability token: anyone who has it can POST the file until it expires. Require a signed-in user on the endpoint (`requireLogin`), create the path on the server, and do not accept a client-supplied path that can escape into another user's prefix. See [Authentication basics](../authentication/basics).
+The upload URL is a capability token, so anyone who has it can POST the file until it expires. Require a signed-in user on the endpoint (`requireLogin`), create the path on the server, and do not accept a client-supplied path that can escape into another user's prefix. See [Authentication basics](../authentication/basics).
 
 ```dart
 class FileEndpoint extends Endpoint {
@@ -274,7 +274,7 @@ class FileEndpoint extends Endpoint {
 
 Use the same authorization on `verifyUpload`. After a successful verify, persist the path your server generated, not a path the client sent.
 
-The rest of the app flow matches [file uploads](./file-uploads#upload-a-file): describe, `FileUploader.upload`, then `verifyUpload`. On failure, `FileUploader` returns `false` with no status code and no exception, so a dropped connection and a file that is too large look the same.
+The rest of the app flow matches [file uploads](./file-uploads#upload-a-file). Describe the upload, call `FileUploader.upload`, then call `verifyUpload`. On failure, `FileUploader` returns `false` with no status code and no exception, so a dropped connection and a file that is too large look the same.
 
 ## Implement the CloudStorage methods
 
@@ -296,8 +296,8 @@ Throw `CloudStorageException` subclasses on failure, not generic errors.
 
 The `FileUploader` understands two JSON shapes. Extra keys such as `path`, `expiration`, or `maxFileSize` are ignored. Auth and size belong in the database auth row (API-server uploads) or in the signed URL (object-store uploads).
 
-- Binary: `{ "url", "type": "binary", "headers", optional "method", "file-name" }`
-- Multipart: `{ "url", "type": "multipart", "field", "file-name", "request-fields" }`
+- **Binary:** `{ "url", "type": "binary", "headers", optional "method", "file-name" }`
+- **Multipart:** `{ "url", "type": "multipart", "field", "file-name", "request-fields" }`
 
 ## Use an S3-compatible store
 
