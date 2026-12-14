@@ -232,7 +232,7 @@ flutter run -d chrome \
   --dart-define="GOOGLE_WEB_REDIRECT_URI=<your_redirect_uri>"
 ```
 
-Use the redirect URI that matches the environment you are building for. That is the integrated-route URL (e.g., `http://localhost:8082/auth/callback`) when Serverpod serves your web app, or your production URL (e.g., `https://my-awesome-project.serverpod.space/auth/callback`). For `flutter run -d chrome`, where the app runs on its own origin, use the [separately-hosted flow](#separately-hosted-flutter-web) instead.
+Set `<your_redirect_uri>` to the integrated-route URL (e.g., `http://localhost:8082/auth/callback`) when Serverpod serves your web app locally, or to your production URL (e.g., `https://my-awesome-project.serverpod.space/auth/callback`). For `flutter run -d chrome`, where the app runs on its own origin, use the [separately-hosted flow](#separately-hosted-flutter-web) instead.
 
 ### Separately-hosted Flutter web
 
