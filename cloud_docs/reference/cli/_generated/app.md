@@ -12,10 +12,10 @@ Available subcommands:
   artifacts   Show download links for the files built from an app upload. Links expire in ten
               minutes.
   cancel      Request cancellation of the active builds of an app upload.
-  doctor      Check whether the Flutter app is set up to be published: its Flutter version, the
-              setup of each platform in the console, app identifiers, Android release signing, iOS
-              export compliance and privacy descriptions, and app icons. Exits with an error status
-              when a check fails.
+  doctor      Check whether the Flutter app is set up to be published: its Flutter version and entry
+              point, the setup of each platform in the console, app identifiers, Android release
+              signing, iOS export compliance and privacy descriptions, and app icons. Exits with an
+              error status when a check fails.
   list        List recent app publishes, newest first.
   log         Show the build log of an app upload for one platform. By default, watch for step logs
               until the build ends. Use --no-watch to print the available logs and exit.
@@ -105,12 +105,12 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 #### `doctor`
 
 ```console
-Check whether the Flutter app is set up to be published: its Flutter version, the setup of each
-platform in the console, app identifiers, Android release signing, iOS export compliance and privacy
-descriptions, and app icons. Exits with an error status when a check fails.
+Check whether the Flutter app is set up to be published: its Flutter version and entry point, the
+setup of each platform in the console, app identifiers, Android release signing, iOS export
+compliance and privacy descriptions, and app icons. Exits with an error status when a check fails.
 
 Usage: scloud app doctor --project=<project> [--app-dir=<app-dir>] [--platforms=<android,ios>]...
-       [--flutter-version=<version>]
+       [--target=<path>] [--flutter-version=<version>]
 
 Options:
 -h, --help           Print this usage information.
@@ -126,6 +126,10 @@ Options:
 --platforms          The platforms to check, separated by commas. Defaults to the supported
                      platforms the app has code for. Supported platforms: android, ios.
                      android,ios
+-t, --target         The Dart file of the app's main entry point to check, relative to the app
+                     directory, as "app publish --target" would build it. Defaults to
+                     project.app.target in scloud.yaml, or else to lib/main.dart.
+                     path
 --flutter-version    The Flutter release version to check the app against, as "app publish
                      --flutter-version" would build it. Defaults to the single version the app's
                      pubspec.yaml requires, or else to project.app.flutterSdk in scloud.yaml, or
@@ -152,6 +156,10 @@ Examples
 
     $ scloud app doctor --flutter-version 3.50.0
 
+  Check the app as it would be built from a different entry point
+
+    $ scloud app doctor --target lib/main_production.dart
+
   Check a Flutter app in a specific directory
 
     $ scloud app doctor --app-dir my_project_flutter
@@ -169,7 +177,7 @@ Upload the Flutter app to be built and published. An app in a Dart workspace is 
 workspace dependencies.
 
 Usage: scloud app publish <project> [--app-dir=<app-dir>] [--platforms=<android,ios>]...
-       [--flutter-version=<version>] [--dart-define=<key=value>]...
+       [--target=<path>] [--flutter-version=<version>] [--dart-define=<key=value>]...
        [--dart-define-from-file=<path>]... [--[no-]await] [--show-files] [--wet-run] [--force]
        [--output=<output>]
 
@@ -189,6 +197,10 @@ Options:
                            the app has code for and that are set up. Supported platforms: android,
                            ios.
                            android,ios
+-t, --target               The Dart file of the app's main entry point to build, relative to the app
+                           directory. Defaults to project.app.target in scloud.yaml, or else to
+                           lib/main.dart.
+                           path
 --flutter-version          The Flutter release version to build the app with. Defaults to the single
                            version the app's pubspec.yaml requires, or else to
                            project.app.flutterSdk in scloud.yaml, or else to the version of the
@@ -232,6 +244,10 @@ Examples
   Publish the app built with a specific Flutter version
 
     $ scloud app publish --flutter-version 3.50.0
+
+  Publish the app built from a different entry point
+
+    $ scloud app publish --target lib/main_production.dart
 
   Publish the app built with dart defines
 
