@@ -262,7 +262,7 @@ final additionalInfo = await MyDomainData.db.findFirstRow(
 
 ## Merging accounts
 
-When a user adds a sign-in method that already belongs to a different account, the two accounts have to become one. Serverpod does not merge them on its own: you decide when to offer the merge, and run it once the user accepts.
+When a user adds a sign-in method that already belongs to a different account, the two accounts have to become one. Serverpod does not merge them on its own. You decide when to offer the merge, and run it once the user accepts.
 
 A merge runs as an ordered list of hooks (declared in `mergeHooks`). All hooks run inside one transaction, so a failure at any step leaves both accounts untouched. By default, `AccountMergeConfig` fills the list with these hooks:
 

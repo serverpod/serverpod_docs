@@ -125,11 +125,13 @@ Fill in all required information, you can get the debug SHA-1 hash by running `.
 Put the file inside the `android/app/` directory and rename it to `google-services.json`.
 
 :::info
-For a production app you need to get the SHA-1 key from your production keystore! This can be done by running this command: ([Read more](https://support.google.com/cloud/answer/6158849#installedapplications&android&zippy=%2Cnative-applications%2Candroid)).
+For a production app you need to get the SHA-1 key from your production keystore! To get it, run this command:
 
 ```bash
 $ keytool -list -v -keystore /path/to/keystore
 ```
+
+For more about Android OAuth clients, see the [Google Cloud Console Help](https://support.google.com/cloud/answer/6158849#installedapplications&android&zippy=%2Cnative-applications%2Candroid).
 
 :::
 

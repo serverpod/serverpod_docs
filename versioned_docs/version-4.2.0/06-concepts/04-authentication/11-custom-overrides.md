@@ -5,7 +5,7 @@ description: Custom authentication overrides let you implement your own handling
 
 # Custom authentication overrides
 
-The `serverpod_auth_idp` module covers most authentication needs, but you can replace it when you have requirements it does not meet. A custom override means two things: a server-side handler that turns a token into a signed-in user, and an app-side provider that sends that token with every request. This page covers both.
+The `serverpod_auth_idp` module covers most authentication needs, but you can replace it when you have requirements it does not meet. A custom override means two things. One is a server-side handler that turns a token into a signed-in user. The other is an app-side provider that sends that token with every request. This page covers both.
 
 ## Server setup
 
@@ -152,7 +152,7 @@ The token travels from the app to the server in the HTTP `authorization` header.
 
 Serverpod does not pick a scheme for you. Whatever your auth key provider returns from `authHeaderValue` is sent as the header value.
 
-The server accepts three schemes: `Bearer`, `Basic`, and `Digest`. The scheme name is matched case-sensitively, and a header in any other scheme is rejected with a 400 response before your `AuthenticationHandler` runs. Set `validateHeaders` to `false` in your server configuration to turn that check off and receive the raw header value instead.
+The server accepts the `Bearer`, `Basic`, and `Digest` schemes. The scheme name is matched case-sensitively, and a header in any other scheme is rejected with a 400 response before your `AuthenticationHandler` runs. Set `validateHeaders` to `false` in your server configuration to turn that check off and receive the raw header value instead.
 
 Before calling your handler, the server unwraps the value. A `Bearer` value has its scheme prefix stripped, and a `Basic` value is base64-decoded, so your handler receives the plain token either way.
 
