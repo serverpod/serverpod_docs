@@ -149,7 +149,7 @@ pod.webServer.fallbackRoute = NotFoundRoute();
 
 The fallback runs only when no route matches the request. If a route matches but its handler returns a 404, the fallback is not invoked. To rewrite those responses, use [`FallbackMiddleware`](single-page-apps#using-fallbackmiddleware-directly) instead.
 
-:::tip Advanced: Grouping routes into modules
+:::tip Grouping routes into modules
 
 As your web server grows, managing dozens of individual route registrations can
 become unwieldy. You can group related endpoints into reusable modules by

@@ -4,9 +4,9 @@ description: Serverpod's built-in web server serves REST APIs, webhooks, static 
 
 # Overview
 
-Serverpod comes with a built-in web server that runs beside the API server. It serves anything that speaks plain HTTP: REST APIs and webhooks, static files, server-rendered HTML with templates or [Jaspr](https://jaspr.site), and single-page apps including Flutter web. Web requests get the same [`Session`](../endpoints-and-apis/sessions) your endpoint methods receive, with full access to your database and business logic. The web server is built on the [Relic](https://github.com/serverpod/relic) framework, and its routing engine, middleware system, and typed headers are available directly.
+Serverpod comes with a built-in web server that runs beside the API server. It serves anything that speaks plain HTTP, such as REST APIs and webhooks, static files, server-rendered HTML with templates or [Jaspr](https://jaspr.site), and single-page apps including Flutter web. Web requests get the same [`Session`](../endpoints-and-apis/sessions) your endpoint methods receive, with full access to your database and business logic. The web server is built on the [Relic](https://github.com/serverpod/relic) framework, and its routing engine, middleware system, and typed headers are available directly.
 
-The web server and the API server answer different callers. [Endpoints](../endpoints-and-apis) are the typed methods your own app calls through the generated client. Web server **routes** serve everyone else: browsers, webhooks, third-party services, and anything that needs a URL. If you are building a feature for your Flutter app, write an endpoint. If something outside your app needs to reach your server over HTTP, write a route.
+The web server and the API server answer different callers. [Endpoints](../endpoints-and-apis) are the typed methods your own app calls through the generated client. Web server **routes** serve browsers, webhooks, third-party services, and anything else that needs a URL. If you are building a feature for your Flutter app, write an endpoint. If something outside your app needs to reach your server over HTTP, write a route.
 
 ## Your first route
 
@@ -95,7 +95,7 @@ Each named `Response` constructor maps to an HTTP status code:
 | `Response.internalServerError` | 500 |
 | `Response.notImplemented` | 501 |
 
-Status codes without a named constructor, such as `201 Created`, use the generic form: `Response(201, body: ...)`.
+Status codes without a named constructor, such as `201 Created`, use the generic form `Response(201, body: ...)`.
 
 ### Adding routes
 
@@ -120,7 +120,7 @@ Every web server automatically answers the health probe paths `/livez`, `/readyz
 | You want to serve | Route type | Page |
 | --- | --- | --- |
 | REST APIs, webhooks, custom HTTP handlers | Your own `Route` subclass | [Routing](routing) |
-| Static assets: CSS, JavaScript, images | `StaticRoute` | [Static files](static-files) |
+| Static assets (CSS, JavaScript, images) | `StaticRoute` | [Static files](static-files) |
 | Server-rendered HTML, with templates or Jaspr | `WidgetRoute`, or a route rendering Jaspr | [Server-side HTML](server-side-html) |
 | A single-page app with client-side routing | `SpaRoute` | [Single-page apps](single-page-apps) |
 | Your Flutter app compiled for the web | `FlutterRoute` | [Flutter web](flutter-web) |

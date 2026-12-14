@@ -140,7 +140,7 @@ class DataRoute extends WidgetRoute {
 
 ## Rendering with Jaspr
 
-[Jaspr](https://jaspr.site) lets you build server-rendered pages from components, with a `build` method and composition model much like Flutter's. It works with the web server through a plain `Route`: your route renders a component to HTML and returns it as the response.
+[Jaspr](https://jaspr.site) lets you build server-rendered pages from components, with a `build` method and composition model much like Flutter's. It works with the web server through a plain `Route`. Your route renders a component to HTML and returns it as the response.
 
 Add the dependency to your server package (the example on this page uses jaspr 0.23):
 

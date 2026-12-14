@@ -4,7 +4,7 @@ description: Configuration in Serverpod comes from YAML files, environment varia
 
 # Configuration
 
-Configuration decides what your server listens on, which database and Redis (an in-memory store Serverpod can use for pub/sub and caching) it connects to, and how it behaves in each run mode, so the same code runs locally, in staging, and in production without edits. Serverpod reads configuration from three sources: the `config/<run-mode>.yaml` files, environment variables, and a `ServerpodConfig` Dart object passed to the `Serverpod` constructor. Environment variables override matching keys in the YAML files, and a Dart object replaces both.
+Configuration decides what your server listens on, which database and Redis (an in-memory store Serverpod can use for pub/sub and caching) it connects to, and how it behaves in each run mode, so the same code runs locally, in staging, and in production without edits. Serverpod reads configuration from the `config/<run-mode>.yaml` files, environment variables, and a `ServerpodConfig` Dart object passed to the `Serverpod` constructor. Environment variables override matching keys in the YAML files, and a Dart object replaces both.
 
 With no configuration at all, Serverpod falls back to built-in defaults, so you can start with nothing and add configuration as you need it.
 
@@ -22,7 +22,7 @@ For every available option, its environment variable, config-file key, and defau
 
 ### Defaults
 
-If no YAML config files exist, no environment variables are configured, and no Dart config is supplied, the server runs with this built-in default: the API server on port 8080 at `localhost`.
+If no YAML config files exist, no environment variables are configured, and no Dart config is supplied, the server uses the built-in default below, which runs the API server on port 8080 at `localhost`.
 
 ```dart
 ServerpodConfig(
@@ -37,18 +37,18 @@ ServerpodConfig(
 
 ## Run modes
 
-The server always runs in one of four run modes: `development` (the default), `test`, `staging`, or `production`. The run mode is selected with the `--mode` argument when the server starts, and it decides what the server loads:
+The server always runs in `development` (the default), `test`, `staging`, or `production` mode. The run mode is selected with the `--mode` argument when the server starts, and it decides what the server loads:
 
 - The matching `config/<run-mode>.yaml` file.
 - The matching section of the [passwords file](#manage-secrets), merged with its `shared` section.
 
 The `test` mode is used by the [test tools](../testing/get-started), which start the server against `config/test.yaml`. The other modes separate your local setup from your deployed environments. See [Running your server](./running-your-server#choose-a-run-mode) for how to pass `--mode` through `serverpod start`.
 
-Run modes configure the server side. Your Flutter app picks the matching server address per environment on its own; see [Point the client at each environment](../endpoints-and-apis#point-the-client-at-each-environment).
+Run modes configure the server side. Your Flutter app picks the matching server address per environment on its own. See [Point the client at each environment](../endpoints-and-apis#point-the-client-at-each-environment).
 
 ## Configure with YAML files
 
-The `config` directory at the root of the server project holds one file per run mode, created with your project. The server loads the file named after the run mode it starts in: `config/development.yaml` is used when running in the `development` run mode. This is the scaffolded development file for a project named `myproject`, with comments and optional keys removed:
+The `config` directory at the root of the server project holds one file per run mode, created with your project. The server loads the file named after the run mode it starts in, such as `config/development.yaml` in the `development` run mode. This is the scaffolded development file for a project named `myproject`, with comments and optional keys removed:
 
 ```yaml title="config/development.yaml"
 apiServer:
@@ -89,19 +89,19 @@ sessionLogs:
   consoleLogFormat: text
 ```
 
-The three server blocks configure Serverpod's three servers: the API server your app talks to, the [Insights](../../tools/insights) server used by Serverpod's tooling, and the [web server](../web-server/overview) for serving web content. Redis is optional and ships disabled; see [Redis](../operations/redis) for how to enable it and connect a client. The `sessionLogs` block controls how session logs are stored and printed; see [Logging](../operations/logging). Keys not in the scaffolded file cover future calls, websocket ping intervals, and more; see the [Configuration reference](../lookups/configuration-reference) for the full list with defaults.
+The three server blocks configure the API server your app talks to, the [Insights](../../tools/insights) server used by Serverpod's tooling, and the [web server](../web-server/overview) that serves web content. Redis is optional and ships disabled. See [Redis](../operations/redis) for how to enable it and connect a client. The `sessionLogs` block controls how session logs are stored and printed, as described in [Logging](../operations/logging). Keys not in the scaffolded file cover future calls, websocket ping intervals, and more. See the [Configuration reference](../lookups/configuration-reference) for the full list with defaults.
 
 ### Database backends
 
 Serverpod supports both PostgreSQL and SQLite as database backends. A server that does not use a database leaves the `database` section out of every run mode file. Its models then can't use `table`, and `serverpod create-migration` won't create migrations.
 
 :::warning
-All run modes must use the same database backend, and either all of them or none of them configure a database: `serverpod generate` fails otherwise. This also keeps your development environment consistent with production.
+Either every run mode configures a database with the same backend, or none configures one. Otherwise, `serverpod generate` fails. The same setup in every run mode also keeps your development environment consistent with production.
 :::
 
 #### PostgreSQL
 
-New projects run an embedded PostgreSQL in the `development` and `test` run modes. When `dataPath` is set, the server boots and manages a PostgreSQL in that directory before connecting, so there is no separate database to install or start. The embedded database is for local development and testing only; in production, connect to an external PostgreSQL by omitting `dataPath`:
+New projects run an embedded PostgreSQL in the `development` and `test` run modes. When `dataPath` is set, the server boots and manages a PostgreSQL in that directory before connecting, so there is no separate database to install or start. The embedded database is for local development and testing only. In production, connect to an external PostgreSQL by omitting `dataPath`:
 
 ```yaml
 database:
@@ -189,7 +189,7 @@ The following table shows the built-in secrets that Serverpod uses for its core 
 | SERVERPOD_PASSWORD_healthCheckSecrets | healthCheckSecrets | - | Comma-separated secrets that unlock the body of the [health probes](../operations/health-checks#response-format). Each must be longer than 20 characters. |
 | SERVERPOD_PASSWORD_redis         | redis          | -       | The password for the Redis server.                                    |
 
-Each built-in secret also has a dedicated environment variable: `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, `SERVERPOD_HEALTH_CHECK_SECRETS`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
+The built-in secrets also have dedicated environment variables. In table order, they are `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, `SERVERPOD_HEALTH_CHECK_SECRETS`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
 
 ### Secrets for first-party packages
 
@@ -204,7 +204,7 @@ Add your own keys to the passwords file the same way, under `shared` or a run-mo
 
 #### Via environment variables
 
-You can also define custom secrets using environment variables with the `SERVERPOD_PASSWORD_` prefix. For example, `SERVERPOD_PASSWORD_myApiKey` becomes available as `myApiKey`: the prefix is stripped. These variables override same-named entries in the passwords file and, like the `shared` section, apply in all run modes.
+You can also define custom secrets using environment variables with the `SERVERPOD_PASSWORD_` prefix. For example, Serverpod strips the prefix from `SERVERPOD_PASSWORD_myApiKey` and makes it available as `myApiKey`. These variables override same-named entries in the passwords file and, like the `shared` section, apply in all run modes.
 
 ```bash
 export SERVERPOD_PASSWORD_stripeApiKey=sk_test_123...
@@ -256,7 +256,7 @@ The `type` field determines how Serverpod treats your package:
 
 - **server**: A standard Serverpod application (default).
 - **module**: A reusable module that can be imported by other Serverpod projects.
-- **internal**: Used only by Serverpod's own framework packages; you will not use this.
+- **internal**: Used only by Serverpod's own framework packages, not by your projects.
 
 For modules, you can also specify a `nickname`:
 

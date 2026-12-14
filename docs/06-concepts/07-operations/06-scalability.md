@@ -1,12 +1,12 @@
 ---
-description: "Scaling guidance for Serverpod: server roles, isolates for CPU work, Postgres indexes and pools, Redis, JWT auth, and when short RPCs beat long-lived streams."
+description: Scalability guidance for Serverpod covers server roles, isolates for CPU work, Postgres indexes and pools, Redis, JWT auth, and when short RPCs beat streams.
 ---
 
 # Scalability
 
 When traffic jumps, the first bottlenecks are usually a blocked Dart event loop, an undersized database pool across many nodes, or shared state that only lives in one process. This page covers how Serverpod scales out request-serving instances, and what to change so CPU work, Postgres, auth, caching, and long-lived connections keep up.
 
-Elastic scale-out of request handlers is already covered by [server roles](../server-fundamentals/running-your-server#choose-a-server-role). The sections below cover what still bites at high daily active users. Built-in read replicas and a Serverpod-owned Postgres tuning recipe are not available today; use cloud provider guides and the escape hatches noted here.
+Elastic scale-out of request handlers is already covered by [server roles](../server-fundamentals/running-your-server#choose-a-server-role). The sections below cover what still bites at high daily active users. Serverpod has no built-in read replicas or Postgres tuning recipe, so use your cloud provider's guides and the escape hatches noted here.
 
 ## How Serverpod scales
 
@@ -30,7 +30,7 @@ Use roles so request capacity and background work do not share the same scaling 
 dart run bin/main.dart --mode production --role serverless
 ```
 
-Schedule a separate process in the `maintenance` role (for example once per minute) when request nodes run as `serverless`. On pure request nodes you can also disable execution with the `SERVERPOD_FUTURE_CALL_EXECUTION_ENABLED` environment variable set to `false`, so the maintenance process, which reads the same config file, keeps running calls; see [Future call configuration](../scheduling/configuration).
+Schedule a separate process in the `maintenance` role (for example once per minute) when request nodes run as `serverless`. On pure request nodes you can also disable execution with the `SERVERPOD_FUTURE_CALL_EXECUTION_ENABLED` environment variable set to `false`, so the maintenance process, which reads the same config file, keeps running calls. See [Future call configuration](../scheduling/configuration).
 
 ## Offload CPU work to isolates
 
@@ -54,15 +54,17 @@ There is no first-party Serverpod helper for this pattern. For sustained backgro
 
 Declare indexes in your models for columns you filter and sort on. Without an index that covers an `ORDER BY`, Postgres may sort the full result set before applying `OFFSET` / `LIMIT`. See [Indexing](../data-and-the-database/database/indexing).
 
-Prefer [cursor-based pagination](../data-and-the-database/database/pagination#cursor-based-pagination) over deep `offset` pages on large tables: filter with `where: (t) => t.id > lastId`, `orderBy` on `id`, and a `limit`.
+Prefer [cursor-based pagination](../data-and-the-database/database/pagination#cursor-based-pagination) over deep `offset` pages on large tables. Filter with `where: (t) => t.id > lastId`, sort with `orderBy` on `id`, and set a `limit`.
 
 At high scale, treat wide `OR` / `inSet` filters carefully, especially expressions like `(A OR B) AND (C OR D)`. Those shapes can explode into many indexed paths. Prefer a denormalized flag, a `UNION` of simpler indexed queries, or a narrower filter design when those queries dominate load.
 
 ## Size the connection pool
 
-Each Serverpod process opens its own pool. The default `database.maxConnectionCount` is `10` (override with `SERVERPOD_DATABASE_MAX_CONNECTION_COUNT`). Across a fleet:
+Each Serverpod process opens its own pool. The default `database.maxConnectionCount` is `10` (override with `SERVERPOD_DATABASE_MAX_CONNECTION_COUNT`). Across a fleet, the pools of all nodes must fit within the Postgres connection limit:
 
-`(number of nodes × maxConnectionCount) + headroom ≤ Postgres max_connections`
+```text
+(number of nodes × maxConnectionCount) + headroom ≤ Postgres max_connections
+```
 
 Leave headroom for Insights, maintenance jobs, migrations, and admin tools. Unlimited pools (a negative value, or omitting the key) are easy to misconfigure under auto-scaling. See [Database connection](../data-and-the-database/database/connection#configure-connection-pool-size).
 
@@ -79,9 +81,9 @@ Treat third-party Postgres tuning examples as illustrative for your workload and
 
 ## Prefer JWT for auth at scale
 
-Modern projects use the [JWT token manager](../authentication/token-managers/jwt-token-manager). Access-token verification is local and does not query the database on every request. Refresh still hits the database; that path is far less frequent than ordinary API calls.
+Modern projects use the [JWT token manager](../authentication/token-managers/jwt-token-manager). Access-token verification is local and does not query the database on every request. Refresh still hits the database, but refreshes are far less frequent than ordinary API calls.
 
-[Server-side sessions](../authentication/token-managers/managing-tokens) are the opposite tradeoff: a database lookup on validation, with immediate revocation. Prefer JWT when request volume is the constraint. Legacy auth key handlers that load a row per request do not belong on a high-QPS fleet.
+[Server-side sessions](../authentication/token-managers/managing-tokens) make the opposite tradeoff. They query the database on every validation, and in return they can be revoked immediately. Prefer JWT when request volume is the constraint. Legacy auth key handlers that load a row per request do not belong on a high-QPS fleet.
 
 ## Share state across instances with Redis
 
@@ -95,9 +97,9 @@ Cross-instance [server events](../endpoints-and-apis/server-events) need Redis a
 
 [Streaming endpoints](../endpoints-and-apis/streaming) keep a WebSocket session open for the life of the stream. That is the right model for chat, multiplayer, and live dashboards. At very high concurrent clients per node, long-lived connections consume file descriptors and complicate load balancing and autoscaling.
 
-When fan-out volume is the problem, prefer short HTTPS RPCs for client-to-server work and an external push service (FCM, APNs, or similar) for server-to-client wakeups. Firebase in Serverpod is an auth identity provider, not a push delivery product; wire push as an integration outside the framework.
+When fan-out volume is the problem, prefer short HTTPS RPCs for client-to-server work and an external push service (FCM, APNs, or similar) for server-to-client wakeups. Firebase in Serverpod is an auth identity provider, not a push delivery product, so wire push as an integration outside the framework.
 
-Keep `websocketPingInterval` (default 30 seconds) in mind under high connection counts: each open socket pays keepalive cost.
+Keep `websocketPingInterval` (default 30 seconds) in mind under high connection counts, because each open socket pays keepalive cost.
 
 ## Configuration cheat sheet
 
@@ -110,14 +112,14 @@ Keep `websocketPingInterval` (default 30 seconds) in mind under high connection 
 | `websocketPingInterval` | `30` (seconds) | Keepalive cost under many open streams. |
 | `futureCall.concurrencyLimit` | `1` | Caps background CPU and database load. |
 | `sessionLogs.persistentEnabled` | on when a database is configured | Extra database writes per request when on. |
-| `healthCheckInterval` | 1 minute | Metrics write load; aggressive liveness elsewhere can cascade restarts. |
+| `healthCheckInterval` | 1 minute | Metrics write load. Aggressive liveness elsewhere can cascade restarts. |
 
-Full keys and environment variables: [Configuration reference](../lookups/configuration-reference).
+For every key and its environment variable, see the [Configuration reference](../lookups/configuration-reference).
 
 ## Limits
 
-- No first-class read-replica routing or `dbro` API; use a proxy or a database interceptor.
-- No Serverpod-owned production Postgres tuning profile; follow your cloud database guide.
+- No first-class read-replica routing or `dbro` API. Use a proxy or a database interceptor instead.
+- No Serverpod-owned production Postgres tuning profile. Follow your cloud database guide instead.
 - Isolate offloading is a Dart convention in your code, not a framework API.
 - Terraform and sample AWS layouts in community examples are starting points, not production scale blueprints.
 
