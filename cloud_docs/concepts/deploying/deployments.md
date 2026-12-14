@@ -29,9 +29,9 @@ The command also takes these flags:
 
 The CLI packages your project, uploads it, and waits for the new version to go live. Once the deployment is live, your project is reachable at its default URLs:
 
-- Web: `https://<project-id>.serverpod.space/`
-- API: `https://<project-id>.api.serverpod.space/`
-- Insights: `https://<project-id>.insights.serverpod.space/`
+- **Web:** `https://<project-id>.serverpod.space/`
+- **API:** `https://<project-id>.api.serverpod.space/`
+- **Insights:** `https://<project-id>.insights.serverpod.space/`
 
 To use your own URL instead, see [Custom domains](/cloud/concepts/custom-domains).
 
