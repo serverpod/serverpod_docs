@@ -232,7 +232,7 @@ Place each operand within parentheses, as in the examples above. Dart's operator
 
 ## Vector distance operators
 
-All vector field types support specialized distance operations for similarity search. Available vector distance operations:
+All vector field types support specialized distance operations for similarity search, listed below by field type.
 
 **Vector, HalfVector, and SparseVector fields:**
 
