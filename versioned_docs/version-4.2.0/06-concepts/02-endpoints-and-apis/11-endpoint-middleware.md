@@ -24,7 +24,7 @@ void run(List<String> args) async {
 }
 ```
 
-Middleware runs on every API-server request in the order it is added: not only endpoint method calls, but also the health check, WebSocket upgrades for [streaming](./streaming), and file-storage requests. Keep each middleware focused and efficient, and return early for paths it does not care about.
+Middleware runs on every API-server request in the order it is added. This covers endpoint method calls, the health check, WebSocket upgrades for [streaming](./streaming), and file-storage requests. Keep each middleware focused and efficient, and return early for paths it does not care about.
 
 ## Create custom middleware
 

@@ -4,7 +4,7 @@ description: Streaming methods in Serverpod are endpoint methods that return or 
 
 # Streaming
 
-Some features need the server to push data to the app the moment it changes: chat, multiplayer games, live dashboards. Streaming methods cover this: an endpoint method that returns or receives a Dart `Stream`, transmitted over a shared WebSocket connection that Serverpod manages for you.
+Some features, such as chat, multiplayer games, and live dashboards, need the server to push data to the app the moment it changes. Streaming methods cover these cases. A streaming method is an endpoint method that returns or receives a Dart `Stream`, transmitted over a shared WebSocket connection that Serverpod manages for you.
 
 For a real-world example, check out [Pixorama](https://pixorama.live). It's a multi-user drawing experience that showcases Serverpod's real-time capabilities. Its complete source code is available.
 
@@ -82,7 +82,7 @@ A streaming call can fail in three ways:
 - When the server refuses to open the stream, the call fails with one of the [`ServerpodClientHttpException` subclasses](./error-handling-and-exceptions#handle-errors-in-your-app) that a regular call uses. For example, a caller who is not signed in gets `ServerpodClientUnauthorized`.
 - Failures in the connection itself throw a [`MethodStreamException` subtype](#connection-level-exceptions).
 
-If an exception is thrown on a stream, the stream is closed with an exception. If the thrown exception is serializable, it is serialized and delivered over the stream before the stream closes, in both directions: stream parameters can pass exceptions to the server, and return streams can pass exceptions to the client.
+If an exception is thrown on a stream, the stream is closed with an exception. If the thrown exception is serializable, it is serialized and delivered over the stream before the stream closes, in both directions. Stream parameters can pass exceptions to the server, and return streams can pass exceptions to the client.
 
 Define the exception in a model file, like any [serializable exception](./error-handling-and-exceptions):
 
@@ -151,9 +151,9 @@ When the failure is in the connection rather than your code, the client throws a
 
 Catch `MethodStreamException` to handle them as one group, or match specific subtypes when the reaction differs.
 
-## Example: live updates for a filtered query
+## Live updates for a filtered query
 
-A common real-time need is to push updates for one record or filter, for example the messages in a single chat room. Combine a streaming method with [server events](./server-events): the streaming method subscribes the client to a channel scoped to that filter, and whatever changes the data posts to the same channel.
+A common real-time need is to push updates for one record or filter, for example the messages in a single chat room. Combine a streaming method with [server events](./server-events). The streaming method subscribes the client to a channel scoped to that filter, and whatever changes the data posts to the same channel.
 
 ```dart
 class ChatEndpoint extends Endpoint {
@@ -182,4 +182,4 @@ messages.listen((message) {
 await client.chat.postToRoom(roomId, 'Hello, room!');
 ```
 
-Because the channel name includes the `roomId`, each client receives updates only for the room it is watching. The same pattern works for any filter: scope the channel by the id or query you care about, and post to it whenever the data changes. To fan the updates out across multiple server instances, enable Redis (see [Message scope](./server-events#message-scope)).
+Because the channel name includes the `roomId`, each client receives updates only for the room it is watching. The same pattern works for any filter. Scope the channel by the id or query you care about, and post to it whenever the data changes. To fan the updates out across multiple server instances, enable Redis (see [Message scope](./server-events#message-scope)).
