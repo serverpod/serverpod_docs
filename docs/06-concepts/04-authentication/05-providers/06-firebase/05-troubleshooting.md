@@ -32,7 +32,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 - [ ] Install **`firebase_core`**, **`firebase_auth`**, and **`serverpod_auth_idp_flutter_firebase`** in your Flutter project.
 - [ ] Run **`flutterfire configure`** so `firebase_options.dart` is generated.
-- [ ] Verify the platform config files are in place: `GoogleService-Info.plist` (iOS, in the Runner target) and `google-services.json` (Android, in `android/app/`).
+- [ ] Verify that `GoogleService-Info.plist` (iOS, in the Runner target) and `google-services.json` (Android, in `android/app/`) are in place.
 - [ ] Import `firebase_options.dart` and call **`Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)`** before creating the Serverpod client.
 - [ ] Call **`client.auth.initializeFirebaseSignIn()`** after `client.auth.initialize()` inside `initializeClient()` in your Flutter app's `lib/client.dart`.
 - [ ] Call **`controller.login(user)`** after Firebase authentication completes.
@@ -153,8 +153,8 @@ client.auth.initializeFirebaseSignIn();
 **Resolution:**
 
 1. [Install the Firebase CLI](https://firebase.google.com/docs/cli#install_the_firebase_cli).
-2. Log in: `firebase login`
-3. Install FlutterFire CLI: `dart pub global activate flutterfire_cli`
+2. Log in with `firebase login`.
+3. Install the FlutterFire CLI with `dart pub global activate flutterfire_cli`.
 4. Run `flutterfire configure` and select the correct project when prompted.
 
 See the [FlutterFire CLI documentation](https://firebase.flutter.dev/docs/cli/) for more details.
@@ -192,9 +192,9 @@ Use a valid reverse-DNS identifier for your app. If you have already created the
 **Resolution:**
 
 1. Re-run `flutterfire configure` and ensure you select all platforms you want to support.
-2. For **iOS**: Verify that `GoogleService-Info.plist` is included in the Xcode project's Runner target.
-3. For **Android**: Verify that `google-services.json` is in `android/app/`.
-4. For **Web**: Verify that the Firebase config is loaded in `web/index.html` or via `firebase_options.dart`.
+2. For **iOS**, verify that `GoogleService-Info.plist` is included in the Xcode project's Runner target.
+3. For **Android**, verify that `google-services.json` is in `android/app/`.
+4. For **Web**, verify that the Firebase config is loaded in `web/index.html` or via `firebase_options.dart`.
 
 ## `Firebase.initializeApp()` throws `channel-error` on web in production
 
@@ -212,5 +212,5 @@ flutter build web
 For Serverpod Cloud projects, add `flutter clean` ahead of `flutter build web` in your `flutter_build` script (or whatever `scripts.pre_deploy` runs).
 
 :::tip
-To make minified stack traces readable while you debug an issue like this, build **locally** with `flutter build web --source-maps` and load that build (or the resulting `.map` file) in your browser's dev tools. Do **not** deploy the `.map` file to a public-facing host: it contains your full Dart source. If you need readable production stack traces continuously, upload source maps to an error-monitoring service (Sentry, Datadog) rather than serving them next to `main.dart.js`.
+To make minified stack traces readable while you debug an issue like this, build **locally** with `flutter build web --source-maps` and load that build (or the resulting `.map` file) in your browser's dev tools. Do **not** deploy the `.map` file to a public-facing host, because it contains your full Dart source. If you need readable production stack traces continuously, upload source maps to an error-monitoring service (Sentry, Datadog) rather than serving them next to `main.dart.js`.
 :::

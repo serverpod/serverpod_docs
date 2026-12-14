@@ -9,7 +9,7 @@ When using the Firebase identity provider, you build your authentication UI on t
 
 ## Anatomy of the gate widget
 
-The [setup guide](./setup#present-the-authentication-ui) shows a `SignInScreen` widget that wraps your app and only renders the `child` once the user is authenticated. Three pieces drive that flow:
+The [setup guide](./setup#present-the-authentication-ui) shows a `SignInScreen` widget that wraps your app and only renders the `child` once the user is authenticated. Three pieces drive that flow.
 
 ### FirebaseAuthController
 
@@ -163,7 +163,7 @@ Refer to the [firebase_auth documentation](https://pub.dev/packages/firebase_aut
 
 ### Listening to Firebase auth state changes
 
-For apps that need to react to Firebase auth state changes automatically (e.g., the user signs in on another device, or the session is restored after an app restart), subscribe to [`FirebaseAuth.instance.authStateChanges()`](https://pub.dev/documentation/firebase_auth/latest/firebase_auth/FirebaseAuth/authStateChanges.html). The stream emits the current `User` whenever Firebase's auth state changes; pass that user to `controller.login()` to sync with Serverpod.
+For apps that need to react to Firebase auth state changes automatically (e.g., the user signs in on another device, or the session is restored after an app restart), subscribe to [`FirebaseAuth.instance.authStateChanges()`](https://pub.dev/documentation/firebase_auth/latest/firebase_auth/FirebaseAuth/authStateChanges.html). The stream emits the current `User` whenever Firebase's auth state changes. Pass that user to `controller.login()` to sync with Serverpod.
 
 ```dart
 firebase_auth.FirebaseAuth.instance.authStateChanges().listen((user) async {

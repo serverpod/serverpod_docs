@@ -15,7 +15,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 - [ ] Created an app registration in [Microsoft Entra ID](https://portal.azure.com/).
 - [ ] Chose **Supported account types** that cover everyone who should sign in, and that match your `tenant` setting.
-- [ ] Registered every redirect URI you actually use under **Authentication**, each under the right platform: **Web** for `https://your-domain.com/auth.html`, **iOS / macOS** with your bundle ID, and **Android** with your package name and signature hash.
+- [ ] Registered every redirect URI you actually use under **Authentication**, each under the right platform (**Web** for `https://your-domain.com/auth.html`, **iOS / macOS** with your bundle ID, and **Android** with your package name and signature hash).
 - [ ] Created a client secret and copied its **Value** (not the Secret ID). Microsoft only shows it once.
 
 #### Server
@@ -40,7 +40,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 **Cause:** The `redirectUri` your Flutter app sent to Microsoft does not exactly match any redirect URI registered on your app registration, or the URI is registered under the wrong platform.
 
-**Resolution:** Open your app registration's **Authentication** page and verify the registered redirect URIs match your app's `redirectUri` exactly. The match is strict: scheme, host, port, path, casing, and trailing slashes all count.
+**Resolution:** Open your app registration's **Authentication** page and verify the registered redirect URIs match your app's `redirectUri` exactly. The match is strict, so scheme, host, port, path, casing, and trailing slashes all count.
 
 Common mistakes:
 

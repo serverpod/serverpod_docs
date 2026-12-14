@@ -11,7 +11,7 @@ This page covers additional configuration options for the Firebase identity prov
 
 The [setup guide](./setup) uses `FirebaseIdpConfigFromPasswords`, which loads the service account key from `passwords.yaml` for you. When you need to load credentials from a different source (a file path, a secrets manager, or just a project ID), use `FirebaseIdpConfig` directly and pass a `FirebaseServiceAccountCredentials` instance.
 
-The `FirebaseServiceAccountCredentials` class provides four constructors. These are the only supported ways to construct it:
+The `FirebaseServiceAccountCredentials` class provides four constructors. These are the only supported ways to construct it.
 
 **From a JSON string** (use this when reading the JSON from a secrets manager or environment variable):
 

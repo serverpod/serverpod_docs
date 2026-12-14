@@ -35,7 +35,7 @@ All platforms require a Web application OAuth client (used by the server). iOS a
 
    ![Project configuration wizard](/img/authentication/providers/google/4b-project-configuration.png)
 
-3. **Branding**: After completing the wizard, navigate to the [Branding](https://console.cloud.google.com/auth/branding) page from the sidebar. Fill in the remaining fields: app logo, app homepage link, privacy policy link, terms of service link, developer contact email, and **authorized domains**. These details appear on the OAuth consent screen shown to users during sign-in.
+3. **Branding**: After completing the wizard, navigate to the [Branding](https://console.cloud.google.com/auth/branding) page from the sidebar. Fill in the app logo, app homepage link, privacy policy link, terms of service link, developer contact email, and **authorized domains**. These details appear on the OAuth consent screen shown to users during sign-in.
 
    Add the **root domain** you will deploy under to **Authorized domains**. Google stores only the top private domain, so a single root entry covers every subdomain you deploy under it.
 
@@ -43,7 +43,7 @@ All platforms require a Web application OAuth client (used by the server). iOS a
 
    ![Branding configuration](/img/authentication/providers/google/10-branding.png)
 
-4. **Data access**: Navigate to the [Data Access](https://console.cloud.google.com/auth/scopes) page and add the required scopes: `.../auth/userinfo.email` and `.../auth/userinfo.profile`.
+4. **Data access**: Navigate to the [Data Access](https://console.cloud.google.com/auth/scopes) page and add the required scopes `.../auth/userinfo.email` and `.../auth/userinfo.profile`.
 
    ![Scopes configuration](/img/authentication/providers/google/1-scopes.png)
 
@@ -148,7 +148,7 @@ Start the server from your server project directory (for example, `my_project_se
 serverpod start
 ```
 
-Then create and apply the migration for the provider's tables: in the `serverpod start` terminal, press **M** to create and apply the migration.
+Then press **M** in the `serverpod start` terminal to create and apply the migration for the provider's tables.
 
 :::warning
 Skipping the migration will cause the server to crash at runtime when the Google provider tries to read or write user data. More detailed instructions can be found in the general [identity providers setup section](../../setup#identity-providers-configuration).
@@ -230,11 +230,11 @@ Without the URL scheme, the OAuth callback never returns to your app and sign-in
 5. On Android, the sign-in SDK also needs to know your server's client ID. Pass the [Web application OAuth client](#create-the-server-oauth-client-web-application)'s ID as `serverClientId` when you initialize the client (covered in [Initialize the Google sign-in service](#initialize-the-google-sign-in-service) below). You can also pass it at build time with `--dart-define`. See [Configuring client IDs on the app](./customizations#configuring-client-ids-on-the-app).
 
 :::note
-If your app uses Firebase (the `com.google.gms.google-services` Gradle plugin), you can skip step 5: the plugin supplies the server client ID from `google-services.json`. Re-download that file after creating the Web application client so it includes the web client entry.
+If your app uses Firebase (the `com.google.gms.google-services` Gradle plugin), you can skip step 5, because the plugin supplies the server client ID from `google-services.json`. Re-download that file after creating the Web application client so it includes the web client entry.
 :::
 
 :::warning
-When testing against a local server, the Android emulator cannot reach `localhost`: sign-in completes, but the endpoint call fails with a connection error. See [troubleshooting](./troubleshooting#endpoint-calls-fail-on-android-with-connection-refused) for pointing the app at your machine.
+When testing against a local server, the Android emulator cannot reach `localhost`. Sign-in completes, but the endpoint call fails with a connection error. See [troubleshooting](./troubleshooting#endpoint-calls-fail-on-android-with-connection-refused) for pointing the app at your machine.
 :::
 
 ### Web
@@ -412,7 +412,7 @@ The running app does not include your `initializeGoogleSignIn` call until you re
 - **Web:** Serverpod serves the built app, so run the `flutter build web` command from [Web](#web) again, then hard-reload the browser. Until then, the Google button stays hidden.
 - **Android and iOS:** hot reload does not re-run `initializeClient()`, so hot restart the app by pressing **R** in the `serverpod start` terminal, or rerun `flutter run`. Before you restart, Android sign-in fails with [serverClientId must be provided](./troubleshooting#sign-in-fails-on-android-with-serverclientid-must-be-provided).
 
-The `SignInWidget` renders the standard Google sign-in button:
+The `SignInWidget` renders the standard Google sign-in button.
 
 ![Google sign-in button](/img/authentication/providers/google/3-button.png)
 
@@ -424,13 +424,13 @@ If you run into issues, see the [troubleshooting guide](./troubleshooting).
 
 ## Publishing to production
 
-Before going live, complete the following steps:
+Before going live, complete the following steps.
 
 ### 1. Verify your authorized domain
 
 Google's **Authorized domains** field on the [Branding](https://console.cloud.google.com/auth/branding) page accepts only the **top private domain** (the root). Once the root is verified, every subdomain under it is automatically authorized, and you do not need to add each project subdomain separately.
 
-If you deploy on Serverpod Cloud under a `*.serverpod.space` subdomain, `serverpod.space` is already verified by Serverpod. Add `serverpod.space` to **Authorized domains** in the Google Auth Platform; no DNS verification is required on your end.
+If you deploy on Serverpod Cloud under a `*.serverpod.space` subdomain, `serverpod.space` is already verified by Serverpod. Add `serverpod.space` to **Authorized domains** in the Google Auth Platform. No DNS verification is required on your end.
 
 For a custom domain, verify ownership of your root domain (for example, `example.com`) at [Google Search Console](https://search.google.com/search-console) by adding the DNS TXT record Google provides. After verification completes, add the root to **Authorized domains** in the Google Auth Platform.
 
@@ -453,7 +453,7 @@ Production runs out of the `production:` section of `passwords.yaml`, which is s
 
 The production `googleClientSecret` reuses the same web client ID and secret from setup, but lists your production redirect URI rather than the development one. If you use a different OAuth client for production, [create another web client](#create-the-server-oauth-client-web-application) first and use its values below.
 
-Pick the path that matches your deployment:
+Pick the path that matches your deployment.
 
 #### Self-hosted
 
@@ -488,7 +488,7 @@ Run this from your linked server project directory, or pass `--project <project-
 
 The Android OAuth client you created during setup uses your debug SHA-1 fingerprint. Release builds are signed with a different key, so you need to add the release SHA-1 as well.
 
-If you use Google Play App Signing (the default for new apps), get the SHA-1 from the Play Console: **Setup** > **App integrity** > **App signing key certificate**. Make sure to use the **app signing key** SHA-1, not the upload key SHA-1.
+If you use Google Play App Signing (the default for new apps), get the SHA-1 from the Play Console under **Setup** > **App integrity** > **App signing key certificate**. Make sure to use the **app signing key** SHA-1, not the upload key SHA-1.
 
 If you manage your own release keystore, get the SHA-1 from it directly:
 

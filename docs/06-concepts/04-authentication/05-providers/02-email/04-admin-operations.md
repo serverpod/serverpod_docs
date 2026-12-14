@@ -24,7 +24,7 @@ final admin = emailIdp.admin;
 
 ## Account management
 
-The admin API provides methods for managing email accounts:
+The admin API provides methods for managing email accounts.
 
 ### Finding accounts
 

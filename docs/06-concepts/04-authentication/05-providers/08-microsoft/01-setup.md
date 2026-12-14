@@ -77,7 +77,7 @@ You need to configure redirect URIs for each platform you want to support.
 #### Web
 
 1. Select **Web** as the platform.
-2. Add your redirect URI, typically in the format: `https://yourdomain.com/auth.html`
+2. Add your redirect URI, such as `https://yourdomain.com/auth.html`.
 
    ![Web Redirect URI](/img/authentication/providers/microsoft/7-web-redirect-uri.png)
 

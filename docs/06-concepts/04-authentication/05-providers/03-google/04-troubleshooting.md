@@ -46,7 +46,7 @@ Go through this before investigating a specific error. Most problems come from a
 **Resolution:** In the Google Auth Platform, navigate to **Clients**, select your Web application client, and verify that the URIs under **Authorized JavaScript origins** and **Authorized redirect URIs** match what your app actually uses:
 
 - **Authorized JavaScript origins** must contain your Flutter web app's origin (for example, `http://localhost:49660` locally, or `https://my-awesome-project.serverpod.space` in production).
-- **Authorized redirect URIs** must contain the full callback URL: the route URL from [Web setup](./setup#web) (for example, `https://my-awesome-project.serverpod.space/auth/callback`), or the full `auth.html` URL if you use the [separately-hosted Flutter web](./customizations#separately-hosted-flutter-web) fallback (for example, `http://localhost:49660/auth.html` locally).
+- **Authorized redirect URIs** must contain the full callback URL. That is the route URL from [Web setup](./setup#web) (for example, `https://my-awesome-project.serverpod.space/auth/callback`), or the full `auth.html` URL if you use the [separately-hosted Flutter web](./customizations#separately-hosted-flutter-web) fallback (for example, `http://localhost:49660/auth.html` locally).
 
 The same callback URL must also appear in `client.auth.initializeGoogleSignIn(..., redirectUri: ...)` in your Flutter app.
 
@@ -156,7 +156,7 @@ Every line of the JSON must be indented by at least one level more than `googleC
 
 **Problem:** Sign-in fails on Android with `GoogleSignInException(code GoogleSignInExceptionCode.clientConfigurationError, serverClientId must be provided on Android, null)`.
 
-**Cause:** On Android, the `google_sign_in` SDK requires the server (Web application) client ID, and nothing supplies it. A plain Flutter project does not read `google-services.json`: that file is consumed by the `com.google.gms.google-services` Gradle plugin, which only Firebase-based projects apply.
+**Cause:** On Android, the `google_sign_in` SDK requires the server (Web application) client ID, and nothing supplies it. A plain Flutter project does not read `google-services.json`. That file is consumed by the `com.google.gms.google-services` Gradle plugin, which only Firebase-based projects apply.
 
 **Resolution:** Pass the Web application client ID when initializing, as shown in [Initialize the Google sign-in service](./setup#initialize-the-google-sign-in-service):
 

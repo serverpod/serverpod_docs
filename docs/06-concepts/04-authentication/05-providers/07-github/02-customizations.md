@@ -189,7 +189,7 @@ This approach is useful when you need different `redirectUri` values per platfor
 Alternatively, pass them at build time using `--dart-define`. The GitHub sign-in provider supports the following environment variables:
 
 - `GITHUB_CLIENT_ID`: Your GitHub OAuth client ID.
-- `GITHUB_REDIRECT_URI`: The callback URI. Use the value matching the platform you build for: a reverse-DNS scheme for mobile, `https://your-domain.com/auth/callback` for Serverpod-hosted Flutter web, or the full `auth.html` URL for separately-hosted Flutter web.
+- `GITHUB_REDIRECT_URI`: The OAuth callback URI for your target platform. Use a reverse-DNS URI scheme for mobile apps, `https://your-domain.com/auth/callback` for Flutter web hosted on Serverpod, or the full `auth.html` URL for separately hosted Flutter web apps.
 
 If `clientId` and `redirectUri` are not supplied when initializing the service, the provider automatically falls back to these environment variables.
 
@@ -219,11 +219,11 @@ You can also set these environment variables in your IDE's run configuration or 
 
 ### Separately-hosted Flutter web
 
-Use this flow when your Flutter web app and Serverpod are on different origins. Common cases: `flutter run -d chrome` locally with Serverpod on a separate port, or a CDN-hosted Flutter build with a separate API server.
+Use this flow when your Flutter web app and Serverpod are on different origins. Common cases are `flutter run -d chrome` locally with Serverpod on a separate port, and a CDN-hosted Flutter build with a separate API server.
 
 1. Place a static `auth.html` file in your Flutter project's `web/` folder. A single copy is shared across every identity provider that uses an OAuth2 redirect, so create it once. Follow [Web callback page (`auth.html`)](../../setup#web-callback-page-authhtml) in the authentication setup guide.
 
-2. Run Flutter on a fixed port. The examples use `49660`, but any free port works; keep it consistent everywhere:
+2. Run Flutter on a fixed port. The examples use `49660`, but any free port works. Keep it the same everywhere:
 
    ```bash
    flutter run -d chrome --web-port=49660
