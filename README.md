@@ -69,7 +69,7 @@ When you cut a new minor, such as 4.3.0:
 
 When you cut a new major, such as 5.0.0:
 
-1. Cut the version. The last 4.x minor stays as the 4.x version and moves from the site root to its own path, such as `/4.3.0`.
+1. Cut the version with `make version VERSION=5.0.0`. The last 4.x minor stays as the 4.x version and moves from the site root to its own path, such as `/4.3.0`.
 2. Run `npm run build`, then `node util/redirect_removed_versions.js`. The script points the redirects of removed 4.x versions at the kept 4.x version instead of the site root.
 3. Run `npm run build` again, then `node util/verify_markdown_export.js`.
 
@@ -89,7 +89,7 @@ $ make version VERSION=X.X.X
 
 ### Add redirects
 
-To maintain link integrity when relocating or renaming documentation pages, it's recommended to implement redirects. This is facilitated by the `@docusaurus/plugin-client-redirects` plugin. Redirects can be configured in the `docusaurus.config.js` file, within the `redirects` section of the plugin configuration.
+To maintain link integrity when relocating or renaming documentation pages, it's recommended to implement redirects. This is facilitated by the `@docusaurus/plugin-client-redirects` plugin. Redirects are configured in `redirects.js`.
 
 ### Deploy
 
