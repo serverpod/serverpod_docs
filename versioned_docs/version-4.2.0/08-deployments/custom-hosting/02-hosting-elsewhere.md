@@ -12,7 +12,7 @@ Serverpod needs a database with the correct tables added, unless the project was
 
 ## Configuration files
 
-Serverpod has three main configuration files, one for each mode the server can run in: `development`, `staging`, and `production`. The files are located in the `config/` directory.
+Serverpod has three main configuration files, one for each mode the server can run in (`development`, `staging`, and `production`). The files are located in the `config/` directory.
 
 Two options control how the server starts:
 
