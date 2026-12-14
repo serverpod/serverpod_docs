@@ -15,7 +15,7 @@ An open-source full-stack framework for Flutter, built from the ground up for ag
 
 No REST contracts to maintain, no language switching, and no boilerplate code.
 
-<div className="intro-cta">
+<div className="landing-buttons">
 
 [Quickstart](./04-get-started/02-quickstart.md)
 [How Serverpod works](./04-get-started/03-how-it-works.md)
@@ -51,7 +51,7 @@ Endpoint methods on the server become typed methods in your app. Serverpod handl
 
 </div>
 
-<div className="intro-note">
+<div className="landing-note landing-note-compact landing-icon-layers">
 
 **Want to learn Serverpod step by step?**
 
@@ -67,8 +67,8 @@ Endpoint methods on the server become typed methods in your app. Serverpod handl
 
 ## Explore by feature
 
-<div className="intro-cards">
-<div className="intro-card intro-icon-plug">
+<div className="landing-cards">
+<div className="landing-card landing-icon-plug">
 
 ### Endpoints and APIs
 
@@ -79,7 +79,7 @@ Write server methods and call them from Flutter.
 - [Upload files](./06-concepts/02-endpoints-and-apis/07-file-uploads.md)
 
 </div>
-<div className="intro-card intro-icon-database">
+<div className="landing-card landing-icon-database">
 
 ### Data and the database
 
@@ -90,7 +90,7 @@ Define models in YAML and query with a type-safe ORM.
 - [Add offline sync](./06-concepts/03-data-and-the-database/02-database/17-offline-sync/index.md)
 
 </div>
-<div className="intro-card intro-icon-lock">
+<div className="landing-card landing-icon-lock">
 
 ### Authentication
 
@@ -101,7 +101,7 @@ Sign in with email, Google, Apple, GitHub, and more.
 - [Customize the sign-in screen](./06-concepts/04-authentication/07-ui-components.md)
 
 </div>
-<div className="intro-card intro-icon-zap">
+<div className="landing-card landing-icon-zap">
 
 ### Real-time and scheduling
 
@@ -112,7 +112,7 @@ Stream data live and schedule tasks to run later.
 - [Run recurring tasks](./06-concepts/06-scheduling/03-recurring-tasks.md)
 
 </div>
-<div className="intro-card intro-icon-globe">
+<div className="landing-card landing-icon-globe">
 
 ### Web server
 
@@ -123,7 +123,7 @@ Serve REST APIs, webhooks, static files, and HTML.
 - [Serve a Flutter web app](./06-concepts/05-web-server/08-flutter-web.md)
 
 </div>
-<div className="intro-card intro-icon-flask-conical">
+<div className="landing-card landing-icon-flask-conical">
 
 ### Testing
 
@@ -134,7 +134,7 @@ Test endpoints with Serverpod's built-in test tools.
 - [Testing best practices](./06-concepts/08-testing/05-best-practices.md)
 
 </div>
-<div className="intro-card intro-icon-wrench">
+<div className="landing-card landing-icon-wrench">
 
 ### Development tools
 
@@ -145,7 +145,7 @@ Hot reload your server and app, and inspect your server in Serverpod Insights.
 - [Set up the language server](./10-tools/02-lsp.md)
 
 </div>
-<div className="intro-card intro-icon-cloud-upload">
+<div className="landing-card landing-icon-cloud-upload">
 
 ### Deploy and operate
 
@@ -156,7 +156,7 @@ Deploy to Serverpod Cloud, or host it yourself.
 - [Run in production](./06-concepts/07-operations/01-overview.md)
 
 </div>
-<div className="intro-card intro-icon-circle-arrow-up">
+<div className="landing-card landing-icon-circle-arrow-up">
 
 ### Upgrading
 
@@ -164,7 +164,7 @@ Move your project to the latest Serverpod version.
 
 - [Upgrade to Serverpod 4](./11-upgrading/01-upgrade-to-four.md)
 - [Serverpod 4 breaking changes](./11-upgrading/02-breaking-changes-in-four.md)
-- [See the changelog<span className="intro-screen-reader-only"> (opens in new tab)</span>](https://pub.dev/packages/serverpod/changelog)
+- [See the changelog<span className="landing-screen-reader-only"> (opens in new tab)</span>](https://pub.dev/packages/serverpod/changelog)
 
 </div>
 </div>

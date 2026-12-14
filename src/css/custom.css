@@ -387,41 +387,429 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 /*------------------------------------------------------------------------------
- * Serverpod Framework introduction page — a title and start buttons beside a
- * code example, a note for new readers, a video, then a grid of feature
- * cards. Colors and type follow the Serverpod brand guidelines at docs scale.
- * Text colors come from the theme. The --intro-* tokens are scoped to this
- * page.
+ * Landing pages — parts shared by the Serverpod Framework and Serverpod Cloud
+ * introduction pages. landing-buttons, landing-note, and landing-cards work
+ * on any docs page. Page colors and headings apply to the pages in the
+ * :has() lists below.
+ *----------------------------------------------------------------------------*/
+
+:root {
+  --landing-action: #1973d6;
+  --landing-action-hover: #1561b4;
+  --landing-display-font: 'Inter', var(--ifm-font-family-base);
+
+  /* Code blocks on landing pages are dark in both themes. */
+  --landing-code-bg: #1e1e1e;
+  --landing-code-line: #444444;
+  --landing-code-ink: #d6d6dd;
+}
+
+.markdown:has(> .intro-code, > .cloud-intro-hero) {
+  --ifm-link-color: var(--landing-action);
+  --ifm-link-hover-color: var(--landing-action-hover);
+  --ifm-link-hover-decoration: none;
+  --ifm-heading-color: var(--docs-ink);
+}
+
+/* The theme's lighter blue keeps AA contrast on the dark background. */
+[data-theme='dark'] .markdown:has(> .intro-code, > .cloud-intro-hero) {
+  --ifm-link-color: var(--ifm-color-primary);
+  --ifm-link-hover-color: var(--ifm-color-primary-light);
+}
+
+.markdown:has(> .intro-code, > .cloud-intro-hero) > header h1 {
+  font-family: var(--landing-display-font);
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+.markdown:has(> .intro-code, > .cloud-intro-hero) > h2 {
+  font-family: var(--landing-display-font);
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 4rem 0 1.75rem;
+}
+
+/* The first link is the main button. Links after it are secondary. */
+.landing-buttons {
+  margin-top: 2rem;
+}
+
+.landing-buttons p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+}
+
+/* The transparent border keeps both buttons the same size. */
+.landing-buttons a {
+  background: var(--landing-action);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0.875rem 2rem;
+}
+
+.landing-buttons a:hover {
+  background: var(--landing-action-hover);
+}
+
+.landing-buttons a + a {
+  background: var(--ifm-background-surface-color);
+  border-color: var(--docs-line-strong);
+  color: var(--ifm-heading-color);
+}
+
+.landing-buttons a + a:hover {
+  background: var(--docs-surface-subtle);
+}
+
+/* The browser's default ring is blue and disappears on the blue button. */
+.landing-buttons a:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 2px;
+}
+
+/* An icon, one line of text, and a button. A landing-icon-* class picks the
+   icon. */
+.landing-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  background: var(--docs-surface-subtle);
+  border: 1px solid var(--docs-line);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.landing-note::before {
+  content: '';
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--ifm-link-color);
+  -webkit-mask: var(--landing-icon) center / contain no-repeat;
+  mask: var(--landing-icon) center / contain no-repeat;
+}
+
+.landing-note p {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.landing-note-compact p {
+  flex: 1 1 auto;
+}
+
+.landing-note strong {
+  color: var(--ifm-heading-color);
+}
+
+.landing-note p:last-child {
+  flex: none;
+}
+
+.landing-note a {
+  display: inline-block;
+  background: var(--landing-action);
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0.375rem 0.875rem;
+}
+
+.landing-note a:hover {
+  background: var(--landing-action-hover);
+}
+
+.landing-note a:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 2px;
+}
+
+.landing-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.landing-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--docs-line);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+/* Lucide icons drawn as masks, so they take the link color in both themes. */
+.landing-card::before {
+  content: '';
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--ifm-link-color);
+  -webkit-mask: var(--landing-icon) center / contain no-repeat;
+  mask: var(--landing-icon) center / contain no-repeat;
+}
+
+.landing-icon-activity {
+  --landing-icon: url('/img/landing/icon-activity.svg');
+}
+
+.landing-icon-archive {
+  --landing-icon: url('/img/landing/icon-archive.svg');
+}
+
+.landing-icon-arrow-right-left {
+  --landing-icon: url('/img/landing/icon-arrow-right-left.svg');
+}
+
+.landing-icon-chart-line {
+  --landing-icon: url('/img/landing/icon-chart-line.svg');
+}
+
+.landing-icon-circle-arrow-up {
+  --landing-icon: url('/img/landing/icon-circle-arrow-up.svg');
+}
+
+.landing-icon-cloud {
+  --landing-icon: url('/img/landing/icon-cloud.svg');
+}
+
+.landing-icon-cloud-upload {
+  --landing-icon: url('/img/landing/icon-cloud-upload.svg');
+}
+
+.landing-icon-database {
+  --landing-icon: url('/img/landing/icon-database.svg');
+}
+
+.landing-icon-flask-conical {
+  --landing-icon: url('/img/landing/icon-flask-conical.svg');
+}
+
+.landing-icon-globe {
+  --landing-icon: url('/img/landing/icon-globe.svg');
+}
+
+.landing-icon-layers {
+  --landing-icon: url('/img/landing/icon-layers.svg');
+}
+
+.landing-icon-lock {
+  --landing-icon: url('/img/landing/icon-lock.svg');
+}
+
+.landing-icon-plug {
+  --landing-icon: url('/img/landing/icon-plug.svg');
+}
+
+.landing-icon-smartphone {
+  --landing-icon: url('/img/landing/icon-smartphone.svg');
+}
+
+.landing-icon-terminal {
+  --landing-icon: url('/img/landing/icon-terminal.svg');
+}
+
+.landing-icon-wrench {
+  --landing-icon: url('/img/landing/icon-wrench.svg');
+}
+
+.landing-icon-zap {
+  --landing-icon: url('/img/landing/icon-zap.svg');
+}
+
+.landing-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1rem 0 0;
+}
+
+/* No anchor link on card titles. */
+.landing-card .hash-link {
+  display: none;
+}
+
+.landing-card p {
+  line-height: 1.5;
+  color: var(--ifm-color-content-secondary);
+  margin: 0.375rem 0 0;
+}
+
+/* An empty marker hides the bullets and, unlike list-style: none, keeps the
+   list announced as a list in Safari with VoiceOver. */
+.landing-card ul {
+  display: grid;
+  gap: 0.5rem;
+  list-style-type: '';
+  margin: auto 0 0;
+  padding: 0.75rem 0 0;
+}
+
+.landing-card li {
+  margin: 0;
+}
+
+.landing-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.landing-card a::after {
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  -webkit-mask: url('/img/landing/icon-arrow-right.svg') center / contain no-repeat;
+  mask: url('/img/landing/icon-arrow-right.svg') center / contain no-repeat;
+}
+
+/* landing-cards-linked: the link covers the card, so the card is one target. */
+.landing-cards-linked .landing-card {
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.landing-cards-linked .landing-card:hover {
+  border-color: var(--ifm-link-color);
+}
+
+.landing-cards-linked .landing-card p:last-child {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.landing-cards-linked .landing-card a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.landing-cards-linked .landing-card a:focus-visible {
+  outline: none;
+}
+
+.landing-cards-linked .landing-card a:focus-visible::before {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 2px;
+}
+
+/* Read by screen readers, not shown on screen. */
+.landing-screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1199px) {
+  .landing-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .markdown:has(> .intro-code, > .cloud-intro-hero) > header h1 {
+    font-size: 2.25rem;
+  }
+
+  .markdown:has(> .intro-code, > .cloud-intro-hero) > h2 {
+    font-size: 1.75rem;
+    margin: 3rem 0 1.25rem;
+  }
+
+  .landing-buttons a {
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* On phones the note's button goes under the text. */
+@media (max-width: 576px) {
+  .landing-note:not(.landing-note-compact) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .landing-note:not(.landing-note-compact)::before {
+    margin-top: 0.125rem;
+  }
+
+  .landing-note:not(.landing-note-compact) p:last-child {
+    grid-column: 2;
+  }
+}
+
+/* landing-note-compact: a short note stays on one row on phones. */
+@media (max-width: 480px) {
+  .landing-note-compact {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    padding: 0.75rem;
+  }
+
+  .landing-note-compact::before {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .landing-note-compact a {
+    padding: 0.375rem 0.625rem;
+    white-space: nowrap;
+  }
+}
+
+/* At 320px the row doesn't fit, so the decorative icon goes. */
+@media (max-width: 359px) {
+  .landing-note-compact::before {
+    display: none;
+  }
+}
+
+/*------------------------------------------------------------------------------
+ * Serverpod Framework introduction page — the parts that only this page has:
+ * the two-column top, the code example, and the video.
  *----------------------------------------------------------------------------*/
 
 .markdown:has(> .intro-code) {
-  --intro-action: #1973d6;
-  --intro-action-hover: #1561b4;
-  --intro-display-font: 'Inter', var(--ifm-font-family-base);
-
-  /* Code blocks are dark in both themes. */
-  --intro-code-bg: #1e1e1e;
-  --intro-code-line: #444444;
   --intro-code-label: #9ca3af;
-  --intro-code-ink: #d6d6dd;
   --intro-code-keyword: #96d0ce;
   --intro-code-type: #95c1fb;
   --intro-code-method: #e5b386;
   --intro-code-string: #d798d9;
   --intro-code-comment: #8a8a8e;
-
-  /* Links and headings on this page take the brand colors. */
-  --ifm-link-color: var(--intro-action);
-  --ifm-link-hover-color: var(--intro-action-hover);
-  --ifm-link-hover-decoration: none;
-  --ifm-heading-color: var(--docs-ink);
-}
-
-/* Links and icons follow the theme's lighter blue to keep AA contrast on the
-   dark background. The buttons keep their blue fill. */
-[data-theme='dark'] .markdown:has(> .intro-code) {
-  --ifm-link-color: var(--ifm-color-primary);
-  --ifm-link-hover-color: var(--ifm-color-primary-light);
 }
 
 @media (min-width: 997px) {
@@ -474,21 +862,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 /* min-content puts each word of the title on its own line. */
 .markdown:has(> .intro-code) > header h1 {
   width: min-content;
-  font-family: var(--intro-display-font);
-  font-size: 2.75rem;
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
   margin-bottom: 1.5rem;
-}
-
-.markdown:has(> .intro-code) > h2 {
-  font-family: var(--intro-display-font);
-  font-size: 2.25rem;
-  font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 4rem 0 1.75rem;
 }
 
 .intro-start > p {
@@ -515,51 +889,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   font-weight: 600;
 }
 
-/* Two buttons in a row. The first link is the main action, the second is
-   a white button with a border. */
-.intro-cta {
-  margin-top: 2rem;
-}
-
-.intro-cta p {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin: 0;
-}
-
-/* The transparent border keeps both buttons the same size. */
-.intro-cta a {
-  background: var(--intro-action);
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: #ffffff;
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.5;
-  padding: 0.875rem 2rem;
-}
-
-.intro-cta a:hover {
-  background: var(--intro-action-hover);
-}
-
-.intro-cta a + a {
-  background: var(--ifm-background-surface-color);
-  border-color: var(--docs-line-strong);
-  color: var(--ifm-heading-color);
-}
-
-.intro-cta a + a:hover {
-  background: var(--docs-surface-subtle);
-}
-
-/* The browser's default ring is blue and disappears on the blue button. */
-.intro-cta a:focus-visible {
-  outline: 2px solid var(--ifm-link-color);
-  outline-offset: 2px;
-}
-
 .intro-code {
   min-width: 0;
   margin-top: 2rem;
@@ -567,10 +896,10 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 /* Docusaurus sets token colors inline, so each one is overridden here. */
 .intro-code .theme-code-block {
-  --prism-background-color: var(--intro-code-bg) !important;
-  --prism-color: var(--intro-code-ink) !important;
-  background: var(--intro-code-bg);
-  border: 1px solid var(--intro-code-line);
+  --prism-background-color: var(--landing-code-bg) !important;
+  --prism-color: var(--landing-code-ink) !important;
+  background: var(--landing-code-bg);
+  border: 1px solid var(--landing-code-line);
   border-radius: 8px;
   box-shadow: none;
   margin-bottom: 0;
@@ -578,7 +907,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 .intro-code [class*='codeBlockTitle'] {
   background: transparent;
-  border-bottom: 1px solid var(--intro-code-line);
+  border-bottom: 1px solid var(--landing-code-line);
   color: var(--intro-code-label);
   font-family: var(--ifm-code-font-family);
   font-size: 0.75rem;
@@ -590,7 +919,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 .intro-code pre,
 .intro-code pre code {
   background: transparent !important;
-  color: var(--intro-code-ink) !important;
+  color: var(--landing-code-ink) !important;
 }
 
 .intro-code pre code {
@@ -601,7 +930,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 .intro-code .token {
-  color: var(--intro-code-ink) !important;
+  color: var(--landing-code-ink) !important;
   font-style: normal !important;
 }
 
@@ -649,8 +978,8 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   height: 1rem;
   flex: none;
   background: currentColor;
-  -webkit-mask: url('/img/framework-intro/icon-arrow-down.svg') center / contain no-repeat;
-  mask: url('/img/framework-intro/icon-arrow-down.svg') center / contain no-repeat;
+  -webkit-mask: url('/img/landing/icon-arrow-down.svg') center / contain no-repeat;
+  mask: url('/img/landing/icon-arrow-down.svg') center / contain no-repeat;
 }
 
 .intro-code > p:last-child {
@@ -658,63 +987,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   line-height: 1.43;
   color: var(--docs-muted);
   margin: 0.75rem 0 0;
-}
-
-/* The note under the title block: an icon, one line of text, and a button
-   to the first tutorial at the far end. */
-.intro-note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  background: var(--docs-surface-subtle);
-  border: 1px solid var(--docs-line);
-  border-radius: 12px;
-  font-size: 0.9375rem;
-  margin-top: 1.5rem;
-  padding: 0.75rem 1.25rem;
-}
-
-.intro-note::before {
-  content: '';
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  background: var(--ifm-link-color);
-  -webkit-mask: url('/img/framework-intro/icon-layers.svg') center / contain no-repeat;
-  mask: url('/img/framework-intro/icon-layers.svg') center / contain no-repeat;
-}
-
-.intro-note p {
-  flex: 1 1 auto;
-  margin: 0;
-}
-
-.intro-note strong {
-  color: var(--ifm-heading-color);
-}
-
-.intro-note p:last-child {
-  flex: none;
-}
-
-.intro-note a {
-  display: inline-block;
-  background: var(--intro-action);
-  border-radius: 6px;
-  color: #ffffff;
-  font-weight: 700;
-  line-height: 1.5;
-  padding: 0.375rem 0.875rem;
-}
-
-.intro-note a:hover {
-  background: var(--intro-action-hover);
-}
-
-.intro-note a:focus-visible {
-  outline: 2px solid var(--ifm-link-color);
-  outline-offset: 2px;
 }
 
 .intro-video {
@@ -725,194 +997,13 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   border-radius: 12px;
 }
 
-.intro-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-.intro-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--ifm-background-surface-color);
-  border: 1px solid var(--docs-line);
-  border-radius: 12px;
-  padding: 1.5rem;
-}
-
-/* Icons are Lucide line icons, drawn as masks so they take the link color
-   in both themes. The card's intro-icon-* class picks the icon. */
-.intro-card::before {
-  content: '';
-  width: 1.5rem;
-  height: 1.5rem;
-  background: var(--ifm-link-color);
-  -webkit-mask: var(--intro-icon) center / contain no-repeat;
-  mask: var(--intro-icon) center / contain no-repeat;
-}
-
-.intro-icon-plug {
-  --intro-icon: url('/img/framework-intro/icon-plug.svg');
-}
-
-.intro-icon-database {
-  --intro-icon: url('/img/framework-intro/icon-database.svg');
-}
-
-.intro-icon-lock {
-  --intro-icon: url('/img/framework-intro/icon-lock.svg');
-}
-
-.intro-icon-zap {
-  --intro-icon: url('/img/framework-intro/icon-zap.svg');
-}
-
-.intro-icon-globe {
-  --intro-icon: url('/img/framework-intro/icon-globe.svg');
-}
-
-.intro-icon-flask-conical {
-  --intro-icon: url('/img/framework-intro/icon-flask-conical.svg');
-}
-
-.intro-icon-wrench {
-  --intro-icon: url('/img/framework-intro/icon-wrench.svg');
-}
-
-.intro-icon-cloud-upload {
-  --intro-icon: url('/img/framework-intro/icon-cloud-upload.svg');
-}
-
-.intro-icon-circle-arrow-up {
-  --intro-icon: url('/img/framework-intro/icon-circle-arrow-up.svg');
-}
-
-.intro-card h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.4;
-  margin: 1rem 0 0;
-}
-
-/* Card titles don't show the anchor link that headings get on hover. */
-.intro-card .hash-link {
-  display: none;
-}
-
-.intro-card p {
-  line-height: 1.5;
-  color: var(--ifm-color-content-secondary);
-  margin: 0.375rem 0 0;
-}
-
-/* The links stay at the bottom of the card when a description is short.
-   An empty marker hides the bullets and, unlike list-style: none, keeps the
-   list announced as a list in Safari with VoiceOver. */
-.intro-card ul {
-  display: grid;
-  gap: 0.5rem;
-  list-style-type: '';
-  margin: auto 0 0;
-  padding: 0.75rem 0 0;
-}
-
-.intro-card li {
-  margin: 0;
-}
-
-.intro-card a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-}
-
-/* Each link ends with an arrow. */
-.intro-card a::after {
-  content: '';
-  flex: none;
-  width: 1rem;
-  height: 1rem;
-  background: currentColor;
-  -webkit-mask: url('/img/framework-intro/icon-arrow-right.svg') center / contain no-repeat;
-  mask: url('/img/framework-intro/icon-arrow-right.svg') center / contain no-repeat;
-}
-
-/* Tells screen-reader users that a link opens a new tab. Not shown on
-   screen. */
-.intro-screen-reader-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-@media (max-width: 1199px) {
-  .intro-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 767px) {
-  .markdown:has(> .intro-code) > header h1 {
-    font-size: 2.25rem;
-  }
-
-  .markdown:has(> .intro-code) > h2 {
-    font-size: 1.75rem;
-    margin: 3rem 0 1.25rem;
-  }
-
   .intro-start > p:first-child {
     font-size: 1.0625rem;
   }
 
-  .intro-cta a {
-    font-size: 1rem;
-    padding: 0.75rem 1.5rem;
-  }
-
   .intro-video {
     margin-top: 3rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .intro-cards {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-}
-
-/* On phones the note stays on one row. The icon, text, and button are
-   smaller, so they fit. On narrow phones the text wraps beside the button
-   instead of pushing it to a second row. */
-@media (max-width: 480px) {
-  .intro-note {
-    flex-wrap: nowrap;
-    gap: 0.5rem;
-    font-size: 0.875rem;
-    padding: 0.75rem;
-  }
-
-  .intro-note::before {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .intro-note a {
-    padding: 0.375rem 0.625rem;
-    white-space: nowrap;
-  }
-}
-
-/* At 320px the icon, text, and button don't fit on one row. The icon is
-   decorative, so it is the one to go. */
-@media (max-width: 359px) {
-  .intro-note::before {
-    display: none;
   }
 }
 
@@ -1517,31 +1608,9 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 /*------------------------------------------------------------------------------
- * Serverpod Cloud introduction page — a title, a hero with the launch
- * command and the mascots, a free trial note, then a grid of feature cards.
- * Colors and type
- * follow the Serverpod brand guidelines at docs scale. Text colors come from
- * the theme. The --cloud-intro-* tokens are scoped to this page.
+ * Serverpod Cloud introduction page — the parts that only this page has: the
+ * hero with the launch command and the mascots.
  *----------------------------------------------------------------------------*/
-
-.markdown:has(> .cloud-intro-hero) {
-  --cloud-intro-action: #1973d6;
-  --cloud-intro-action-hover: #1561b4;
-  --cloud-intro-display-font: 'Inter', var(--ifm-font-family-base);
-
-  /* Links and headings on this page take the brand colors. */
-  --ifm-link-color: var(--cloud-intro-action);
-  --ifm-link-hover-color: var(--cloud-intro-action-hover);
-  --ifm-link-hover-decoration: none;
-  --ifm-heading-color: var(--docs-ink);
-}
-
-/* Links and icons follow the theme's lighter blue to keep AA contrast on the
-   dark background. The hero keeps its own colors in both themes. */
-[data-theme='dark'] .markdown:has(> .cloud-intro-hero) {
-  --ifm-link-color: var(--ifm-color-primary);
-  --ifm-link-hover-color: var(--ifm-color-primary-light);
-}
 
 @media (min-width: 997px) {
   /* The page hides its table of contents. Cap the content at 65rem, so it
@@ -1554,15 +1623,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   }
 }
 
-.markdown:has(> .cloud-intro-hero) > header h1 {
-  font-family: var(--cloud-intro-display-font);
-  font-size: 2.75rem;
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  margin-bottom: 1rem;
-}
-
 .markdown:has(> .cloud-intro-hero) > header + p {
   font-size: 1.125rem;
   line-height: 1.55;
@@ -1570,21 +1630,10 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   text-wrap: pretty;
 }
 
-.markdown:has(> .cloud-intro-hero) > h2 {
-  font-family: var(--cloud-intro-display-font);
-  font-size: 2.25rem;
-  font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 4rem 0 1.75rem;
-}
-
 /* The hero is a dark blue panel in both themes. The text is in the left
    column and the mascots sit at the bottom of the right one. */
 .cloud-intro-hero {
   --ifm-heading-color: #ffffff;
-  --cloud-intro-code-bg: #1e1e1e;
-  --cloud-intro-code-ink: #d6d6dd;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
@@ -1611,7 +1660,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 .cloud-intro-hero h2 {
-  font-family: var(--cloud-intro-display-font);
+  font-family: var(--landing-display-font);
   font-size: 2.5rem;
   font-weight: 900;
   line-height: 1;
@@ -1622,10 +1671,9 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   text-wrap: balance;
 }
 
-/* Titles in the hero and the cards don't show the anchor link that headings
-   get on hover. */
-.cloud-intro-hero .hash-link,
-.cloud-intro-card .hash-link {
+/* The hero's title doesn't show the anchor link that headings get on
+   hover. */
+.cloud-intro-hero .hash-link {
   display: none;
 }
 
@@ -1639,8 +1687,8 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 /* The command is dark in both themes, and its copy button stays visible
    with a label. */
 .cloud-intro-hero .theme-code-block {
-  background: var(--cloud-intro-code-bg);
-  border: 1px solid #444444;
+  background: var(--landing-code-bg);
+  border: 1px solid var(--landing-code-line);
   border-radius: 8px;
   box-shadow: none;
   margin: 2rem 0 0;
@@ -1659,7 +1707,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 .cloud-intro-hero .token {
-  color: var(--cloud-intro-code-ink) !important;
+  color: var(--landing-code-ink) !important;
 }
 
 .cloud-intro-hero .theme-code-block [class*='buttonGroup'] {
@@ -1714,7 +1762,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 .cloud-intro-hero > div > p:last-child a {
   display: inline-block;
-  background: var(--cloud-intro-action);
+  background: var(--landing-action);
   border-radius: 8px;
   box-shadow:
     0 0 0 0.5rem rgba(255, 255, 255, 0.06),
@@ -1727,7 +1775,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 .cloud-intro-hero > div > p:last-child a:hover {
-  background: var(--cloud-intro-action-hover);
+  background: var(--landing-action-hover);
 }
 
 /* The browser's default ring is blue and disappears on the blue panel. */
@@ -1737,190 +1785,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   outline-offset: 2px;
 }
 
-/* The free trial note under the hero: an icon, one line of text, and a
-   button to the plans at the far end. */
-.cloud-intro-trial {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  background: var(--docs-surface-subtle);
-  border: 1px solid var(--docs-line);
-  border-radius: 12px;
-  font-size: 0.9375rem;
-  margin-top: 1.5rem;
-  padding: 0.75rem 1.25rem;
-}
-
-.cloud-intro-trial::before {
-  content: '';
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  background: var(--ifm-link-color);
-  -webkit-mask: url('/img/cloud-intro/icon-cloud.svg') center / contain no-repeat;
-  mask: url('/img/cloud-intro/icon-cloud.svg') center / contain no-repeat;
-}
-
-.cloud-intro-trial p {
-  flex: 1 1 16rem;
-  margin: 0;
-}
-
-.cloud-intro-trial strong {
-  color: var(--ifm-heading-color);
-}
-
-.cloud-intro-trial p:last-child {
-  flex: none;
-}
-
-.cloud-intro-trial a {
-  display: inline-block;
-  background: var(--cloud-intro-action);
-  border-radius: 6px;
-  color: #ffffff;
-  font-weight: 700;
-  line-height: 1.5;
-  padding: 0.375rem 0.875rem;
-}
-
-.cloud-intro-trial a:hover {
-  background: var(--cloud-intro-action-hover);
-}
-
-.cloud-intro-trial a:focus-visible {
-  outline: 2px solid var(--ifm-link-color);
-  outline-offset: 2px;
-}
-
-.cloud-intro-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-/* The link is stretched over the whole card, so the card is one target. */
-.cloud-intro-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: var(--ifm-background-surface-color);
-  border: 1px solid var(--docs-line);
-  border-radius: 12px;
-  padding: 1.5rem;
-  transition: border-color 0.2s ease;
-}
-
-.cloud-intro-card:hover {
-  border-color: var(--ifm-link-color);
-}
-
-/* Icons are Lucide line icons, drawn as masks so they take the link color
-   in both themes. The card's cloud-intro-icon-* class picks the icon. */
-.cloud-intro-card::before {
-  content: '';
-  width: 1.5rem;
-  height: 1.5rem;
-  background: var(--ifm-link-color);
-  -webkit-mask: var(--cloud-intro-icon) center / contain no-repeat;
-  mask: var(--cloud-intro-icon) center / contain no-repeat;
-}
-
-.cloud-intro-icon-terminal {
-  --cloud-intro-icon: url('/img/cloud-intro/icon-terminal.svg');
-}
-
-.cloud-intro-icon-cloud-upload {
-  --cloud-intro-icon: url('/img/cloud-intro/icon-cloud-upload.svg');
-}
-
-.cloud-intro-icon-database {
-  --cloud-intro-icon: url('/img/cloud-intro/icon-database.svg');
-}
-
-.cloud-intro-icon-smartphone {
-  --cloud-intro-icon: url('/img/cloud-intro/icon-smartphone.svg');
-}
-
-.cloud-intro-icon-globe {
-  --cloud-intro-icon: url('/img/cloud-intro/icon-globe.svg');
-}
-
-.cloud-intro-icon-activity {
-  --cloud-intro-icon: url('/img/cloud-intro/icon-activity.svg');
-}
-
-.cloud-intro-icon-chart-line {
-  --cloud-intro-icon: url('/img/cloud-intro/icon-chart-line.svg');
-}
-
-.cloud-intro-icon-archive {
-  --cloud-intro-icon: url('/img/cloud-intro/icon-archive.svg');
-}
-
-.cloud-intro-icon-arrow-right-left {
-  --cloud-intro-icon: url('/img/cloud-intro/icon-arrow-right-left.svg');
-}
-
-.cloud-intro-card h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.4;
-  margin: 1rem 0 0;
-}
-
-.cloud-intro-card p {
-  line-height: 1.5;
-  color: var(--ifm-color-content-secondary);
-  margin: 0.375rem 0 0;
-}
-
-/* The link stays at the bottom of the card when a description is short. */
-.cloud-intro-card p:last-child {
-  margin-top: auto;
-  padding-top: 0.75rem;
-}
-
-.cloud-intro-card a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-}
-
-.cloud-intro-card a::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-}
-
-/* The card's link ends with an arrow. */
-.cloud-intro-card a::after {
-  content: '';
-  flex: none;
-  width: 1rem;
-  height: 1rem;
-  background: currentColor;
-  -webkit-mask: url('/img/cloud-intro/icon-arrow-right.svg') center / contain no-repeat;
-  mask: url('/img/cloud-intro/icon-arrow-right.svg') center / contain no-repeat;
-}
-
-.cloud-intro-card a:focus-visible {
-  outline: none;
-}
-
-.cloud-intro-card a:focus-visible::before {
-  outline: 2px solid var(--ifm-link-color);
-  outline-offset: 2px;
-}
-
 @media (max-width: 1199px) {
-  .cloud-intro-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .cloud-intro-hero::after {
     width: 12rem;
   }
@@ -1933,15 +1798,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 /* On narrow screens the mascots move under the text, to the right. They sit
    beside the button while there is room for both. */
 @media (max-width: 767px) {
-  .markdown:has(> .cloud-intro-hero) > header h1 {
-    font-size: 2.25rem;
-  }
-
-  .markdown:has(> .cloud-intro-hero) > h2 {
-    font-size: 1.75rem;
-    margin: 3rem 0 1.25rem;
-  }
-
   .cloud-intro-hero {
     grid-template-columns: minmax(0, 1fr);
     border-radius: 16px;
@@ -1983,36 +1839,11 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   }
 }
 
-@media (max-width: 640px) {
-  .cloud-intro-cards {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-}
-
 /* On phones the copy button drops its label, so the command fits on one
-   line, and the mascots go under the button. In the free trial note, the
-   icon sits beside the first line of text and the button goes under the
-   text. */
+   line, and the mascots go under the button. */
 @media (max-width: 576px) {
   .cloud-intro-hero::after {
     margin-top: 0.5rem;
-  }
-
-  .cloud-intro-trial {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: 0.75rem;
-    padding: 1rem;
-  }
-
-  .cloud-intro-trial::before {
-    margin-top: 0.125rem;
-  }
-
-  .cloud-intro-trial p:last-child {
-    grid-column: 2;
   }
 
   .cloud-intro-hero pre code {
