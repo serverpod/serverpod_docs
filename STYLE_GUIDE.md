@@ -154,7 +154,7 @@ Avoid em dashes (—) in running text. They are hard to read aloud and almost al
 Avoid: `Call initializeAuthServices before pod.start — this registers the token managers.`\
 Prefer: `Call initializeAuthServices before pod.start. This registers the token managers.`
 
-Don't replace an em dash with a colon. A colon that joins two clauses reads as machine-written, and it hides how the two halves relate. Use a colon only after a bold lead-in in a list, or at the end of a sentence that introduces a list, table, or code block.
+Don't replace an em dash with a colon. A colon that joins two clauses reads as machine-written, and it hides how the two halves relate. Use a colon only after a bold lead-in in a list, or at the end of a sentence that introduces a list, table, or code block. A link or code span at the start of a list item is a lead-in too, so `- [Deployments](./deployments): Deploy and roll back.` keeps its colon.
 
 Avoid: `Those checks are cheap: for an unchanged file, your server sends a 304 response.`\
 Prefer: `When a file hasn't changed, your server sends a 304 response, so those checks cost little.`

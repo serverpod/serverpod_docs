@@ -4,23 +4,23 @@ applyTo: "docs/**,versioned_docs/**,cloud_docs/**"
 
 # Docs quality instructions
 
-Apply these rules when writing new documentation or reviewing existing pages. The goal is the same in both cases: get the reader to a working outcome with minimum friction.
+Apply these rules when writing new documentation or reviewing existing pages. In both cases, the goal is to get the reader to a working outcome with minimum friction.
 
 ## Creating a new page
 
 Before writing a new page or section, ask the user whether it is a **concept**, **guide**, **tutorial**, or **reference** page. Then follow the skeleton and rules in the matching template:
 
-- Concept — `.github/doc-templates/concept.md`
-- Guide — `.github/doc-templates/guide.md`
-- Tutorial — `.github/doc-templates/tutorial.md`
-- Reference — `.github/doc-templates/reference.md`
+- **Concept:** `.github/doc-templates/concept.md`
+- **Guide:** `.github/doc-templates/guide.md`
+- **Tutorial:** `.github/doc-templates/tutorial.md`
+- **Reference:** `.github/doc-templates/reference.md`
 
 ---
 
 ## Structure rules
 
 - **`description` frontmatter is required** on every page. It must be a single sentence, 120–160 characters, that reads well in isolation (used for SEO meta description and AI retrieval).
-- **Omit the `title` frontmatter field.** Docusaurus generates the page title from the first `#` heading; including both causes markdownlint to flag a duplicate.
+- **Omit the `title` frontmatter field.** Docusaurus generates the page title from the first `#` heading, so including both causes markdownlint to flag a duplicate.
 - **The first `#` heading** should be descriptive but short. For guides and tutorials it should be action-shaped ("Set up GitHub sign-in"). For concepts and reference pages it should be noun-shaped ("Passwords", "Custom domains").
 - **Use `sidebar_label`** frontmatter when a page title is too long for the sidebar. It should be a shorter version of the title, not a different title.
 ---
@@ -39,7 +39,7 @@ When reviewing an existing page, also check for:
 
 - **Missing steps.** Is every required action explicitly stated? Would a Flutter developer with no backend experience know what to do next?
 - **Assumed knowledge.** Does the page use a term, concept, or tool without introducing it or linking to where it's explained? Flag any assumption that isn't basic Flutter or Dart knowledge.
-- **Skipped prerequisites.** Is there something the reader must have set up or installed before this step that the page doesn't mention? If a prerequisite involves steps in an external service, link to a maintained guide for those steps — a bare link to the service's homepage is not enough.
+- **Skipped prerequisites.** Is there something the reader must have set up or installed before this step that the page doesn't mention? If a prerequisite involves steps in an external service, link to a maintained guide for those steps. A bare link to the service's homepage is not enough.
 - **Screenshot drift.** Do screenshots match the current state of the UI? Flag any screenshot where labels, buttons, or layout differ from what the guide describes.
 
 Basic Flutter knowledge (widgets, `main()`, `pubspec.yaml`, or Flutter code examples) can be assumed without explanation.
@@ -99,7 +99,7 @@ Tips or notes about a topic not directly relevant to the step the reader is on. 
 Comparing the service or tool being set up to an alternative mid-procedure, when the reader is already on a specific setup path and the comparison doesn't change what they do.
 
 ❌ A note explaining the difference between GitHub Apps and OAuth Apps in the middle of the GitHub App setup flow.  
-✅ Remove. If the reader needs to choose between the two, surface that decision in prerequisites — before the procedure starts.
+✅ Remove. If the reader needs to choose between the two, surface that decision in prerequisites, before the procedure starts.
 
 ### 8. Manufactured branching in the main flow
 
@@ -129,22 +129,22 @@ Describing how the framework or widget wires itself up internally when the reade
 
 Stating specific facts about a third-party service that we don't own and would have to maintain if they change. Link to the authoritative source instead.
 
-❌ `GitHub Apps allow up to 10 callback URLs (OAuth Apps allow only one).` — this is a GitHub product detail; if GitHub changes it, our docs silently become wrong.  
+❌ `GitHub Apps allow up to 10 callback URLs (OAuth Apps allow only one).` This is a GitHub product detail, so if GitHub changes it, our docs silently become wrong.  
 ✅ Remove it, or if necessary to complete the task, link to GitHub's documentation for service-specific limits, and state only what the reader needs to do.
 
 ### 12. Version history noise
 
-Describing old Serverpod behavior in a current guide or tutorial. The reader is completing a task with the current version; what the framework used to do is irrelevant unless they are migrating.
+Describing old Serverpod behavior in a current guide or tutorial. The reader is completing a task with the current version, so what the framework used to do is irrelevant unless they are migrating.
 
 ❌ `In previous versions of Serverpod the insert method mutated the input object by setting the id field. In the example above the input variable remains unmodified after the insert/insertRow call.`  
 ✅ Remove it. The code example already demonstrates current behavior. If an upgrade note is needed, it belongs in the version upgrade guide.
 
 ### 13. Concept preamble on a task page
 
-Applies to **guides and tutorials**. Opening with multiple sentences explaining what a feature *is* and *why it exists*, before the first step. One short orienting sentence is acceptable; more delays the reader's first action.
+Applies to **guides and tutorials**. Opening with multiple sentences explaining what a feature *is* and *why it exists*, before the first step. One short orienting sentence is acceptable. More delays the reader's first action.
 
 ❌ Four-sentence explanation of what middleware is and why it's useful, before any code appears on a page whose job is to show how to add middleware.  
-✅ One sentence: `Middleware runs before and after your route handlers, making it suitable for logging, API key validation, and CORS.` Then show the first step.
+✅ Use one sentence, such as `Middleware runs before and after your route handlers, making it suitable for logging, API key validation, and CORS.`, then show the first step.
 
 Deeper concept explanation belongs on a dedicated concept page, not at the top of a guide or tutorial.
 
@@ -152,13 +152,13 @@ Deeper concept explanation belongs on a dedicated concept page, not at the top o
 
 Stating API preconditions that Dart's type system or the runtime already enforces. Keep only constraints that are *silent* (produce wrong behavior without a compile error or exception) or require out-of-code setup.
 
-❌ `The object that you update must have its id set to a non-null value and the id needs to exist on a row in the database.` — `id` is typed `int?`; passing `null` is a compile-time type error.  
-❌ `At least one column must be specified in the columnValues parameter, otherwise an ArgumentError will be thrown.` — an empty list throws immediately with a descriptive error.  
-✅ Remove both. Silent constraints — for example, a `deleteWhere` filter that matches more rows than the reader expects — are worth calling out.
+❌ `The object that you update must have its id set to a non-null value and the id needs to exist on a row in the database.` The `id` field is typed `int?`, so passing `null` is a compile-time type error.  
+❌ `At least one column must be specified in the columnValues parameter, otherwise an ArgumentError will be thrown.` An empty list throws immediately with a descriptive error.  
+✅ Remove both. Silent constraints are worth calling out, for example a `deleteWhere` filter that matches more rows than the reader expects.
 
 ### 15. Sentence-starting code span
 
-Starting a sentence or paragraph with a backtick-wrapped identifier. An inline code span at the start reads as a symbol, not a sentence opener; lead with a noun phrase instead.
+Starting a sentence or paragraph with a backtick-wrapped identifier. An inline code span at the start reads as a symbol, not a sentence opener. Lead with a noun phrase instead.
 
 ❌ `` `dataPath` controls where Serverpod writes its data files. ``  
 ✅ The `dataPath` setting controls where Serverpod writes its data files.
@@ -174,17 +174,27 @@ Including the numeric folder prefixes (`06-`, `11-`, `01-`) when linking to othe
 
 Linking to a page in a Related or See also section using a term the current page never explained. If the reader hasn't encountered the linked concept, the entry gives them nothing to act on.
 
-❌ `[.scloudignore](../concepts/scloudignore)` — only useful if the page already introduced `.scloudignore`.  
-✅ Describe what the linked page is for using terms the reader already knows: `[Excluding files from deployment](../concepts/scloudignore)`.
+❌ `[.scloudignore](../concepts/scloudignore)` This is only useful if the page already introduced `.scloudignore`.  
+✅ Describe what the linked page is for using terms the reader already knows, such as `[Excluding files from deployment](../concepts/scloudignore)`.
+
+### 18. Em dashes and clause-joining colons
+
+Using an em dash in running text, or a colon that joins two clauses. Both hide how the two halves relate. Rewrite the sentence rather than swapping the punctuation. A colon is fine after a bold, link, or code lead-in in a list, and at the end of a sentence that introduces a list, table, or code block. Section 8 of `STYLE_GUIDE.md` has the full rule.
+
+❌ `Call initializeAuthServices before pod.start — this registers the token managers.`  
+✅ `Call initializeAuthServices before pod.start. This registers the token managers.`
+
+❌ `Those checks are cheap: for an unchanged file, your server sends a 304 response.`  
+✅ `When a file hasn't changed, your server sends a 304 response, so those checks cost little.`
 
 ---
 
 ## Admonition guidelines
 
-Use admonitions sparingly. Before adding one, ask: does the reader need this to complete the task?
+Use admonitions sparingly. Before adding one, ask whether the reader needs it to complete the task.
 
-- `:::warning` — use when a step has consequences the reader could miss (data loss, a secret exposed, a migration required).
-- `:::note` — use for a narrow exception that applies to some readers (not all), where the main flow doesn't cover it.
-- `:::tip` — almost never. If the tip is important, it belongs in the main body. If it isn't, cut it. Never wrap a substantial code example in a `:::tip` block — promote it to a labelled `## Advanced` section at the bottom of the page or move it to a dedicated page.
+- `:::warning`: Use when a step has consequences the reader could miss (data loss, a secret exposed, a migration required).
+- `:::note`: Use for a narrow exception that applies to some readers (not all), where the main flow doesn't cover it.
+- `:::tip`: Almost never. If the tip is important, it belongs in the main body. If it isn't, cut it. Never wrap a substantial code example in a `:::tip` block. Promote it to a labelled `## Advanced` section at the bottom of the page or move it to a dedicated page.
 
 Never use an admonition to deliver content that belongs in a different section or a different page.
