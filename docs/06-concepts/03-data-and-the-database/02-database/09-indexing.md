@@ -256,8 +256,8 @@ indexes:
 
 Available HNSW parameters:
 
-- `m`: Maximum number of bidirectional links for each node (default: 16)
-- `ef_construction`: Size of the dynamic candidate list (default: 64)
+- `m`: Maximum number of bidirectional links for each node (defaults to 16)
+- `ef_construction`: Size of the dynamic candidate list (defaults to 64)
 
 Serverpod validates that `ef_construction` is at least `2 * m`, and rejects the model file otherwise.
 
@@ -282,7 +282,7 @@ indexes:
 
 Available IVFFLAT parameters:
 
-- `lists`: Number of inverted lists (default: 100)
+- `lists`: Number of inverted lists (defaults to 100)
 
 ### Distance functions
 
