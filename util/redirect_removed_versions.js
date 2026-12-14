@@ -5,7 +5,7 @@
 //   node util/redirect_removed_versions.js
 //
 // Rewrites removed-version-redirects.json and prints the versions to delete.
-// See "Version rule" in README.md.
+// See "Versions" in README.md.
 
 const fs = require('fs');
 const path = require('path');
