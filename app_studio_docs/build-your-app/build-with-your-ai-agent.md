@@ -30,7 +30,7 @@ Each app you build has its own project, a folder on your computer that holds the
 
    Click **Create**.
 
-   ![The New Project window with a project name, a location, and Claude Code selected as the external AI editor.](/img/app-studio/new-project.webp)
+   ![The New Project window with fields for the project name, the location, and the external AI editor.](/img/app-studio/new-project.webp)
 
 3. **Wait for the project to start**
 
@@ -63,7 +63,7 @@ Each app you build has its own project, a folder on your computer that holds the
    Enter your prompt to instruct the AI agent to build your app. If you don't have a prompt yet, try this example:
 
    ```text
-   Build a modern CRM for a B2B sales team. Users can manage companies, contacts, and deals. Use a sleek dark theme with vibrant accent colors, compact layouts, and data-rich dashboards.
+   Build a modern CRM for a B2B sales team. Users can manage companies, contacts, and deals. Use a sleek theme with vibrant accent colors, compact layouts, and data-rich dashboards.
    ```
 
 3. **Review the result and keep prompting**
