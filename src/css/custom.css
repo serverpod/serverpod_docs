@@ -6,7 +6,7 @@
  * Fonts
  *----------------------------------------------------------------------------*/
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');
 
 /*------------------------------------------------------------------------------
  * Design tokens — light theme
@@ -382,6 +382,536 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 .markdown > h3 {
   --ifm-h3-font-size: 1.2rem !important;
+}
+
+/*------------------------------------------------------------------------------
+ * Serverpod Framework introduction page — a title and start buttons beside a
+ * code example, a note for new readers, a video, then a grid of feature
+ * cards. Colors and type follow the Serverpod brand guidelines at docs scale.
+ * Text colors come from the theme. The --intro-* tokens are scoped to this
+ * page.
+ *----------------------------------------------------------------------------*/
+
+.markdown:has(> .intro-code) {
+  --intro-action: #1973d6;
+  --intro-action-hover: #1561b4;
+  --intro-display-font: 'Inter', var(--ifm-font-family-base);
+
+  /* Code blocks are dark in both themes. */
+  --intro-code-bg: #1e1e1e;
+  --intro-code-line: #444444;
+  --intro-code-label: #9ca3af;
+  --intro-code-ink: #d6d6dd;
+  --intro-code-keyword: #96d0ce;
+  --intro-code-type: #95c1fb;
+  --intro-code-method: #e5b386;
+  --intro-code-string: #d798d9;
+  --intro-code-comment: #8a8a8e;
+
+  /* Links and headings on this page take the brand colors. */
+  --ifm-link-color: var(--intro-action);
+  --ifm-link-hover-color: var(--intro-action-hover);
+  --ifm-link-hover-decoration: none;
+  --ifm-heading-color: var(--docs-ink);
+}
+
+/* Links and icons follow the theme's lighter blue to keep AA contrast on the
+   dark background. The buttons keep their blue fill. */
+[data-theme='dark'] .markdown:has(> .intro-code) {
+  --ifm-link-color: var(--ifm-color-primary);
+  --ifm-link-hover-color: var(--ifm-color-primary-light);
+}
+
+@media (min-width: 997px) {
+  /* The page hides its table of contents. Cap the content at 65rem with a
+     3rem margin on both sides, so it doesn't run to the edge of the window.
+     The page stays against the sidebar instead of centering. */
+  main > .container:has(.intro-code) {
+    max-width: 71rem;
+    margin-left: 0;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  /* The title and the start block share the left column, and the code
+     example spans both rows on the right. Everything after them takes the
+     full width. */
+  .markdown:has(> .intro-code) {
+    display: grid;
+    grid-template-columns: minmax(0, 47fr) minmax(0, 42fr);
+    /* The code example is taller than the left column. The second row takes
+       the extra height, so the title stays close to the text below it. */
+    grid-template-rows: auto 1fr;
+    column-gap: 3rem;
+  }
+
+  .markdown:has(> .intro-code) > * {
+    grid-column: 1 / -1;
+  }
+
+  .markdown:has(> .intro-code) > header {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .markdown > .intro-start {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  /* The top margin matches the title's, so the two columns start level. */
+  .markdown > .intro-code {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-top: 0.75rem;
+  }
+}
+
+/* min-content puts each word of the title on its own line. */
+.markdown:has(> .intro-code) > header h1 {
+  width: min-content;
+  font-family: var(--intro-display-font);
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+
+.markdown:has(> .intro-code) > h2 {
+  font-family: var(--intro-display-font);
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 4rem 0 1.75rem;
+}
+
+.intro-start > p {
+  line-height: 1.5;
+  color: var(--ifm-color-content-secondary);
+  margin: 1rem 0 0;
+}
+
+.intro-start > p:first-child {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--ifm-font-color-base);
+  margin-top: 0;
+  text-wrap: pretty;
+}
+
+/* The line under the buttons. */
+.intro-start > p:last-child {
+  font-size: 0.875rem;
+  margin-top: 1.25rem;
+}
+
+.intro-start > p:last-child a {
+  font-weight: 600;
+}
+
+/* Two buttons in a row. The first link is the main action, the second is
+   a white button with a border. */
+.intro-cta {
+  margin-top: 2rem;
+}
+
+.intro-cta p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+}
+
+/* The transparent border keeps both buttons the same size. */
+.intro-cta a {
+  background: var(--intro-action);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0.875rem 2rem;
+}
+
+.intro-cta a:hover {
+  background: var(--intro-action-hover);
+}
+
+.intro-cta a + a {
+  background: var(--ifm-background-surface-color);
+  border-color: var(--docs-line-strong);
+  color: var(--ifm-heading-color);
+}
+
+.intro-cta a + a:hover {
+  background: var(--docs-surface-subtle);
+}
+
+/* The browser's default ring is blue and disappears on the blue button. */
+.intro-cta a:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 2px;
+}
+
+.intro-code {
+  min-width: 0;
+  margin-top: 2rem;
+}
+
+/* Docusaurus sets token colors inline, so each one is overridden here. */
+.intro-code .theme-code-block {
+  --prism-background-color: var(--intro-code-bg) !important;
+  --prism-color: var(--intro-code-ink) !important;
+  background: var(--intro-code-bg);
+  border: 1px solid var(--intro-code-line);
+  border-radius: 8px;
+  box-shadow: none;
+  margin-bottom: 0;
+}
+
+.intro-code [class*='codeBlockTitle'] {
+  background: transparent;
+  border-bottom: 1px solid var(--intro-code-line);
+  color: var(--intro-code-label);
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.33;
+  padding: 0.5rem 1.25rem;
+}
+
+.intro-code pre,
+.intro-code pre code {
+  background: transparent !important;
+  color: var(--intro-code-ink) !important;
+}
+
+.intro-code pre code {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  padding: 1rem 1.25rem;
+}
+
+.intro-code .token {
+  color: var(--intro-code-ink) !important;
+  font-style: normal !important;
+}
+
+.intro-code .token.keyword {
+  color: var(--intro-code-keyword) !important;
+}
+
+.intro-code .token.class-name {
+  color: var(--intro-code-type) !important;
+}
+
+.intro-code .token.string,
+.intro-code .token.string-literal .token {
+  color: var(--intro-code-string) !important;
+}
+
+.intro-code .token.function {
+  color: var(--intro-code-method) !important;
+}
+
+/* The method name is bold where it is declared, in the server example. */
+.intro-code > .theme-code-block:first-child .token.function {
+  font-weight: 700;
+}
+
+.intro-code .token.comment {
+  color: var(--intro-code-comment) !important;
+  font-style: italic !important;
+}
+
+/* The line between the two code blocks, with a down arrow before it. */
+.intro-code-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.43;
+  color: var(--ifm-color-content-secondary);
+  margin: 0.75rem 0;
+}
+
+.intro-code-step::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url('/img/framework-intro/icon-arrow-down.svg') center / contain no-repeat;
+  mask: url('/img/framework-intro/icon-arrow-down.svg') center / contain no-repeat;
+}
+
+.intro-code > p:last-child {
+  font-size: 0.875rem;
+  line-height: 1.43;
+  color: var(--docs-muted);
+  margin: 0.75rem 0 0;
+}
+
+/* The note under the title block: an icon, one line of text, and a button
+   to the first tutorial at the far end. */
+.intro-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  background: var(--docs-surface-subtle);
+  border: 1px solid var(--docs-line);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.intro-note::before {
+  content: '';
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--ifm-link-color);
+  -webkit-mask: url('/img/framework-intro/icon-layers.svg') center / contain no-repeat;
+  mask: url('/img/framework-intro/icon-layers.svg') center / contain no-repeat;
+}
+
+.intro-note p {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.intro-note strong {
+  color: var(--ifm-heading-color);
+}
+
+.intro-note p:last-child {
+  flex: none;
+}
+
+.intro-note a {
+  display: inline-block;
+  background: var(--intro-action);
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0.375rem 0.875rem;
+}
+
+.intro-note a:hover {
+  background: var(--intro-action-hover);
+}
+
+.intro-note a:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 2px;
+}
+
+.intro-video {
+  margin-top: 4rem;
+}
+
+.intro-video iframe {
+  border-radius: 12px;
+}
+
+.intro-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.intro-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--docs-line);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+/* Icons are Lucide line icons, drawn as masks so they take the link color
+   in both themes. The card's intro-icon-* class picks the icon. */
+.intro-card::before {
+  content: '';
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--ifm-link-color);
+  -webkit-mask: var(--intro-icon) center / contain no-repeat;
+  mask: var(--intro-icon) center / contain no-repeat;
+}
+
+.intro-icon-plug {
+  --intro-icon: url('/img/framework-intro/icon-plug.svg');
+}
+
+.intro-icon-database {
+  --intro-icon: url('/img/framework-intro/icon-database.svg');
+}
+
+.intro-icon-lock {
+  --intro-icon: url('/img/framework-intro/icon-lock.svg');
+}
+
+.intro-icon-zap {
+  --intro-icon: url('/img/framework-intro/icon-zap.svg');
+}
+
+.intro-icon-globe {
+  --intro-icon: url('/img/framework-intro/icon-globe.svg');
+}
+
+.intro-icon-flask-conical {
+  --intro-icon: url('/img/framework-intro/icon-flask-conical.svg');
+}
+
+.intro-icon-wrench {
+  --intro-icon: url('/img/framework-intro/icon-wrench.svg');
+}
+
+.intro-icon-cloud-upload {
+  --intro-icon: url('/img/framework-intro/icon-cloud-upload.svg');
+}
+
+.intro-icon-circle-arrow-up {
+  --intro-icon: url('/img/framework-intro/icon-circle-arrow-up.svg');
+}
+
+.intro-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1rem 0 0;
+}
+
+/* Card titles don't show the anchor link that headings get on hover. */
+.intro-card .hash-link {
+  display: none;
+}
+
+.intro-card p {
+  line-height: 1.5;
+  color: var(--ifm-color-content-secondary);
+  margin: 0.375rem 0 0;
+}
+
+/* The links stay at the bottom of the card when a description is short.
+   An empty marker hides the bullets and, unlike list-style: none, keeps the
+   list announced as a list in Safari with VoiceOver. */
+.intro-card ul {
+  display: grid;
+  gap: 0.5rem;
+  list-style-type: '';
+  margin: auto 0 0;
+  padding: 0.75rem 0 0;
+}
+
+.intro-card li {
+  margin: 0;
+}
+
+.intro-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+/* Each link ends with an arrow. */
+.intro-card a::after {
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  -webkit-mask: url('/img/framework-intro/icon-arrow-right.svg') center / contain no-repeat;
+  mask: url('/img/framework-intro/icon-arrow-right.svg') center / contain no-repeat;
+}
+
+/* Tells screen-reader users that a link opens a new tab. Not shown on
+   screen. */
+.intro-screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1199px) {
+  .intro-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .markdown:has(> .intro-code) > header h1 {
+    font-size: 2.25rem;
+  }
+
+  .markdown:has(> .intro-code) > h2 {
+    font-size: 1.75rem;
+    margin: 3rem 0 1.25rem;
+  }
+
+  .intro-start > p:first-child {
+    font-size: 1.0625rem;
+  }
+
+  .intro-cta a {
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .intro-video {
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* On phones the note stays on one row. The icon, text, and button are
+   smaller, so they fit. On narrow phones the text wraps beside the button
+   instead of pushing it to a second row. */
+@media (max-width: 480px) {
+  .intro-note {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    padding: 0.75rem;
+  }
+
+  .intro-note::before {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .intro-note a {
+    padding: 0.375rem 0.625rem;
+    white-space: nowrap;
+  }
+}
+
+/* At 320px the icon, text, and button don't fit on one row. The icon is
+   decorative, so it is the one to go. */
+@media (max-width: 359px) {
+  .intro-note::before {
+    display: none;
+  }
 }
 
 @media (max-width: 576px) {
