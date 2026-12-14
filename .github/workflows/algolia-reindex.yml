@@ -52,9 +52,10 @@ jobs:
           )
 
           # The window ends an hour ago so the deploy of a recent merge has
-          # time to finish before the crawler visits the site. It spans 25
-          # hours so that a cron run that starts late doesn't leave a gap.
-          commits=$(git log --since="25 hours ago" --until="1 hour ago" \
+          # time to finish before the crawler visits the site. It spans 26
+          # hours, two more than the time between runs, so a run that starts
+          # up to two hours late doesn't leave a gap.
+          commits=$(git log --since="27 hours ago" --until="1 hour ago" \
             --format='%h %s' main -- "${paths[@]}")
 
           if [ -n "$commits" ]; then
