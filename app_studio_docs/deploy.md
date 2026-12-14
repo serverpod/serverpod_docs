@@ -53,11 +53,11 @@ You need:
 
 ## Publish an update
 
-Whenever you change your app, click **Publish to Cloud** again. App Studio deploys your latest code to the same Serverpod Cloud project.
+Whenever you change your app, click **Publish to Cloud** again. App Studio publishes your latest code to the same Serverpod Cloud project.
 
 ## Manage your live app
 
-After you deploy, you manage your app in the [Serverpod Cloud console](https://console.serverpod.dev/). There you can:
+After you publish, you manage your app in the [Serverpod Cloud console](https://console.serverpod.dev/). There you can:
 
 - View your app's [logs and sessions](/cloud/concepts/logs) and [metrics](/cloud/concepts/metrics).
 - Follow your [deployments](/cloud/concepts/deployments).
