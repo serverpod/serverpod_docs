@@ -25,11 +25,11 @@ Every `scloud` invocation follows the same shape:
 scloud [global options] <command> [<subcommand>] [arguments] [options]
 ```
 
-Global options can appear anywhere on the line; `scloud --token foo deploy` and `scloud deploy --token foo` are equivalent. When you run a command from a project directory containing `scloud.yaml`, the project ID is picked up automatically; pass `-p <project-id>` from anywhere else.
+Global options can appear anywhere on the line, so `scloud --token foo deploy` and `scloud deploy --token foo` are equivalent. When you run a command from a project directory containing `scloud.yaml`, the project ID is picked up automatically. From anywhere else, pass `-p <project-id>`.
 
 ## Global options
 
-A small set of options applies to every command: authentication (`--token`), project selection (`-p` / `--project`), output verbosity (`-v` / `--verbose`), and analytics (`-a` / `--analytics`). The full list, including timeouts and config-file overrides, lives on the [Global options](/cloud/reference/cli/global_options) page.
+A small set of options applies to every command. They cover authentication (`--token`), project selection (`-p` / `--project`), output verbosity (`-v` / `--verbose`), and analytics (`-a` / `--analytics`). The full list, including timeouts and config-file overrides, lives on the [Global options](/cloud/reference/cli/global_options) page.
 
 ## Environment variables
 
@@ -44,13 +44,13 @@ The full list is on the [CLI environment variables](/cloud/reference/cli/env_var
 
 Command pages describe *what* a command does. For the *why* and *when*, the concept pages are the home:
 
-- Deploying, validating, rolling back: [Deployments](/cloud/concepts/deployments).
-- Pre- and post-deploy automation: [Deployment hooks](/cloud/concepts/deployment-hooks).
-- Runtime and build logs: [Logs](/cloud/concepts/logs).
-- Default and custom domains: [Custom domains](/cloud/concepts/custom-domains).
-- Managed PostgreSQL: [Database](/cloud/concepts/database).
-- Sensitive values and runtime config: [Passwords, secrets, and environment variables](/cloud/concepts/passwords-secrets-env-vars).
-- CI and headless authentication: [Personal access tokens](/cloud/concepts/personal-access-tokens).
+- **Deploying, validating, rolling back:** [Deployments](/cloud/concepts/deployments).
+- **Pre- and post-deploy automation:** [Deployment hooks](/cloud/concepts/deployment-hooks).
+- **Runtime and build logs:** [Logs](/cloud/concepts/logs).
+- **Default and custom domains:** [Custom domains](/cloud/concepts/custom-domains).
+- **Managed PostgreSQL:** [Database](/cloud/concepts/database).
+- **Sensitive values and runtime config:** [Passwords, secrets, and environment variables](/cloud/concepts/passwords-secrets-env-vars).
+- **CI and headless authentication:** [Personal access tokens](/cloud/concepts/personal-access-tokens).
 
 ## How this reference is organized
 
