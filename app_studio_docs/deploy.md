@@ -15,7 +15,7 @@ To share your app with other people, publish it to [Serverpod Cloud](/cloud), a 
 You need:
 
 - A project that runs in App Studio.
-- A [Serverpod Cloud account](https://console.serverpod.dev/). Your first project includes a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial), with no credit card required.
+- A [Serverpod Cloud account](https://console.serverpod.dev/). Your first Starter project includes a one-month [free trial](/cloud/concepts/plans-and-billing#free-trial), with no credit card required.
 
 ## Publish to Serverpod Cloud
 

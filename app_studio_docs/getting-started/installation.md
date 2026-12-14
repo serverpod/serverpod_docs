@@ -131,7 +131,7 @@ If Git or curl isn't installed on Linux, App Studio shows a command to install t
 </TabItem>
 <TabItem value="linux" label="Linux">
 
-Open the **Help** menu and click **Remove from Applications**. This removes App Studio and its entry in your app launcher. If you added App Studio with another tool, such as Gear Lever or AppImageLauncher, remove it with that tool instead.
+App Studio doesn't remove the tools it installed on Linux. To remove App Studio itself, open the **Help** menu and click **Remove from Applications**, which takes it out of your app launcher, then delete the AppImage file. If you added App Studio to your launcher with another tool, such as Gear Lever or AppImageLauncher, remove it with that tool instead.
 
 </TabItem>
 </Tabs>
