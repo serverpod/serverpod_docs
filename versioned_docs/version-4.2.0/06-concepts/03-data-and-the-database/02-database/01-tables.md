@@ -4,7 +4,7 @@ description: Table models map serializable classes to database tables in Serverp
 
 # Tables
 
-Storing a [data model](../models) in the database takes one line: add the `table` key to its model file, and the class gains a generated `db` field with typed methods for reading and writing rows. From there the path is short: create and apply a [migration](migrations) (press **M** in the `serverpod start` terminal), then call the [CRUD methods](crud) from your endpoints. The rest of this page covers what the table definition itself can do.
+Storing a [data model](../models) in the database takes one line. Add the `table` key to its model file, and the class gains a generated `db` field with typed methods for reading and writing rows. From there, create and apply a [migration](migrations) (press **M** in the `serverpod start` terminal), then call the [CRUD methods](crud) from your endpoints. The rest of this page covers what the table definition itself can do.
 
 ```yaml
 class: Company
@@ -89,7 +89,7 @@ By default, complex types are stored as `json` in the database. You can opt into
 The `serializationDataType` keyword is only valid on serializable field types (nested models, Lists, Maps, Sets, records, custom classes, and `dynamic`). Primitive types like `String` and `int` have their own native database column types and are not affected by this setting.
 :::
 
-You can set `serializationDataType` at three levels, each overriding the one above it:
+You can set `serializationDataType` at three levels, each overriding the one above it.
 
 #### Field level
 
@@ -134,13 +134,13 @@ If you change the `serializationDataType` between `json` and `jsonb` at any leve
 
 ## Choosing an ID strategy
 
-Serverpod supports two id types: `int` (the default) and `UuidValue`. The right choice depends on how the id is generated and where it is exposed.
+Serverpod supports two id types, `int` (the default) and `UuidValue`. The right choice depends on how the id is generated and where it is exposed.
 
 An `int` id defaults to `serial`, which means the database assigns an auto-incrementing integer when the row is inserted. Serial ids are compact and sequential, which keeps indexes efficient and makes them a good fit for internal references. The trade-offs are that the id only exists after the row is saved, and the values are guessable and enumerable, so a sequential id in a public URL can leak how many records you have or let someone probe for others.
 
 A `UuidValue` id is a 128-bit random value. It is not enumerable, and it can be generated before the row is inserted, which suits ids that appear in public URLs, are created offline on the client, or are merged from several sources. UUIDs are larger than integers and random rather than sequential, so index locality is slightly worse than with serial ids.
 
-As a rule of thumb, use the default `int` serial id for internal tables, and reach for `UuidValue` when the id is public-facing, needs to exist before the row is stored, or is created across more than one system. Because a UUID can be generated on the client, never treat a client-supplied id as proof that the caller owns a record; always check that the authenticated user is allowed to use it.
+As a rule of thumb, use the default `int` serial id for internal tables, and reach for `UuidValue` when the id is public-facing, needs to exist before the row is stored, or is created across more than one system. Because a UUID can be generated on the client, never treat a client-supplied id as proof that the caller owns a record. Always check that the authenticated user is allowed to use it.
 
 ## Change ID type
 

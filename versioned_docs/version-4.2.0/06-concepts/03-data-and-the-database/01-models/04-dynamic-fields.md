@@ -100,7 +100,7 @@ After adding or changing `dynamic` fields on a table model, run `serverpod creat
 
 ## Copy models with dynamic fields
 
-The generated [copyWith](../models#copywith) method keeps its standard behavior on dynamic fields: omitting the argument preserves the current value, and passing `null` explicitly clears the field:
+The generated [copyWith](../models#copywith) method keeps its standard behavior on dynamic fields. Omitting the argument preserves the current value, and passing `null` explicitly clears the field:
 
 ```dart
 var cleared = object.copyWith(payload: null);
@@ -109,7 +109,7 @@ var cleared = object.copyWith(payload: null);
 ## Limits
 
 - **No compile-time type checks.** Cast values in Dart when you know the expected type (`value as String`, `value is SimpleData`).
-- **No database schema validation.** The database stores the serialized JSON; invalid shapes are only caught at runtime in Dart.
+- **No database schema validation.** The database stores the serialized JSON, so invalid shapes are only caught at runtime in Dart.
 - **Prefer typed models when the schema is stable.** `dynamic` trades type safety for flexibility.
 
 ## Related

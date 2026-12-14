@@ -303,7 +303,7 @@ In the example each user has a relation to an address with a street field. The q
 
 ### One-to-many
 
-For 1:n relations, special filter methods let you filter on properties of the related rows as a group: how many there are, whether any or none exist, or whether all of them match a condition.
+For 1:n relations, special filter methods let you filter on properties of the related rows as a group. You can filter on how many there are, whether any or none exist, or whether all of them match a condition.
 
 #### Count
 

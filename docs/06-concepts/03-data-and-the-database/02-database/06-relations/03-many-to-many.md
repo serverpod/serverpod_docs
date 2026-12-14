@@ -6,7 +6,7 @@ description: A many-to-many relationship connects multiple records on each side 
 
 Many-to-many (n:m) relationships describe a scenario where multiple records from a table can relate to multiple records in another table. An example of this would be the relationship between students and courses, where a single student can enroll in multiple courses, and a single course can have multiple students.
 
-Serverpod models these relationships with a separate model you define, called a junction table, that records the relation: neither table references the other directly, and the junction table holds the foreign keys of both.
+Serverpod models these relationships with a separate model you define, called a junction table, that records the relation. Neither table references the other directly, and the junction table holds the foreign keys of both.
 
 ## When to use a junction table
 
