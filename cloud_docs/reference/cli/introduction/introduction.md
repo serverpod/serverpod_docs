@@ -44,7 +44,7 @@ The full list is on the [CLI environment variables](/cloud/reference/cli/env_var
 
 Command pages describe *what* a command does. For the *why* and *when*, the concept pages are the home:
 
-- **Deploying, validating, rolling back:** [Deployments](/cloud/concepts/deployments).
+- **Deploying, validating, and rolling back:** [Deployments](/cloud/concepts/deployments).
 - **Pre- and post-deploy automation:** [Deployment hooks](/cloud/concepts/deployment-hooks).
 - **Runtime and build logs:** [Logs](/cloud/concepts/logs).
 - **Default and custom domains:** [Custom domains](/cloud/concepts/custom-domains).

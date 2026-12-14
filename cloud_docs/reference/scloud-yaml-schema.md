@@ -12,7 +12,7 @@ Two commands write the file. `serverpod cloud launch` creates it on first setup,
 
 ## File location
 
-The file lives in your server package directory, alongside the server's `pubspec.yaml`. In a workspace project, that's the `*_server` package directory; in a single-package project, it's the project root.
+The file lives in your server package directory, alongside the server's `pubspec.yaml`. In a workspace project, that's the `*_server` package directory. In a single-package project, it's the project root.
 
 To find the file for any subsequent command, the CLI searches the starting directory (the current directory, or the value of `--project-dir`) and up to two levels below it. If no `scloud.yaml` is found and the starting directory contains a `pubspec.yaml`, it walks one level up and searches with depth 1. This covers single-package projects where you run commands from a `client/` or `flutter/` subdirectory. Multiple matches throw an ambiguous-search error. With no match, commands that need a project require `-p <project-id>` instead.
 
@@ -245,7 +245,7 @@ The required `projectId` field is absent. Add it, or run `serverpod cloud projec
 At path "project.projectId": Expected String, got int
 ```
 
-A field's value is the wrong type. The path tells you which field; the expected and actual types tell you what to change.
+A field's value is the wrong type. The path tells you which field. The expected and actual types tell you what to change.
 
 ### Wrong format for a string-or-list field
 

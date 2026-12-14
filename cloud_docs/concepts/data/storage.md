@@ -107,7 +107,7 @@ In the console, select a storage in the **Storage** tab to browse, upload, downl
 ## Limits
 
 - **Storages per project.** The Starter plan includes two and Growth allows up to ten.
-- **Metered usage.** Serverpod Cloud meters three things and bills them by usage. These are the data you store, the data read out of your storages, and the operations performed on them.
+- **Metered usage.** Serverpod Cloud tracks your usage and bills you for the data you store, the data you read from storage, and the operations you perform.
 - **Going over a cap.** Caps come with the plan, and there is no setting that raises them. When a project goes over one, your server can no longer read or write any storage in the project, and public URLs stop serving. Listing, downloading and deleting keep working from the CLI and the console, so you can clear space.
 - **Getting access back.** Access returns once usage is back under the cap, the month rolls over for a monthly cap, or the project [moves to a plan](/cloud/concepts/plans-and-billing#change-your-projects-plan) that covers the usage. The check runs about once an hour, so it can take up to an hour. Deleting files helps when stored data is what you went over.
 
