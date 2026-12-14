@@ -11,7 +11,7 @@ description: Install App Studio on your computer, then let it set up Flutter, Se
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-App Studio sets up your development environment for you. Download it, and it installs Flutter, Serverpod, and the other tools you need to start building apps.
+App Studio sets up your development environment for you. Download and open it, and it installs Flutter, Serverpod, and the other tools you need to start building apps.
 
 ## Before you start
 

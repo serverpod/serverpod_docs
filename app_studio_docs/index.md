@@ -36,7 +36,7 @@ App Studio installs the development tools for you. All you need is your idea and
 App Studio doesn't include an AI coding editor. You bring the one you already use, such as Claude Code, Codex, or Cursor.
 
 - **People with an app idea:** Describe what you want to your agent in plain language. You don't need coding experience.
-- **Developers:** Try Flutter and Serverpod without setting up a development environment yourself. App Studio sets it up for you.
+- **Developers:** Try Flutter and Serverpod without setting up a development environment yourself.
 - **Startups and agencies:** Go from an idea to a live app.
 
 If you already have Flutter installed and prefer the terminal, use the [Serverpod Framework](/framework) instead.
