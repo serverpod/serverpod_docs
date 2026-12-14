@@ -56,6 +56,25 @@ $ npm run docusaurus docs:version X.X.X
 $ make version VERSION=X.X.X
 ```
 
+### Version rule
+
+The site keeps one docs version per major release. The latest release is served at the site root. Each older major keeps only its last minor, labeled with its major, such as 2.x. `docusaurus.config.js` derives the labels from `versions.json`, so a cut needs no config edits.
+
+When you cut a new minor, such as 4.3.0:
+
+1. Cut the version with `make version VERSION=4.3.0`.
+2. In the same PR, delete the previous minor. Remove its entry in `versions.json`, its `versioned_docs/version-4.2.0/` folder and its `versioned_sidebars/version-4.2.0-sidebars.json` file. Its pages were served at the site root, which the new minor takes over, so they need no new redirects. Add pages that moved between the two minors to `redirects.js` as usual.
+3. Run `npm run build`, then `node util/redirect_removed_versions.js`. The script updates the redirects of removed versions whose target page moved. If the build stops with "These paths are redirected to but do not exist", run the script anyway, because it fixes those entries.
+4. Run `npm run build` again, then `node util/verify_markdown_export.js`.
+
+When you cut a new major, such as 5.0.0:
+
+1. Cut the version. The last 4.x minor stays as the 4.x version and moves from the site root to its own path, such as `/4.3.0`.
+2. Run `npm run build`, then `node util/redirect_removed_versions.js`. The script points the redirects of removed 4.x versions at the kept 4.x version instead of the site root.
+3. Run `npm run build` again, then `node util/verify_markdown_export.js`.
+
+The redirects for removed versions live in `removed-version-redirects.json`. The script generates the file, so don't edit it by hand.
+
 ### Amend the latest version
 
 If you need to make changes to the latest version, you can do so by removing the latest version from `versions.json` and adding it again running the create version command with the same version number.
