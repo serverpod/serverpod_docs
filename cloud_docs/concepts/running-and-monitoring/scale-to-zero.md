@@ -73,7 +73,7 @@ By default, your app waits 20 seconds for an endpoint call and 5 seconds for a n
 
 ## Check whether your project is idling
 
-In the console, look under **STATUS** at the top of the project's page:
+In the console, look under **STATUS** at the top of the project's page.
 
 <!-- screenshot: cloud-console/project-status.png. Owner: docs team. Last verified: 2026-11-13 against console.serverpod.dev. -->
 ![The top of a project's page in the Serverpod Cloud console, where the status bar above the tabs shows a moon icon and Idling under STATUS.](/img/cloud-console/project-status.png)

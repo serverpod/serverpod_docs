@@ -30,5 +30,5 @@ Your project is automatically set up with default server domain names
 which begin with the project id. 
 
 For example if your project id is 'my-app', then your server can be accessed at:
-- Web:      https://my-app.serverpod.space/
-- API:      https://my-app.api.serverpod.space/
+- **Web:** https://my-app.serverpod.space/
+- **API:** https://my-app.api.serverpod.space/

@@ -24,7 +24,7 @@ Serverpod uses Redis for **distributed caching** and **PubSub** when running acr
 5. On the database page, open **REST API** or **Connect to your database** and note:
    - **Endpoint** (host)
    - **Port**
-   - **Password** (copy it; you will not see it again in full in some views).
+   - **Password** (copy it now, because some views don't show it in full again)
 
 Upstash enables TLS for all databases and does not allow disabling it, so you will set `SERVERPOD_REDIS_REQUIRE_SSL` to `true` below.
 
