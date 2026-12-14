@@ -31,14 +31,14 @@ The `allowedOrigins` list is required when `authCookie` is set. It backs the CSR
 
 Each field and its default:
 
-| Field         | Default                  | Purpose                                                        |
-| ------------- | ------------------------ | -------------------------------------------------------------- |
-| `name`        | `serverpod_auth`         | Name of the auth cookie.                                       |
-| `refreshName` | `<name>_refresh`         | Name of the JWT refresh cookie.                                |
-| `domain`      | host-only                | Set to `example.com` to share the cookie across subdomains.    |
-| `path`        | `/`                      | Cookie path; also the base path behind a reverse proxy.        |
-| `secure`      | `true`                   | Set to `false` only for `http://localhost` development.        |
-| `sameSite`    | `lax`                    | `lax`, `strict`, or `none` (`none` requires `secure`).         |
+| Field         | Default                  | Purpose                                                          |
+| ------------- | ------------------------ | ---------------------------------------------------------------- |
+| `name`        | `serverpod_auth`         | Name of the auth cookie.                                         |
+| `refreshName` | `<name>_refresh`         | Name of the JWT refresh cookie.                                  |
+| `domain`      | host-only                | Set to `example.com` to share the cookie across subdomains.      |
+| `path`        | `/`                      | Cookie path, which is also the base path behind a reverse proxy. |
+| `secure`      | `true`                   | Set to `false` only for `http://localhost` development.          |
+| `sameSite`    | `lax`                    | `lax`, `strict`, or `none` (`none` requires `secure`).           |
 
 Each field can also be set through environment variables (`SERVERPOD_AUTH_COOKIE_NAME`, `SERVERPOD_AUTH_COOKIE_REFRESH_NAME`, `SERVERPOD_AUTH_COOKIE_DOMAIN`, `SERVERPOD_AUTH_COOKIE_PATH`, `SERVERPOD_AUTH_COOKIE_SECURE`, `SERVERPOD_AUTH_COOKIE_SAME_SITE`, and `SERVERPOD_ALLOWED_ORIGINS`), which override the YAML values.
 
