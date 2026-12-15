@@ -44,7 +44,7 @@ This command starts a local development server and opens up a browser window. Mo
 
 ### Versions
 
-The site keeps one docs version per major release. The latest release is served at the site root. Each older major keeps only its last minor, labeled with its major, such as 2.x. `docusaurus.config.js` derives the labels from `versions.json`, so a cut needs no config edits.
+The site keeps every minor of the latest major, such as 4.0.0, 4.1.0, and 4.2.0. Each older major keeps only its last minor, such as 3.4.0 for 3.x. The latest release is served at the site root, and every other version at its own path, such as `/4.1.0`.
 
 Patch releases do not require a new docs version. Before you cut a version, make sure the documentation is up to date. The steps below use Make. Without Make, run `npm run docusaurus docs:version X.X.X` instead of `make version VERSION=X.X.X`.
 
@@ -56,20 +56,19 @@ Cut minors only for the latest major. `make version` copies the `docs/` folder, 
 
 To cut a new minor, such as 4.3.0:
 
-1. Cut the version with `make version VERSION=4.3.0`.
-2. In the same PR, delete the previous minor (4.2.0 in this example). Remove its entry in `versions.json`, its `versioned_docs/version-4.2.0/` folder, and its `versioned_sidebars/version-4.2.0-sidebars.json` file. You don't need redirects for 4.2.0, because its pages were served at the site root and 4.3.0 now serves that path.
-3. For each page whose path changed between 4.2.0 and 4.3.0, add a redirect to `redirects.js`.
-4. Run `npm run build`, then `node util/redirect_removed_versions.js`. The script updates the redirects of removed versions whose target page moved. If the build stops with "These paths are redirected to but do not exist", run the script anyway, because it fixes those entries.
-5. Run `npm run build` again, then `node util/verify_markdown_export.js`.
+1. Cut the version with `make version VERSION=4.3.0`. The previous minor (4.2.0 in this example) moves from the site root to `/4.2.0`.
+2. For each page whose path changed between 4.2.0 and 4.3.0, add a redirect to `redirects.js`.
+3. Run `npm run build`, then `node util/verify_markdown_export.js`.
 
 #### Cut a major version
 
 To cut a new major, such as 5.0.0:
 
-1. Cut the version with `make version VERSION=5.0.0`. The last 4.x minor stays as the 4.x version and moves from the site root to its own path, such as `/4.3.0`.
+1. Cut the version with `make version VERSION=5.0.0`. The last 4.x minor (4.3.0 in this example) moves from the site root to `/4.3.0`.
 2. For each page whose path changed between 4.3.0 and 5.0.0, add a redirect to `redirects.js`.
-3. Run `npm run build`, then `node util/redirect_removed_versions.js`. The script points the redirects of removed 4.x versions at the kept 4.x version instead of the site root.
-4. Run `npm run build` again, then `node util/verify_markdown_export.js`.
+3. Run `npm run build`, then `node util/redirect_removed_versions.js`. The script redirects every page of the other 4.x minors to the same page in 4.3.0, or to its introduction. It lists those minors under "Delete".
+4. Delete each listed minor. Remove its entry in `versions.json`, its `versioned_docs/version-X.X.X/` folder, and its `versioned_sidebars/version-X.X.X-sidebars.json` file.
+5. Run `npm run build` again, then `node util/verify_markdown_export.js`.
 
 #### Amend the latest version
 

@@ -14,12 +14,6 @@ import {
 const lightCodeTheme = themes.github;
 const darkCodeTheme = themes.dracula;
 
-const versionLabels = Object.fromEntries(
-  require('./versions.json')
-    .slice(1)
-    .map((name) => [name, {label: `${name.split('.')[0]}.x`}])
-);
-
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Serverpod',
@@ -51,7 +45,6 @@ const config = {
           sidebarPath: require.resolve('./sidebars.js'),
           editUrl: 'https://github.com/serverpod/serverpod_docs/tree/main/',
           breadcrumbs: false,
-          versions: versionLabels,
         },
         blog: false,
         theme: {

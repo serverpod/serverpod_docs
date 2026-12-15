@@ -34,7 +34,11 @@ for (const v of versions) {
     });
   }
 }
-const removing = versions.filter((v) => kept.get(majorOf(v.name)).name !== v.name);
+const latestMajor = majorOf(versions[0].name);
+const removing = versions.filter(
+  (v) => majorOf(v.name) !== latestMajor && kept.get(majorOf(v.name)).name !== v.name
+);
+const keptNames = new Set(versions.filter((v) => !removing.includes(v)).map((v) => v.name));
 
 const moved = new Map();
 for (const rule of moves) {
@@ -44,7 +48,9 @@ for (const rule of moves) {
 const froms = new Set();
 if (fs.existsSync(OUT)) {
   for (const rule of JSON.parse(fs.readFileSync(OUT, 'utf8'))) {
-    for (const from of [].concat(rule.from)) froms.add(from);
+    for (const from of [].concat(rule.from)) {
+      if (!keptNames.has(from.split('/')[1])) froms.add(from);
+    }
   }
 }
 const before = froms.size;
