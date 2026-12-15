@@ -6,7 +6,7 @@ description: Connect an AI coding agent to the Serverpod Cloud MCP server so it 
 
 # Connect an AI agent to your project
 
-Connect an AI coding agent, such as Claude Code, to the Serverpod Cloud MCP server, so that it can look up your projects while it helps you. The agent can check whether your server is up, find out why a deploy or an app build failed, and read your server logs. It can't change anything. Setup takes about five minutes.
+Connect an AI coding agent, such as Claude Code, Cursor, or Grok Build, to the Serverpod Cloud MCP server, so that it can look up your projects while it helps you. The agent can check whether your server is up, find out why a deploy or an app build failed, and read your server logs. It can't change anything. Setup takes about five minutes.
 
 [MCP](https://modelcontextprotocol.io) (Model Context Protocol) is the standard that AI agents use to call external tools. The Serverpod Cloud MCP server reads your deployed projects. It's separate from the MCP server that `serverpod start` runs for local development.
 
@@ -44,7 +44,9 @@ Every agent needs the same three settings:
 | Transport | Streamable HTTP |
 | Request header | `Authorization: Bearer <your-token>` |
 
-In Claude Code, run this command in your project folder, with your token in place of `<your-token>`:
+### Claude Code
+
+Run this command in your project folder, with your token in place of `<your-token>`:
 
 ```bash
 claude mcp add --transport http serverpod-cloud https://mcp.serverpod.dev/mcp \
@@ -53,7 +55,32 @@ claude mcp add --transport http serverpod-cloud https://mcp.serverpod.dev/mcp \
 
 The server is then available when you run Claude Code in that folder. Add `--scope user` to make it available in all your projects.
 
-In another agent, enter the three settings where the agent configures remote MCP servers. Its documentation has the exact format.
+### Grok Build or Cursor
+
+Add the server to `~/.cursor/mcp.json` in your home directory, with your token in place of `<your-token>`. Create the file if it isn't there:
+
+```json title="~/.cursor/mcp.json"
+{
+  "mcpServers": {
+    "serverpod-cloud": {
+      "url": "https://mcp.serverpod.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer <your-token>"
+      }
+    }
+  }
+}
+```
+
+That file keeps the token out of your repository and makes the server available in every project. If it already lists other servers, add the `serverpod-cloud` entry inside `mcpServers` and leave the rest in place.
+
+If your project already has a `.cursor/mcp.json` for local development, leave that file unchanged. The editor merges it with the file in your home directory.
+
+Save the file and restart the editor. Open **Customize** in the sidebar, click **MCPs**, and turn on `serverpod-cloud`. The Grok terminal reads this file as well. See [MCP in the Agents Window](https://docs.grok.com/build/agents-window/mcp) for how the editor loads it.
+
+### Another agent
+
+Enter the three settings where the agent configures remote MCP servers. Its documentation has the exact format.
 
 The server has no OAuth sign-in and doesn't accept requests from web pages. An agent that runs in a browser, or one that can only sign in with OAuth, can't connect.
 
@@ -65,7 +92,7 @@ Ask your agent:
 List my Serverpod Cloud projects.
 ```
 
-The agent calls the `list_projects` tool and answers with your projects and their status. In Claude Code, you can also run `/mcp` to see whether `serverpod-cloud` is connected.
+The agent calls the `list_projects` tool and answers with your projects and their status. In Claude Code, you can also run `/mcp` to see whether `serverpod-cloud` is connected. In Grok Build or Cursor, open **Customize**, click **MCPs**, and check that `serverpod-cloud` is on.
 
 ## Ask about your project
 
@@ -108,6 +135,8 @@ Remove the server from your agent. In Claude Code:
 ```bash
 claude mcp remove serverpod-cloud
 ```
+
+In Grok Build or Cursor, delete the `serverpod-cloud` entry from `~/.cursor/mcp.json` and restart the editor.
 
 Then revoke the token. Find its ID with `serverpod cloud auth list`:
 
