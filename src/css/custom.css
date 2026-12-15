@@ -813,16 +813,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 @media (min-width: 997px) {
-  /* The page hides its table of contents. Cap the content at 65rem with a
-     3rem margin on both sides, so it doesn't run to the edge of the window.
-     The page stays against the sidebar instead of centering. */
-  main > .container:has(.intro-code) {
-    max-width: 71rem;
-    margin-left: 0;
-    padding-left: 3rem;
-    padding-right: 3rem;
-  }
-
   /* The title and the start block share the left column, and the code
      example spans both rows on the right. Everything after them takes the
      full width. */
@@ -1611,17 +1601,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
  * Serverpod Cloud introduction page — the parts that only this page has: the
  * hero with the launch command and the mascots.
  *----------------------------------------------------------------------------*/
-
-@media (min-width: 997px) {
-  /* The page hides its table of contents. Cap the content at 65rem, so it
-     doesn't run to the edge of the window. The page stays against the
-     sidebar instead of centering, so the distance from the sidebar's line
-     to the content is the same at every window width. */
-  main > .container:has(.cloud-intro-hero) {
-    max-width: calc(65rem + 2 * var(--docs-page-gutter));
-    margin-left: 0;
-  }
-}
 
 .markdown:has(> .cloud-intro-hero) > header + p {
   font-size: 1.125rem;
