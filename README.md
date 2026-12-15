@@ -42,21 +42,35 @@ $ make start
 
 This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
 
-### Add version
+### Versions
 
-Note: Patch releases do not require adding a new docs version.
+The site keeps every minor of the latest major, such as 4.0.0, 4.1.0, and 4.2.0. Each older major keeps only its last minor, such as 3.4.0 for 3.x. The latest release is served at the site root, and every other version at its own path, such as `/4.1.0`.
 
-Make sure that the documentation is all up-to-date then run:
+Patch releases do not require a new docs version. Before you cut a version, make sure the documentation is up to date. The steps below use Make. Without Make, run `npm run docusaurus docs:version X.X.X` instead of `make version VERSION=X.X.X`.
 
-```bash
-# Using npm
-$ npm run docusaurus docs:version X.X.X
+The redirects for removed versions live in `removed-version-redirects.json`. The script `util/redirect_removed_versions.js` generates the file, so don't edit it by hand.
 
-# Or if you have Make installed, use this make command
-$ make version VERSION=X.X.X
-```
+#### Cut a minor version
 
-### Amend the latest version
+Cut minors only for the latest major. `make version` copies the `docs/` folder, which holds the latest major's docs.
+
+To cut a new minor, such as 4.3.0:
+
+1. Cut the version with `make version VERSION=4.3.0`. The previous minor (4.2.0 in this example) moves from the site root to `/4.2.0`.
+2. For each page whose path changed between 4.2.0 and 4.3.0, add a redirect to `redirects.js`.
+3. Run `npm run build`, then `node util/verify_markdown_export.js`.
+
+#### Cut a major version
+
+To cut a new major, such as 5.0.0:
+
+1. Cut the version with `make version VERSION=5.0.0`. The last 4.x minor (4.3.0 in this example) moves from the site root to `/4.3.0`.
+2. For each page whose path changed between 4.3.0 and 5.0.0, add a redirect to `redirects.js`.
+3. Run `npm run build`, then `node util/redirect_removed_versions.js`. The script redirects every page of the other 4.x minors to the same page in 4.3.0, or to its introduction. It lists those minors under "Delete".
+4. Delete each listed minor. Remove its entry in `versions.json`, its `versioned_docs/version-X.X.X/` folder, and its `versioned_sidebars/version-X.X.X-sidebars.json` file.
+5. Run `npm run build` again, then `node util/verify_markdown_export.js`.
+
+#### Amend the latest version
 
 If you need to make changes to the latest version, you can do so by removing the latest version from `versions.json` and adding it again running the create version command with the same version number.
 
@@ -70,7 +84,7 @@ $ make version VERSION=X.X.X
 
 ### Add redirects
 
-To maintain link integrity when relocating or renaming documentation pages, it's recommended to implement redirects. This is facilitated by the `@docusaurus/plugin-client-redirects` plugin. Redirects can be configured in the `docusaurus.config.js` file, within the `redirects` section of the plugin configuration.
+To maintain link integrity when relocating or renaming documentation pages, it's recommended to implement redirects. This is facilitated by the `@docusaurus/plugin-client-redirects` plugin. Redirects are configured in `redirects.js`.
 
 ### Deploy
 

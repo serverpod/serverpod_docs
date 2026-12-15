@@ -1,0 +1,2287 @@
+[
+  {
+    "from": [
+      "/1.0.0",
+      "/1.0.0/concepts/database-communication",
+      "/1.0.0/tutorials",
+      "/1.1.0",
+      "/1.1.0/concepts/database-communication",
+      "/1.1.0/tutorials",
+      "/1.1.1",
+      "/1.1.1/concepts/database-communication"
+    ],
+    "to": "/1.2.0"
+  },
+  {
+    "from": [
+      "/1.0.0/capabilities",
+      "/1.1.0/capabilities",
+      "/1.1.1/capabilities"
+    ],
+    "to": "/1.2.0/capabilities"
+  },
+  {
+    "from": [
+      "/1.1.1/concepts/authentication/basics"
+    ],
+    "to": "/1.2.0/concepts/authentication/basics"
+  },
+  {
+    "from": [
+      "/1.1.1/concepts/authentication/providers/apple"
+    ],
+    "to": "/1.2.0/concepts/authentication/providers/apple"
+  },
+  {
+    "from": [
+      "/1.1.1/concepts/authentication/providers/email"
+    ],
+    "to": "/1.2.0/concepts/authentication/providers/email"
+  },
+  {
+    "from": [
+      "/1.1.1/concepts/authentication/providers/firebase"
+    ],
+    "to": "/1.2.0/concepts/authentication/providers/firebase"
+  },
+  {
+    "from": [
+      "/1.1.1/concepts/authentication/providers/google"
+    ],
+    "to": "/1.2.0/concepts/authentication/providers/google"
+  },
+  {
+    "from": [
+      "/1.0.0/concepts/authentication",
+      "/1.1.0/concepts/authentication",
+      "/1.1.1/concepts/authentication/setup"
+    ],
+    "to": "/1.2.0/concepts/authentication/setup"
+  },
+  {
+    "from": [
+      "/1.1.1/concepts/authentication/working-with-users"
+    ],
+    "to": "/1.2.0/concepts/authentication/working-with-users"
+  },
+  {
+    "from": [
+      "/1.0.0/concepts/backward-compatibility",
+      "/1.1.0/concepts/backward-compatibility",
+      "/1.1.1/concepts/backward-compatibility"
+    ],
+    "to": "/1.2.0/concepts/backward-compatibility"
+  },
+  {
+    "from": [
+      "/1.0.0/concepts/caching",
+      "/1.1.0/concepts/caching",
+      "/1.1.1/concepts/caching"
+    ],
+    "to": "/1.2.0/concepts/caching"
+  },
+  {
+    "from": [
+      "/1.1.0/concepts/exceptions",
+      "/1.1.1/concepts/exceptions"
+    ],
+    "to": "/1.2.0/concepts/exceptions"
+  },
+  {
+    "from": [
+      "/1.0.0/concepts/file-uploads",
+      "/1.1.0/concepts/file-uploads",
+      "/1.1.1/concepts/file-uploads"
+    ],
+    "to": "/1.2.0/concepts/file-uploads"
+  },
+  {
+    "from": [
+      "/1.0.0/concepts/health-checks",
+      "/1.1.0/concepts/health-checks",
+      "/1.1.1/concepts/health-checks"
+    ],
+    "to": "/1.2.0/concepts/health-checks"
+  },
+  {
+    "from": [
+      "/1.0.0/concepts/logging",
+      "/1.1.0/concepts/logging",
+      "/1.1.1/concepts/logging"
+    ],
+    "to": "/1.2.0/concepts/logging"
+  },
+  {
+    "from": [
+      "/1.0.0/concepts/modules",
+      "/1.1.0/concepts/modules",
+      "/1.1.1/concepts/modules"
+    ],
+    "to": "/1.2.0/concepts/modules"
+  },
+  {
+    "from": [
+      "/1.0.0/concepts/serialization",
+      "/1.1.0/concepts/serialization",
+      "/1.1.1/concepts/serialization"
+    ],
+    "to": "/1.2.0/concepts/serialization"
+  },
+  {
+    "from": [
+      "/1.1.0/concepts/sessions",
+      "/1.1.1/concepts/sessions"
+    ],
+    "to": "/1.2.0/concepts/sessions"
+  },
+  {
+    "from": [
+      "/1.0.0/concepts/streams",
+      "/1.1.0/concepts/streams",
+      "/1.1.1/concepts/streams"
+    ],
+    "to": "/1.2.0/concepts/streams"
+  },
+  {
+    "from": [
+      "/1.0.0/concepts/webserver",
+      "/1.1.0/concepts/webserver",
+      "/1.1.1/concepts/webserver"
+    ],
+    "to": "/1.2.0/concepts/webserver"
+  },
+  {
+    "from": [
+      "/1.0.0/concepts/working-with-endpoints",
+      "/1.1.0/concepts/working-with-endpoints",
+      "/1.1.1/concepts/working-with-endpoints"
+    ],
+    "to": "/1.2.0/concepts/working-with-endpoints"
+  },
+  {
+    "from": [
+      "/1.0.0/contribute",
+      "/1.1.0/contribute",
+      "/1.1.1/contribute"
+    ],
+    "to": "/1.2.0/contribute"
+  },
+  {
+    "from": [
+      "/1.0.0/deployments/deploying-to-aws",
+      "/1.1.0/deployments/deploying-to-aws",
+      "/1.1.1/deployments/deploying-to-aws"
+    ],
+    "to": "/1.2.0/deployments/deploying-to-aws"
+  },
+  {
+    "from": [
+      "/1.1.0/deployments/deploying-to-gce-terraform",
+      "/1.1.1/deployments/deploying-to-gce-terraform"
+    ],
+    "to": "/1.2.0/deployments/deploying-to-gce-terraform"
+  },
+  {
+    "from": [
+      "/1.1.0/deployments/deploying-to-gcr-console",
+      "/1.1.1/deployments/deploying-to-gcr-console"
+    ],
+    "to": "/1.2.0/deployments/deploying-to-gcr-console"
+  },
+  {
+    "from": [
+      "/1.1.0/deployments/deployment-strategy",
+      "/1.1.1/deployments/deployment-strategy"
+    ],
+    "to": "/1.2.0/deployments/deployment-strategy"
+  },
+  {
+    "from": [
+      "/1.0.0/deployments/general",
+      "/1.1.0/deployments/general",
+      "/1.1.1/deployments/general"
+    ],
+    "to": "/1.2.0/deployments/general"
+  },
+  {
+    "from": [
+      "/1.1.1/get-started"
+    ],
+    "to": "/1.2.0/get-started"
+  },
+  {
+    "from": [
+      "/1.1.0/insights",
+      "/1.1.1/insights"
+    ],
+    "to": "/1.2.0/insights"
+  },
+  {
+    "from": [
+      "/1.0.0/roadmap",
+      "/1.1.0/roadmap",
+      "/1.1.1/roadmap"
+    ],
+    "to": "/1.2.0/roadmap"
+  },
+  {
+    "from": [
+      "/1.0.0/support",
+      "/1.1.0/support",
+      "/1.1.1/support"
+    ],
+    "to": "/1.2.0/support"
+  },
+  {
+    "from": [
+      "/1.1.1/tutorials/authentication"
+    ],
+    "to": "/1.2.0/tutorials/authentication"
+  },
+  {
+    "from": [
+      "/1.1.1/tutorials/code-example"
+    ],
+    "to": "/1.2.0/tutorials/code-example"
+  },
+  {
+    "from": [
+      "/1.1.1/tutorials/first-app"
+    ],
+    "to": "/1.2.0/tutorials/first-app"
+  },
+  {
+    "from": [
+      "/1.1.1/tutorials/videos"
+    ],
+    "to": "/1.2.0/tutorials/videos"
+  },
+  {
+    "from": [
+      "/2.0.0",
+      "/2.0.0/capabilities",
+      "/2.0.0/tools/cli",
+      "/2.0.0/tutorials/authentication",
+      "/2.0.0/tutorials/code-example",
+      "/2.0.0/tutorials/first-app",
+      "/2.0.0/tutorials/videos",
+      "/2.1.0",
+      "/2.1.0/capabilities",
+      "/2.1.0/get-started-with-mini",
+      "/2.1.0/tutorials/authentication",
+      "/2.1.0/tutorials/code-example",
+      "/2.1.0/tutorials/first-app",
+      "/2.1.0/tutorials/real-time-communication",
+      "/2.2.0",
+      "/2.2.0/capabilities",
+      "/2.2.0/get-started-with-mini",
+      "/2.2.0/tutorials/authentication",
+      "/2.2.0/tutorials/code-example",
+      "/2.2.0/tutorials/first-app",
+      "/2.2.0/tutorials/real-time-communication",
+      "/2.3.0",
+      "/2.3.0/capabilities",
+      "/2.3.0/get-started-with-mini",
+      "/2.3.0/tutorials/authentication",
+      "/2.3.0/tutorials/code-example",
+      "/2.3.0/tutorials/first-app",
+      "/2.3.0/tutorials/real-time-communication",
+      "/2.4.0",
+      "/2.4.0/capabilities",
+      "/2.4.0/get-started-with-mini",
+      "/2.4.0/tutorials/authentication",
+      "/2.4.0/tutorials/code-example",
+      "/2.4.0/tutorials/first-app",
+      "/2.4.0/tutorials/real-time-communication",
+      "/2.5.0",
+      "/2.5.0/capabilities",
+      "/2.5.0/get-started/creating-project",
+      "/2.5.0/get-started/get-started-with-mini",
+      "/2.5.0/get-started/next-steps",
+      "/2.5.0/get-started/overview",
+      "/2.5.0/get-started/serializing-data",
+      "/2.5.0/get-started/server-overview",
+      "/2.5.0/get-started/serverpod-vs-mini",
+      "/2.5.0/get-started/working-with-database",
+      "/2.5.0/get-started/working-with-endpoints",
+      "/2.5.0/tutorials/authentication",
+      "/2.5.0/tutorials/code-example",
+      "/2.5.0/tutorials/first-app",
+      "/2.5.0/tutorials/real-time-communication",
+      "/2.6.0",
+      "/2.6.0/capabilities",
+      "/2.6.0/get-started/creating-project",
+      "/2.6.0/get-started/get-started-with-mini",
+      "/2.6.0/get-started/next-steps",
+      "/2.6.0/get-started/overview",
+      "/2.6.0/get-started/serializing-data",
+      "/2.6.0/get-started/server-overview",
+      "/2.6.0/get-started/serverpod-vs-mini",
+      "/2.6.0/get-started/working-with-database",
+      "/2.6.0/get-started/working-with-endpoints",
+      "/2.6.0/tutorials/authentication",
+      "/2.6.0/tutorials/code-example",
+      "/2.6.0/tutorials/first-app",
+      "/2.6.0/tutorials/real-time-communication",
+      "/2.7.0",
+      "/2.7.0/tutorials/authentication",
+      "/2.7.0/tutorials/code-example",
+      "/2.7.0/tutorials/first-app",
+      "/2.7.0/tutorials/real-time-communication",
+      "/2.8.0",
+      "/2.8.0/tutorials/authentication",
+      "/2.8.0/tutorials/code-example",
+      "/2.8.0/tutorials/first-app",
+      "/2.8.0/tutorials/real-time-communication"
+    ],
+    "to": "/2.9.0"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/authentication/basics",
+      "/2.1.0/concepts/authentication/basics",
+      "/2.2.0/concepts/authentication/basics",
+      "/2.3.0/concepts/authentication/basics",
+      "/2.4.0/concepts/authentication/basics",
+      "/2.5.0/concepts/authentication/basics",
+      "/2.6.0/concepts/authentication/basics",
+      "/2.7.0/concepts/authentication/basics",
+      "/2.8.0/concepts/authentication/basics"
+    ],
+    "to": "/2.9.0/concepts/authentication/basics"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/authentication/custom-overrides",
+      "/2.1.0/concepts/authentication/custom-overrides",
+      "/2.2.0/concepts/authentication/custom-overrides",
+      "/2.3.0/concepts/authentication/custom-overrides",
+      "/2.4.0/concepts/authentication/custom-overrides",
+      "/2.5.0/concepts/authentication/custom-overrides",
+      "/2.6.0/concepts/authentication/custom-overrides",
+      "/2.7.0/concepts/authentication/custom-overrides",
+      "/2.8.0/concepts/authentication/custom-overrides"
+    ],
+    "to": "/2.9.0/concepts/authentication/custom-overrides"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/authentication/providers/apple",
+      "/2.1.0/concepts/authentication/providers/apple",
+      "/2.2.0/concepts/authentication/providers/apple",
+      "/2.3.0/concepts/authentication/providers/apple",
+      "/2.4.0/concepts/authentication/providers/apple",
+      "/2.5.0/concepts/authentication/providers/apple",
+      "/2.6.0/concepts/authentication/providers/apple",
+      "/2.7.0/concepts/authentication/providers/apple",
+      "/2.8.0/concepts/authentication/providers/apple"
+    ],
+    "to": "/2.9.0/concepts/authentication/providers/apple"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/authentication/providers/custom-providers",
+      "/2.1.0/concepts/authentication/providers/custom-providers",
+      "/2.2.0/concepts/authentication/providers/custom-providers",
+      "/2.3.0/concepts/authentication/providers/custom-providers",
+      "/2.4.0/concepts/authentication/providers/custom-providers",
+      "/2.5.0/concepts/authentication/providers/custom-providers",
+      "/2.6.0/concepts/authentication/providers/custom-providers",
+      "/2.7.0/concepts/authentication/providers/custom-providers",
+      "/2.8.0/concepts/authentication/providers/custom-providers"
+    ],
+    "to": "/2.9.0/concepts/authentication/providers/custom-providers"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/authentication/providers/email",
+      "/2.1.0/concepts/authentication/providers/email",
+      "/2.2.0/concepts/authentication/providers/email",
+      "/2.3.0/concepts/authentication/providers/email",
+      "/2.4.0/concepts/authentication/providers/email",
+      "/2.5.0/concepts/authentication/providers/email",
+      "/2.6.0/concepts/authentication/providers/email",
+      "/2.7.0/concepts/authentication/providers/email",
+      "/2.8.0/concepts/authentication/providers/email"
+    ],
+    "to": "/2.9.0/concepts/authentication/providers/email"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/authentication/providers/firebase",
+      "/2.1.0/concepts/authentication/providers/firebase",
+      "/2.2.0/concepts/authentication/providers/firebase",
+      "/2.3.0/concepts/authentication/providers/firebase",
+      "/2.4.0/concepts/authentication/providers/firebase",
+      "/2.5.0/concepts/authentication/providers/firebase",
+      "/2.6.0/concepts/authentication/providers/firebase",
+      "/2.7.0/concepts/authentication/providers/firebase",
+      "/2.8.0/concepts/authentication/providers/firebase"
+    ],
+    "to": "/2.9.0/concepts/authentication/providers/firebase"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/authentication/providers/google",
+      "/2.1.0/concepts/authentication/providers/google",
+      "/2.2.0/concepts/authentication/providers/google",
+      "/2.3.0/concepts/authentication/providers/google",
+      "/2.4.0/concepts/authentication/providers/google",
+      "/2.5.0/concepts/authentication/providers/google",
+      "/2.6.0/concepts/authentication/providers/google",
+      "/2.7.0/concepts/authentication/providers/google",
+      "/2.8.0/concepts/authentication/providers/google"
+    ],
+    "to": "/2.9.0/concepts/authentication/providers/google"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/authentication/setup",
+      "/2.1.0/concepts/authentication/setup",
+      "/2.2.0/concepts/authentication/setup",
+      "/2.3.0/concepts/authentication/setup",
+      "/2.4.0/concepts/authentication/setup",
+      "/2.5.0/concepts/authentication/setup",
+      "/2.6.0/concepts/authentication/setup",
+      "/2.7.0/concepts/authentication/setup",
+      "/2.8.0/concepts/authentication/setup"
+    ],
+    "to": "/2.9.0/concepts/authentication/setup"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/authentication/working-with-users",
+      "/2.1.0/concepts/authentication/working-with-users",
+      "/2.2.0/concepts/authentication/working-with-users",
+      "/2.3.0/concepts/authentication/working-with-users",
+      "/2.4.0/concepts/authentication/working-with-users",
+      "/2.5.0/concepts/authentication/working-with-users",
+      "/2.6.0/concepts/authentication/working-with-users",
+      "/2.7.0/concepts/authentication/working-with-users",
+      "/2.8.0/concepts/authentication/working-with-users"
+    ],
+    "to": "/2.9.0/concepts/authentication/working-with-users"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/backward-compatibility",
+      "/2.1.0/concepts/backward-compatibility",
+      "/2.2.0/concepts/backward-compatibility",
+      "/2.3.0/concepts/backward-compatibility",
+      "/2.4.0/concepts/backward-compatibility",
+      "/2.5.0/concepts/backward-compatibility",
+      "/2.6.0/concepts/backward-compatibility",
+      "/2.7.0/concepts/backward-compatibility",
+      "/2.8.0/concepts/backward-compatibility"
+    ],
+    "to": "/2.9.0/concepts/backward-compatibility"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/caching",
+      "/2.1.0/concepts/caching",
+      "/2.2.0/concepts/caching",
+      "/2.3.0/concepts/caching",
+      "/2.4.0/concepts/caching",
+      "/2.5.0/concepts/caching",
+      "/2.6.0/concepts/caching",
+      "/2.7.0/concepts/caching",
+      "/2.8.0/concepts/caching"
+    ],
+    "to": "/2.9.0/concepts/caching"
+  },
+  {
+    "from": [
+      "/2.1.0/concepts/configuration",
+      "/2.2.0/concepts/configuration",
+      "/2.3.0/concepts/configuration",
+      "/2.4.0/concepts/configuration",
+      "/2.5.0/concepts/configuration",
+      "/2.6.0/concepts/configuration",
+      "/2.7.0/concepts/configuration",
+      "/2.8.0/concepts/configuration"
+    ],
+    "to": "/2.9.0/concepts/configuration"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/connection",
+      "/2.1.0/concepts/database/connection",
+      "/2.2.0/concepts/database/connection",
+      "/2.3.0/concepts/database/connection",
+      "/2.4.0/concepts/database/connection",
+      "/2.5.0/concepts/database/connection",
+      "/2.6.0/concepts/database/connection",
+      "/2.7.0/concepts/database/connection",
+      "/2.8.0/concepts/database/connection"
+    ],
+    "to": "/2.9.0/concepts/database/connection"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/crud",
+      "/2.1.0/concepts/database/crud",
+      "/2.2.0/concepts/database/crud",
+      "/2.3.0/concepts/database/crud",
+      "/2.4.0/concepts/database/crud",
+      "/2.5.0/concepts/database/crud",
+      "/2.6.0/concepts/database/crud",
+      "/2.7.0/concepts/database/crud",
+      "/2.8.0/concepts/database/crud"
+    ],
+    "to": "/2.9.0/concepts/database/crud"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/filter",
+      "/2.1.0/concepts/database/filter",
+      "/2.2.0/concepts/database/filter",
+      "/2.3.0/concepts/database/filter",
+      "/2.4.0/concepts/database/filter",
+      "/2.5.0/concepts/database/filter",
+      "/2.6.0/concepts/database/filter",
+      "/2.7.0/concepts/database/filter",
+      "/2.8.0/concepts/database/filter"
+    ],
+    "to": "/2.9.0/concepts/database/filter"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/indexing",
+      "/2.1.0/concepts/database/indexing",
+      "/2.2.0/concepts/database/indexing",
+      "/2.3.0/concepts/database/indexing",
+      "/2.4.0/concepts/database/indexing",
+      "/2.5.0/concepts/database/indexing",
+      "/2.6.0/concepts/database/indexing",
+      "/2.7.0/concepts/database/indexing",
+      "/2.8.0/concepts/database/indexing"
+    ],
+    "to": "/2.9.0/concepts/database/indexing"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/migrations",
+      "/2.1.0/concepts/database/migrations",
+      "/2.2.0/concepts/database/migrations",
+      "/2.3.0/concepts/database/migrations",
+      "/2.4.0/concepts/database/migrations",
+      "/2.5.0/concepts/database/migrations",
+      "/2.6.0/concepts/database/migrations",
+      "/2.7.0/concepts/database/migrations",
+      "/2.8.0/concepts/database/migrations"
+    ],
+    "to": "/2.9.0/concepts/database/migrations"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/models",
+      "/2.1.0/concepts/database/models",
+      "/2.2.0/concepts/database/models",
+      "/2.3.0/concepts/database/models",
+      "/2.4.0/concepts/database/models",
+      "/2.5.0/concepts/database/models",
+      "/2.6.0/concepts/database/models",
+      "/2.7.0/concepts/database/models",
+      "/2.8.0/concepts/database/models"
+    ],
+    "to": "/2.9.0/concepts/database/models"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/pagination",
+      "/2.1.0/concepts/database/pagination",
+      "/2.2.0/concepts/database/pagination",
+      "/2.3.0/concepts/database/pagination",
+      "/2.4.0/concepts/database/pagination",
+      "/2.5.0/concepts/database/pagination",
+      "/2.6.0/concepts/database/pagination",
+      "/2.7.0/concepts/database/pagination",
+      "/2.8.0/concepts/database/pagination"
+    ],
+    "to": "/2.9.0/concepts/database/pagination"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/raw-access",
+      "/2.1.0/concepts/database/raw-access",
+      "/2.2.0/concepts/database/raw-access",
+      "/2.3.0/concepts/database/raw-access",
+      "/2.4.0/concepts/database/raw-access",
+      "/2.5.0/concepts/database/raw-access",
+      "/2.6.0/concepts/database/raw-access",
+      "/2.7.0/concepts/database/raw-access",
+      "/2.8.0/concepts/database/raw-access"
+    ],
+    "to": "/2.9.0/concepts/database/raw-access"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/relation-queries",
+      "/2.1.0/concepts/database/relation-queries",
+      "/2.2.0/concepts/database/relation-queries",
+      "/2.3.0/concepts/database/relation-queries",
+      "/2.4.0/concepts/database/relation-queries",
+      "/2.5.0/concepts/database/relation-queries",
+      "/2.6.0/concepts/database/relation-queries",
+      "/2.7.0/concepts/database/relation-queries",
+      "/2.8.0/concepts/database/relation-queries"
+    ],
+    "to": "/2.9.0/concepts/database/relation-queries"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/relations/many-to-many",
+      "/2.1.0/concepts/database/relations/many-to-many",
+      "/2.2.0/concepts/database/relations/many-to-many",
+      "/2.3.0/concepts/database/relations/many-to-many",
+      "/2.4.0/concepts/database/relations/many-to-many",
+      "/2.5.0/concepts/database/relations/many-to-many",
+      "/2.6.0/concepts/database/relations/many-to-many",
+      "/2.7.0/concepts/database/relations/many-to-many",
+      "/2.8.0/concepts/database/relations/many-to-many"
+    ],
+    "to": "/2.9.0/concepts/database/relations/many-to-many"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/relations/modules",
+      "/2.1.0/concepts/database/relations/modules",
+      "/2.2.0/concepts/database/relations/modules",
+      "/2.3.0/concepts/database/relations/modules",
+      "/2.4.0/concepts/database/relations/modules",
+      "/2.5.0/concepts/database/relations/modules",
+      "/2.6.0/concepts/database/relations/modules",
+      "/2.7.0/concepts/database/relations/modules",
+      "/2.8.0/concepts/database/relations/modules"
+    ],
+    "to": "/2.9.0/concepts/database/relations/modules"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/relations/one-to-many",
+      "/2.1.0/concepts/database/relations/one-to-many",
+      "/2.2.0/concepts/database/relations/one-to-many",
+      "/2.3.0/concepts/database/relations/one-to-many",
+      "/2.4.0/concepts/database/relations/one-to-many",
+      "/2.5.0/concepts/database/relations/one-to-many",
+      "/2.6.0/concepts/database/relations/one-to-many",
+      "/2.7.0/concepts/database/relations/one-to-many",
+      "/2.8.0/concepts/database/relations/one-to-many"
+    ],
+    "to": "/2.9.0/concepts/database/relations/one-to-many"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/relations/one-to-one",
+      "/2.1.0/concepts/database/relations/one-to-one",
+      "/2.2.0/concepts/database/relations/one-to-one",
+      "/2.3.0/concepts/database/relations/one-to-one",
+      "/2.4.0/concepts/database/relations/one-to-one",
+      "/2.5.0/concepts/database/relations/one-to-one",
+      "/2.6.0/concepts/database/relations/one-to-one",
+      "/2.7.0/concepts/database/relations/one-to-one",
+      "/2.8.0/concepts/database/relations/one-to-one"
+    ],
+    "to": "/2.9.0/concepts/database/relations/one-to-one"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/relations/referential-actions",
+      "/2.1.0/concepts/database/relations/referential-actions",
+      "/2.2.0/concepts/database/relations/referential-actions",
+      "/2.3.0/concepts/database/relations/referential-actions",
+      "/2.4.0/concepts/database/relations/referential-actions",
+      "/2.5.0/concepts/database/relations/referential-actions",
+      "/2.6.0/concepts/database/relations/referential-actions",
+      "/2.7.0/concepts/database/relations/referential-actions",
+      "/2.8.0/concepts/database/relations/referential-actions"
+    ],
+    "to": "/2.9.0/concepts/database/relations/referential-actions"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/relations/self-relations",
+      "/2.1.0/concepts/database/relations/self-relations",
+      "/2.2.0/concepts/database/relations/self-relations",
+      "/2.3.0/concepts/database/relations/self-relations",
+      "/2.4.0/concepts/database/relations/self-relations",
+      "/2.5.0/concepts/database/relations/self-relations",
+      "/2.6.0/concepts/database/relations/self-relations",
+      "/2.7.0/concepts/database/relations/self-relations",
+      "/2.8.0/concepts/database/relations/self-relations"
+    ],
+    "to": "/2.9.0/concepts/database/relations/self-relations"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/sort",
+      "/2.1.0/concepts/database/sort",
+      "/2.2.0/concepts/database/sort",
+      "/2.3.0/concepts/database/sort",
+      "/2.4.0/concepts/database/sort",
+      "/2.5.0/concepts/database/sort",
+      "/2.6.0/concepts/database/sort",
+      "/2.7.0/concepts/database/sort",
+      "/2.8.0/concepts/database/sort"
+    ],
+    "to": "/2.9.0/concepts/database/sort"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/database/transactions",
+      "/2.1.0/concepts/database/transactions",
+      "/2.2.0/concepts/database/transactions",
+      "/2.3.0/concepts/database/transactions",
+      "/2.4.0/concepts/database/transactions",
+      "/2.5.0/concepts/database/transactions",
+      "/2.6.0/concepts/database/transactions",
+      "/2.7.0/concepts/database/transactions",
+      "/2.8.0/concepts/database/transactions"
+    ],
+    "to": "/2.9.0/concepts/database/transactions"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/exceptions",
+      "/2.1.0/concepts/exceptions",
+      "/2.2.0/concepts/exceptions",
+      "/2.3.0/concepts/exceptions",
+      "/2.4.0/concepts/exceptions",
+      "/2.5.0/concepts/exceptions",
+      "/2.6.0/concepts/exceptions",
+      "/2.7.0/concepts/exceptions",
+      "/2.8.0/concepts/exceptions"
+    ],
+    "to": "/2.9.0/concepts/exceptions"
+  },
+  {
+    "from": [
+      "/2.2.0/concepts/experimental",
+      "/2.3.0/concepts/experimental",
+      "/2.4.0/concepts/experimental",
+      "/2.5.0/concepts/experimental",
+      "/2.6.0/concepts/experimental",
+      "/2.7.0/concepts/experimental",
+      "/2.8.0/concepts/experimental"
+    ],
+    "to": "/2.9.0/concepts/experimental"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/file-uploads",
+      "/2.1.0/concepts/file-uploads",
+      "/2.2.0/concepts/file-uploads",
+      "/2.3.0/concepts/file-uploads",
+      "/2.4.0/concepts/file-uploads",
+      "/2.5.0/concepts/file-uploads",
+      "/2.6.0/concepts/file-uploads",
+      "/2.7.0/concepts/file-uploads",
+      "/2.8.0/concepts/file-uploads"
+    ],
+    "to": "/2.9.0/concepts/file-uploads"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/health-checks",
+      "/2.1.0/concepts/health-checks",
+      "/2.2.0/concepts/health-checks",
+      "/2.3.0/concepts/health-checks",
+      "/2.4.0/concepts/health-checks",
+      "/2.5.0/concepts/health-checks",
+      "/2.6.0/concepts/health-checks",
+      "/2.7.0/concepts/health-checks",
+      "/2.8.0/concepts/health-checks"
+    ],
+    "to": "/2.9.0/concepts/health-checks"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/logging",
+      "/2.1.0/concepts/logging",
+      "/2.2.0/concepts/logging",
+      "/2.3.0/concepts/logging",
+      "/2.4.0/concepts/logging",
+      "/2.5.0/concepts/logging",
+      "/2.6.0/concepts/logging",
+      "/2.7.0/concepts/logging",
+      "/2.8.0/concepts/logging"
+    ],
+    "to": "/2.9.0/concepts/logging"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/models",
+      "/2.1.0/concepts/models",
+      "/2.2.0/concepts/models",
+      "/2.3.0/concepts/models",
+      "/2.4.0/concepts/models",
+      "/2.5.0/concepts/models",
+      "/2.6.0/concepts/models",
+      "/2.7.0/concepts/models",
+      "/2.8.0/concepts/models"
+    ],
+    "to": "/2.9.0/concepts/models"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/modules",
+      "/2.1.0/concepts/modules",
+      "/2.2.0/concepts/modules",
+      "/2.3.0/concepts/modules",
+      "/2.4.0/concepts/modules",
+      "/2.5.0/concepts/modules",
+      "/2.6.0/concepts/modules",
+      "/2.7.0/concepts/modules",
+      "/2.8.0/concepts/modules"
+    ],
+    "to": "/2.9.0/concepts/modules"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/scheduling",
+      "/2.1.0/concepts/scheduling",
+      "/2.2.0/concepts/scheduling",
+      "/2.3.0/concepts/scheduling",
+      "/2.4.0/concepts/scheduling",
+      "/2.5.0/concepts/scheduling",
+      "/2.6.0/concepts/scheduling",
+      "/2.7.0/concepts/scheduling",
+      "/2.8.0/concepts/scheduling"
+    ],
+    "to": "/2.9.0/concepts/scheduling"
+  },
+  {
+    "from": [
+      "/2.4.0/concepts/security-configuration",
+      "/2.5.0/concepts/security-configuration",
+      "/2.6.0/concepts/security-configuration",
+      "/2.7.0/concepts/security-configuration",
+      "/2.8.0/concepts/security-configuration"
+    ],
+    "to": "/2.9.0/concepts/security-configuration"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/serialization",
+      "/2.1.0/concepts/serialization",
+      "/2.2.0/concepts/serialization",
+      "/2.3.0/concepts/serialization",
+      "/2.4.0/concepts/serialization",
+      "/2.5.0/concepts/serialization",
+      "/2.6.0/concepts/serialization",
+      "/2.7.0/concepts/serialization",
+      "/2.8.0/concepts/serialization"
+    ],
+    "to": "/2.9.0/concepts/serialization"
+  },
+  {
+    "from": [
+      "/2.1.0/concepts/server-events",
+      "/2.2.0/concepts/server-events",
+      "/2.3.0/concepts/server-events",
+      "/2.4.0/concepts/server-events",
+      "/2.5.0/concepts/server-events",
+      "/2.6.0/concepts/server-events",
+      "/2.7.0/concepts/server-events",
+      "/2.8.0/concepts/server-events"
+    ],
+    "to": "/2.9.0/concepts/server-events"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/sessions",
+      "/2.1.0/concepts/sessions",
+      "/2.2.0/concepts/sessions",
+      "/2.3.0/concepts/sessions",
+      "/2.4.0/concepts/sessions",
+      "/2.5.0/concepts/sessions",
+      "/2.6.0/concepts/sessions",
+      "/2.7.0/concepts/sessions",
+      "/2.8.0/concepts/sessions"
+    ],
+    "to": "/2.9.0/concepts/sessions"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/streams",
+      "/2.1.0/concepts/streams",
+      "/2.2.0/concepts/streams",
+      "/2.3.0/concepts/streams",
+      "/2.4.0/concepts/streams",
+      "/2.5.0/concepts/streams",
+      "/2.6.0/concepts/streams",
+      "/2.7.0/concepts/streams",
+      "/2.8.0/concepts/streams"
+    ],
+    "to": "/2.9.0/concepts/streams"
+  },
+  {
+    "from": [
+      "/2.2.0/concepts/testing/advanced-examples",
+      "/2.3.0/concepts/testing/advanced-examples",
+      "/2.4.0/concepts/testing/advanced-examples",
+      "/2.5.0/concepts/testing/advanced-examples",
+      "/2.6.0/concepts/testing/advanced-examples",
+      "/2.7.0/concepts/testing/advanced-examples",
+      "/2.8.0/concepts/testing/advanced-examples"
+    ],
+    "to": "/2.9.0/concepts/testing/advanced-examples"
+  },
+  {
+    "from": [
+      "/2.2.0/concepts/testing/best-practises",
+      "/2.3.0/concepts/testing/best-practises",
+      "/2.4.0/concepts/testing/best-practises",
+      "/2.5.0/concepts/testing/best-practises",
+      "/2.6.0/concepts/testing/best-practises",
+      "/2.7.0/concepts/testing/best-practises",
+      "/2.8.0/concepts/testing/best-practises"
+    ],
+    "to": "/2.9.0/concepts/testing/best-practises"
+  },
+  {
+    "from": [
+      "/2.2.0/concepts/testing/get-started",
+      "/2.3.0/concepts/testing/get-started",
+      "/2.4.0/concepts/testing/get-started",
+      "/2.5.0/concepts/testing/get-started",
+      "/2.6.0/concepts/testing/get-started",
+      "/2.7.0/concepts/testing/get-started",
+      "/2.8.0/concepts/testing/get-started"
+    ],
+    "to": "/2.9.0/concepts/testing/get-started"
+  },
+  {
+    "from": [
+      "/2.2.0/concepts/testing/the-basics",
+      "/2.3.0/concepts/testing/the-basics",
+      "/2.4.0/concepts/testing/the-basics",
+      "/2.5.0/concepts/testing/the-basics",
+      "/2.6.0/concepts/testing/the-basics",
+      "/2.7.0/concepts/testing/the-basics",
+      "/2.8.0/concepts/testing/the-basics"
+    ],
+    "to": "/2.9.0/concepts/testing/the-basics"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/webserver",
+      "/2.1.0/concepts/webserver",
+      "/2.2.0/concepts/webserver",
+      "/2.3.0/concepts/webserver",
+      "/2.4.0/concepts/webserver",
+      "/2.5.0/concepts/webserver",
+      "/2.6.0/concepts/webserver",
+      "/2.7.0/concepts/webserver",
+      "/2.8.0/concepts/webserver"
+    ],
+    "to": "/2.9.0/concepts/webserver"
+  },
+  {
+    "from": [
+      "/2.0.0/concepts/working-with-endpoints",
+      "/2.1.0/concepts/working-with-endpoints",
+      "/2.2.0/concepts/working-with-endpoints",
+      "/2.3.0/concepts/working-with-endpoints",
+      "/2.4.0/concepts/working-with-endpoints",
+      "/2.5.0/concepts/working-with-endpoints",
+      "/2.6.0/concepts/working-with-endpoints",
+      "/2.7.0/concepts/working-with-endpoints",
+      "/2.8.0/concepts/working-with-endpoints"
+    ],
+    "to": "/2.9.0/concepts/working-with-endpoints"
+  },
+  {
+    "from": [
+      "/2.0.0/contribute",
+      "/2.0.0/roadmap",
+      "/2.1.0/contribute",
+      "/2.2.0/contribute",
+      "/2.3.0/contribute",
+      "/2.4.0/contribute",
+      "/2.5.0/contribute",
+      "/2.6.0/contribute",
+      "/2.7.0/contribute",
+      "/2.8.0/contribute"
+    ],
+    "to": "/2.9.0/contribute"
+  },
+  {
+    "from": [
+      "/2.3.0/deployments/community-supported-deployments",
+      "/2.4.0/deployments/community-supported-deployments",
+      "/2.5.0/deployments/community-supported-deployments",
+      "/2.6.0/deployments/community-supported-deployments",
+      "/2.7.0/deployments/community-supported-deployments",
+      "/2.8.0/deployments/community-supported-deployments"
+    ],
+    "to": "/2.9.0/deployments/community-supported-deployments"
+  },
+  {
+    "from": [
+      "/2.0.0/deployments/deploying-to-aws",
+      "/2.1.0/deployments/deploying-to-aws",
+      "/2.2.0/deployments/deploying-to-aws",
+      "/2.3.0/deployments/deploying-to-aws",
+      "/2.4.0/deployments/deploying-to-aws",
+      "/2.5.0/deployments/deploying-to-aws",
+      "/2.6.0/deployments/deploying-to-aws",
+      "/2.7.0/deployments/deploying-to-aws",
+      "/2.8.0/deployments/deploying-to-aws"
+    ],
+    "to": "/2.9.0/deployments/deploying-to-aws"
+  },
+  {
+    "from": [
+      "/2.0.0/deployments/deploying-to-gce-terraform",
+      "/2.1.0/deployments/deploying-to-gce-terraform",
+      "/2.2.0/deployments/deploying-to-gce-terraform",
+      "/2.3.0/deployments/deploying-to-gce-terraform",
+      "/2.4.0/deployments/deploying-to-gce-terraform",
+      "/2.5.0/deployments/deploying-to-gce-terraform",
+      "/2.6.0/deployments/deploying-to-gce-terraform",
+      "/2.7.0/deployments/deploying-to-gce-terraform",
+      "/2.8.0/deployments/deploying-to-gce-terraform"
+    ],
+    "to": "/2.9.0/deployments/deploying-to-gce-terraform"
+  },
+  {
+    "from": [
+      "/2.0.0/deployments/deploying-to-gcr-console",
+      "/2.1.0/deployments/deploying-to-gcr-console",
+      "/2.2.0/deployments/deploying-to-gcr-console",
+      "/2.3.0/deployments/deploying-to-gcr-console",
+      "/2.4.0/deployments/deploying-to-gcr-console",
+      "/2.5.0/deployments/deploying-to-gcr-console",
+      "/2.6.0/deployments/deploying-to-gcr-console",
+      "/2.7.0/deployments/deploying-to-gcr-console",
+      "/2.8.0/deployments/deploying-to-gcr-console"
+    ],
+    "to": "/2.9.0/deployments/deploying-to-gcr-console"
+  },
+  {
+    "from": [
+      "/2.0.0/deployments/deployment-strategy",
+      "/2.1.0/deployments/deployment-strategy",
+      "/2.2.0/deployments/deployment-strategy",
+      "/2.3.0/deployments/deployment-strategy",
+      "/2.4.0/deployments/deployment-strategy",
+      "/2.5.0/deployments/deployment-strategy",
+      "/2.6.0/deployments/deployment-strategy",
+      "/2.7.0/deployments/deployment-strategy",
+      "/2.8.0/deployments/deployment-strategy"
+    ],
+    "to": "/2.9.0/deployments/deployment-strategy"
+  },
+  {
+    "from": [
+      "/2.0.0/deployments/general",
+      "/2.1.0/deployments/general",
+      "/2.2.0/deployments/general",
+      "/2.3.0/deployments/general",
+      "/2.4.0/deployments/general",
+      "/2.5.0/deployments/general",
+      "/2.6.0/deployments/general",
+      "/2.7.0/deployments/general",
+      "/2.8.0/deployments/general"
+    ],
+    "to": "/2.9.0/deployments/general"
+  },
+  {
+    "from": [
+      "/2.0.0/get-started",
+      "/2.1.0/get-started",
+      "/2.2.0/get-started",
+      "/2.3.0/get-started",
+      "/2.4.0/get-started",
+      "/2.7.0/get-started/creating-endpoints",
+      "/2.8.0/get-started/creating-endpoints"
+    ],
+    "to": "/2.9.0/get-started/creating-endpoints"
+  },
+  {
+    "from": [
+      "/2.7.0/get-started/deployment",
+      "/2.8.0/get-started/deployment"
+    ],
+    "to": "/2.9.0/get-started/deployment"
+  },
+  {
+    "from": [
+      "/2.7.0/get-started/models-and-data",
+      "/2.8.0/get-started/models-and-data"
+    ],
+    "to": "/2.9.0/get-started/models-and-data"
+  },
+  {
+    "from": [
+      "/2.7.0/get-started/working-with-the-database",
+      "/2.8.0/get-started/working-with-the-database"
+    ],
+    "to": "/2.9.0/get-started/working-with-the-database"
+  },
+  {
+    "from": [
+      "/2.7.0/overview",
+      "/2.8.0/overview"
+    ],
+    "to": "/2.9.0/overview"
+  },
+  {
+    "from": [
+      "/2.7.0/serverpod-mini",
+      "/2.8.0/serverpod-mini"
+    ],
+    "to": "/2.9.0/serverpod-mini"
+  },
+  {
+    "from": [
+      "/2.0.0/support",
+      "/2.1.0/support",
+      "/2.2.0/support",
+      "/2.3.0/support",
+      "/2.4.0/support",
+      "/2.5.0/support",
+      "/2.6.0/support",
+      "/2.7.0/support",
+      "/2.8.0/support"
+    ],
+    "to": "/2.9.0/support"
+  },
+  {
+    "from": [
+      "/2.0.0/tools/insights",
+      "/2.1.0/tools/insights",
+      "/2.2.0/tools/insights",
+      "/2.3.0/tools/insights",
+      "/2.4.0/tools/insights",
+      "/2.5.0/tools/insights",
+      "/2.6.0/tools/insights",
+      "/2.7.0/tools/insights",
+      "/2.8.0/tools/insights"
+    ],
+    "to": "/2.9.0/tools/insights"
+  },
+  {
+    "from": [
+      "/2.0.0/tools/lsp",
+      "/2.1.0/tools/lsp",
+      "/2.2.0/tools/lsp",
+      "/2.3.0/tools/lsp",
+      "/2.4.0/tools/lsp",
+      "/2.5.0/tools/lsp",
+      "/2.6.0/tools/lsp",
+      "/2.7.0/tools/lsp",
+      "/2.8.0/tools/lsp"
+    ],
+    "to": "/2.9.0/tools/lsp"
+  },
+  {
+    "from": [
+      "/2.1.0/upgrading/upgrade-from-mini",
+      "/2.2.0/upgrading/upgrade-from-mini",
+      "/2.3.0/upgrading/upgrade-from-mini",
+      "/2.4.0/upgrading/upgrade-from-mini",
+      "/2.5.0/upgrading/upgrade-from-mini",
+      "/2.6.0/upgrading/upgrade-from-mini",
+      "/2.7.0/upgrading/upgrade-from-mini",
+      "/2.8.0/upgrading/upgrade-from-mini"
+    ],
+    "to": "/2.9.0/upgrading/upgrade-from-mini"
+  },
+  {
+    "from": [
+      "/2.0.0/upgrading/upgrade-to-one-point-two",
+      "/2.1.0/upgrading/upgrade-to-one-point-two",
+      "/2.2.0/upgrading/upgrade-to-one-point-two",
+      "/2.3.0/upgrading/upgrade-to-one-point-two",
+      "/2.4.0/upgrading/upgrade-to-one-point-two",
+      "/2.5.0/upgrading/upgrade-to-one-point-two",
+      "/2.6.0/upgrading/upgrade-to-one-point-two",
+      "/2.7.0/upgrading/upgrade-to-one-point-two",
+      "/2.8.0/upgrading/upgrade-to-one-point-two"
+    ],
+    "to": "/2.9.0/upgrading/upgrade-to-one-point-two"
+  },
+  {
+    "from": [
+      "/2.8.0/upgrading/upgrade-to-pgvector"
+    ],
+    "to": "/2.9.0/upgrading/upgrade-to-pgvector"
+  },
+  {
+    "from": [
+      "/2.0.0/upgrading/upgrade-to-two",
+      "/2.1.0/upgrading/upgrade-to-two",
+      "/2.2.0/upgrading/upgrade-to-two",
+      "/2.3.0/upgrading/upgrade-to-two",
+      "/2.4.0/upgrading/upgrade-to-two",
+      "/2.5.0/upgrading/upgrade-to-two",
+      "/2.6.0/upgrading/upgrade-to-two",
+      "/2.7.0/upgrading/upgrade-to-two",
+      "/2.8.0/upgrading/upgrade-to-two"
+    ],
+    "to": "/2.9.0/upgrading/upgrade-to-two"
+  },
+  {
+    "from": [
+      "/2.2.0/upgrading/upgrade-to-two-point-two",
+      "/2.3.0/upgrading/upgrade-to-two-point-two",
+      "/2.4.0/upgrading/upgrade-to-two-point-two",
+      "/2.5.0/upgrading/upgrade-to-two-point-two",
+      "/2.6.0/upgrading/upgrade-to-two-point-two",
+      "/2.7.0/upgrading/upgrade-to-two-point-two",
+      "/2.8.0/upgrading/upgrade-to-two-point-two"
+    ],
+    "to": "/2.9.0/upgrading/upgrade-to-two-point-two"
+  },
+  {
+    "from": [
+      "/3.0.0",
+      "/3.0.0/concepts/authentication/providers/custom-providers",
+      "/3.0.0/concepts/scheduling",
+      "/3.1.0",
+      "/3.1.0/concepts/authentication/providers/custom-providers",
+      "/3.1.0/concepts/scheduling",
+      "/3.2.0",
+      "/3.2.0/concepts/authentication/providers/custom-providers",
+      "/3.3.0"
+    ],
+    "to": "/3.4.0"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/basics",
+      "/3.1.0/concepts/authentication/basics",
+      "/3.2.0/concepts/authentication/basics",
+      "/3.3.0/concepts/authentication/basics"
+    ],
+    "to": "/3.4.0/concepts/authentication/basics"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/custom-overrides",
+      "/3.1.0/concepts/authentication/custom-overrides",
+      "/3.2.0/concepts/authentication/custom-overrides",
+      "/3.3.0/concepts/authentication/custom-overrides"
+    ],
+    "to": "/3.4.0/concepts/authentication/custom-overrides"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/legacy/basics",
+      "/3.1.0/concepts/authentication/legacy/basics",
+      "/3.2.0/concepts/authentication/legacy/basics",
+      "/3.3.0/concepts/authentication/legacy/basics"
+    ],
+    "to": "/3.4.0/concepts/authentication/legacy/basics"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/legacy/custom-overrides",
+      "/3.1.0/concepts/authentication/legacy/custom-overrides",
+      "/3.2.0/concepts/authentication/legacy/custom-overrides",
+      "/3.3.0/concepts/authentication/legacy/custom-overrides"
+    ],
+    "to": "/3.4.0/concepts/authentication/legacy/custom-overrides"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/legacy/providers/apple",
+      "/3.1.0/concepts/authentication/legacy/providers/apple",
+      "/3.2.0/concepts/authentication/legacy/providers/apple",
+      "/3.3.0/concepts/authentication/legacy/providers/apple"
+    ],
+    "to": "/3.4.0/concepts/authentication/legacy/providers/apple"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/legacy/providers/custom-providers",
+      "/3.1.0/concepts/authentication/legacy/providers/custom-providers",
+      "/3.2.0/concepts/authentication/legacy/providers/custom-providers",
+      "/3.3.0/concepts/authentication/legacy/providers/custom-providers"
+    ],
+    "to": "/3.4.0/concepts/authentication/legacy/providers/custom-providers"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/legacy/providers/email",
+      "/3.1.0/concepts/authentication/legacy/providers/email",
+      "/3.2.0/concepts/authentication/legacy/providers/email",
+      "/3.3.0/concepts/authentication/legacy/providers/email"
+    ],
+    "to": "/3.4.0/concepts/authentication/legacy/providers/email"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/legacy/providers/firebase",
+      "/3.1.0/concepts/authentication/legacy/providers/firebase",
+      "/3.2.0/concepts/authentication/legacy/providers/firebase",
+      "/3.3.0/concepts/authentication/legacy/providers/firebase"
+    ],
+    "to": "/3.4.0/concepts/authentication/legacy/providers/firebase"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/legacy/providers/google",
+      "/3.1.0/concepts/authentication/legacy/providers/google",
+      "/3.2.0/concepts/authentication/legacy/providers/google",
+      "/3.3.0/concepts/authentication/legacy/providers/google"
+    ],
+    "to": "/3.4.0/concepts/authentication/legacy/providers/google"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/legacy/setup",
+      "/3.1.0/concepts/authentication/legacy/setup",
+      "/3.2.0/concepts/authentication/legacy/setup",
+      "/3.3.0/concepts/authentication/legacy/setup"
+    ],
+    "to": "/3.4.0/concepts/authentication/legacy/setup"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/legacy/working-with-users",
+      "/3.1.0/concepts/authentication/legacy/working-with-users",
+      "/3.2.0/concepts/authentication/legacy/working-with-users",
+      "/3.3.0/concepts/authentication/legacy/working-with-users"
+    ],
+    "to": "/3.4.0/concepts/authentication/legacy/working-with-users"
+  },
+  {
+    "from": [
+      "/3.3.0/concepts/authentication/providers/anonymous/configuration"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/anonymous/configuration"
+  },
+  {
+    "from": [
+      "/3.3.0/concepts/authentication/providers/anonymous/customizing-the-ui"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/anonymous/customizing-the-ui"
+  },
+  {
+    "from": [
+      "/3.3.0/concepts/authentication/providers/anonymous/setup"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/anonymous/setup"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/apple/configuration",
+      "/3.1.0/concepts/authentication/providers/apple/configuration",
+      "/3.2.0/concepts/authentication/providers/apple/configuration",
+      "/3.3.0/concepts/authentication/providers/apple/configuration"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/apple/configuration"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/apple/customizing-the-ui",
+      "/3.1.0/concepts/authentication/providers/apple/customizing-the-ui",
+      "/3.2.0/concepts/authentication/providers/apple/customizing-the-ui",
+      "/3.3.0/concepts/authentication/providers/apple/customizing-the-ui"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/apple/customizing-the-ui"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/apple/setup",
+      "/3.1.0/concepts/authentication/providers/apple/setup",
+      "/3.2.0/concepts/authentication/providers/apple/setup",
+      "/3.3.0/concepts/authentication/providers/apple/setup"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/apple/setup"
+  },
+  {
+    "from": [
+      "/3.3.0/concepts/authentication/providers/custom-providers/oauth2-utility/creating-an-oauth2-based-identity-provider"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/custom-providers/oauth2-utility/creating-an-oauth2-based-identity-provider"
+  },
+  {
+    "from": [
+      "/3.3.0/concepts/authentication/providers/custom-providers/oauth2-utility/setup"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/custom-providers/oauth2-utility/setup"
+  },
+  {
+    "from": [
+      "/3.3.0/concepts/authentication/providers/custom-providers/overview"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/custom-providers/overview"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/email/admin-operations",
+      "/3.1.0/concepts/authentication/providers/email/admin-operations",
+      "/3.2.0/concepts/authentication/providers/email/admin-operations",
+      "/3.3.0/concepts/authentication/providers/email/admin-operations"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/email/admin-operations"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/email/configuration",
+      "/3.1.0/concepts/authentication/providers/email/configuration",
+      "/3.2.0/concepts/authentication/providers/email/configuration",
+      "/3.3.0/concepts/authentication/providers/email/configuration"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/email/configuration"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/email/customizing-the-ui",
+      "/3.1.0/concepts/authentication/providers/email/customizing-the-ui",
+      "/3.2.0/concepts/authentication/providers/email/customizing-the-ui",
+      "/3.3.0/concepts/authentication/providers/email/customizing-the-ui"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/email/customizing-the-ui"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/email/setup",
+      "/3.1.0/concepts/authentication/providers/email/setup",
+      "/3.2.0/concepts/authentication/providers/email/setup",
+      "/3.3.0/concepts/authentication/providers/email/setup"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/email/setup"
+  },
+  {
+    "from": [
+      "/3.2.0/concepts/authentication/providers/firebase/admin-operations",
+      "/3.3.0/concepts/authentication/providers/firebase/admin-operations"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/firebase/admin-operations"
+  },
+  {
+    "from": [
+      "/3.2.0/concepts/authentication/providers/firebase/configuration",
+      "/3.3.0/concepts/authentication/providers/firebase/configuration"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/firebase/configuration"
+  },
+  {
+    "from": [
+      "/3.2.0/concepts/authentication/providers/firebase/customizing-the-ui",
+      "/3.3.0/concepts/authentication/providers/firebase/customizing-the-ui"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/firebase/customizing-the-ui"
+  },
+  {
+    "from": [
+      "/3.2.0/concepts/authentication/providers/firebase/setup",
+      "/3.3.0/concepts/authentication/providers/firebase/setup"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/firebase/setup"
+  },
+  {
+    "from": [
+      "/3.3.0/concepts/authentication/providers/github/configuration"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/github/configuration"
+  },
+  {
+    "from": [
+      "/3.3.0/concepts/authentication/providers/github/customizing-the-ui"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/github/customizing-the-ui"
+  },
+  {
+    "from": [
+      "/3.3.0/concepts/authentication/providers/github/setup"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/github/setup"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/google/configuration",
+      "/3.1.0/concepts/authentication/providers/google/configuration",
+      "/3.2.0/concepts/authentication/providers/google/configuration",
+      "/3.3.0/concepts/authentication/providers/google/configuration"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/google/configuration"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/google/customizing-the-ui",
+      "/3.1.0/concepts/authentication/providers/google/customizing-the-ui",
+      "/3.2.0/concepts/authentication/providers/google/customizing-the-ui",
+      "/3.3.0/concepts/authentication/providers/google/customizing-the-ui"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/google/customizing-the-ui"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/google/setup",
+      "/3.1.0/concepts/authentication/providers/google/setup",
+      "/3.2.0/concepts/authentication/providers/google/setup",
+      "/3.3.0/concepts/authentication/providers/google/setup"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/google/setup"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/passkey/customizing-the-ui",
+      "/3.1.0/concepts/authentication/providers/passkey/customizing-the-ui",
+      "/3.2.0/concepts/authentication/providers/passkey/customizing-the-ui",
+      "/3.3.0/concepts/authentication/providers/passkey/customizing-the-ui"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/passkey/customizing-the-ui"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/providers/passkey/setup",
+      "/3.1.0/concepts/authentication/providers/passkey/setup",
+      "/3.2.0/concepts/authentication/providers/passkey/setup",
+      "/3.3.0/concepts/authentication/providers/passkey/setup"
+    ],
+    "to": "/3.4.0/concepts/authentication/providers/passkey/setup"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/setup",
+      "/3.1.0/concepts/authentication/setup",
+      "/3.2.0/concepts/authentication/setup",
+      "/3.3.0/concepts/authentication/setup"
+    ],
+    "to": "/3.4.0/concepts/authentication/setup"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/token-managers/jwt-token-manager",
+      "/3.1.0/concepts/authentication/token-managers/jwt-token-manager",
+      "/3.2.0/concepts/authentication/token-managers/jwt-token-manager",
+      "/3.3.0/concepts/authentication/token-managers/jwt-token-manager"
+    ],
+    "to": "/3.4.0/concepts/authentication/token-managers/jwt-token-manager"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/token-managers/managing-tokens",
+      "/3.1.0/concepts/authentication/token-managers/managing-tokens",
+      "/3.2.0/concepts/authentication/token-managers/managing-tokens",
+      "/3.3.0/concepts/authentication/token-managers/managing-tokens"
+    ],
+    "to": "/3.4.0/concepts/authentication/token-managers/managing-tokens"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/token-managers/server-side-sessions-token-manager",
+      "/3.1.0/concepts/authentication/token-managers/server-side-sessions-token-manager",
+      "/3.2.0/concepts/authentication/token-managers/server-side-sessions-token-manager",
+      "/3.3.0/concepts/authentication/token-managers/server-side-sessions-token-manager"
+    ],
+    "to": "/3.4.0/concepts/authentication/token-managers/server-side-sessions-token-manager"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/ui-components",
+      "/3.1.0/concepts/authentication/ui-components",
+      "/3.2.0/concepts/authentication/ui-components",
+      "/3.3.0/concepts/authentication/ui-components"
+    ],
+    "to": "/3.4.0/concepts/authentication/ui-components"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/authentication/working-with-users",
+      "/3.1.0/concepts/authentication/working-with-users",
+      "/3.2.0/concepts/authentication/working-with-users",
+      "/3.3.0/concepts/authentication/working-with-users"
+    ],
+    "to": "/3.4.0/concepts/authentication/working-with-users"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/backward-compatibility",
+      "/3.1.0/concepts/backward-compatibility",
+      "/3.2.0/concepts/backward-compatibility",
+      "/3.3.0/concepts/backward-compatibility"
+    ],
+    "to": "/3.4.0/concepts/backward-compatibility"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/caching",
+      "/3.1.0/concepts/caching",
+      "/3.2.0/concepts/caching",
+      "/3.3.0/concepts/caching"
+    ],
+    "to": "/3.4.0/concepts/caching"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/configuration",
+      "/3.1.0/concepts/configuration",
+      "/3.2.0/concepts/configuration",
+      "/3.3.0/concepts/configuration"
+    ],
+    "to": "/3.4.0/concepts/configuration"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/connection",
+      "/3.1.0/concepts/database/connection",
+      "/3.2.0/concepts/database/connection",
+      "/3.3.0/concepts/database/connection"
+    ],
+    "to": "/3.4.0/concepts/database/connection"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/crud",
+      "/3.1.0/concepts/database/crud",
+      "/3.2.0/concepts/database/crud",
+      "/3.3.0/concepts/database/crud"
+    ],
+    "to": "/3.4.0/concepts/database/crud"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/filter",
+      "/3.1.0/concepts/database/filter",
+      "/3.2.0/concepts/database/filter",
+      "/3.3.0/concepts/database/filter"
+    ],
+    "to": "/3.4.0/concepts/database/filter"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/indexing",
+      "/3.1.0/concepts/database/indexing",
+      "/3.2.0/concepts/database/indexing",
+      "/3.3.0/concepts/database/indexing"
+    ],
+    "to": "/3.4.0/concepts/database/indexing"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/migrations",
+      "/3.1.0/concepts/database/migrations",
+      "/3.2.0/concepts/database/migrations",
+      "/3.3.0/concepts/database/migrations"
+    ],
+    "to": "/3.4.0/concepts/database/migrations"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/models",
+      "/3.1.0/concepts/database/models",
+      "/3.2.0/concepts/database/models",
+      "/3.3.0/concepts/database/models"
+    ],
+    "to": "/3.4.0/concepts/database/models"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/pagination",
+      "/3.1.0/concepts/database/pagination",
+      "/3.2.0/concepts/database/pagination",
+      "/3.3.0/concepts/database/pagination"
+    ],
+    "to": "/3.4.0/concepts/database/pagination"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/raw-access",
+      "/3.1.0/concepts/database/raw-access",
+      "/3.2.0/concepts/database/raw-access",
+      "/3.3.0/concepts/database/raw-access"
+    ],
+    "to": "/3.4.0/concepts/database/raw-access"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/relation-queries",
+      "/3.1.0/concepts/database/relation-queries",
+      "/3.2.0/concepts/database/relation-queries",
+      "/3.3.0/concepts/database/relation-queries"
+    ],
+    "to": "/3.4.0/concepts/database/relation-queries"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/relations/many-to-many",
+      "/3.1.0/concepts/database/relations/many-to-many",
+      "/3.2.0/concepts/database/relations/many-to-many",
+      "/3.3.0/concepts/database/relations/many-to-many"
+    ],
+    "to": "/3.4.0/concepts/database/relations/many-to-many"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/relations/modules",
+      "/3.1.0/concepts/database/relations/modules",
+      "/3.2.0/concepts/database/relations/modules",
+      "/3.3.0/concepts/database/relations/modules"
+    ],
+    "to": "/3.4.0/concepts/database/relations/modules"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/relations/one-to-many",
+      "/3.1.0/concepts/database/relations/one-to-many",
+      "/3.2.0/concepts/database/relations/one-to-many",
+      "/3.3.0/concepts/database/relations/one-to-many"
+    ],
+    "to": "/3.4.0/concepts/database/relations/one-to-many"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/relations/one-to-one",
+      "/3.1.0/concepts/database/relations/one-to-one",
+      "/3.2.0/concepts/database/relations/one-to-one",
+      "/3.3.0/concepts/database/relations/one-to-one"
+    ],
+    "to": "/3.4.0/concepts/database/relations/one-to-one"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/relations/referential-actions",
+      "/3.1.0/concepts/database/relations/referential-actions",
+      "/3.2.0/concepts/database/relations/referential-actions",
+      "/3.3.0/concepts/database/relations/referential-actions"
+    ],
+    "to": "/3.4.0/concepts/database/relations/referential-actions"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/relations/self-relations",
+      "/3.1.0/concepts/database/relations/self-relations",
+      "/3.2.0/concepts/database/relations/self-relations",
+      "/3.3.0/concepts/database/relations/self-relations"
+    ],
+    "to": "/3.4.0/concepts/database/relations/self-relations"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/runtime-parameters",
+      "/3.1.0/concepts/database/runtime-parameters",
+      "/3.2.0/concepts/database/runtime-parameters",
+      "/3.3.0/concepts/database/runtime-parameters"
+    ],
+    "to": "/3.4.0/concepts/database/runtime-parameters"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/sort",
+      "/3.1.0/concepts/database/sort",
+      "/3.2.0/concepts/database/sort",
+      "/3.3.0/concepts/database/sort"
+    ],
+    "to": "/3.4.0/concepts/database/sort"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/database/transactions",
+      "/3.1.0/concepts/database/transactions",
+      "/3.2.0/concepts/database/transactions",
+      "/3.3.0/concepts/database/transactions"
+    ],
+    "to": "/3.4.0/concepts/database/transactions"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/exceptions",
+      "/3.1.0/concepts/exceptions",
+      "/3.2.0/concepts/exceptions",
+      "/3.3.0/concepts/exceptions"
+    ],
+    "to": "/3.4.0/concepts/exceptions"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/experimental",
+      "/3.1.0/concepts/experimental",
+      "/3.2.0/concepts/experimental",
+      "/3.3.0/concepts/experimental"
+    ],
+    "to": "/3.4.0/concepts/experimental"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/file-uploads",
+      "/3.1.0/concepts/file-uploads",
+      "/3.2.0/concepts/file-uploads",
+      "/3.3.0/concepts/file-uploads"
+    ],
+    "to": "/3.4.0/concepts/file-uploads"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/health-checks",
+      "/3.1.0/concepts/health-checks",
+      "/3.2.0/concepts/health-checks",
+      "/3.3.0/concepts/health-checks"
+    ],
+    "to": "/3.4.0/concepts/health-checks"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/logging",
+      "/3.1.0/concepts/logging",
+      "/3.2.0/concepts/logging",
+      "/3.3.0/concepts/logging"
+    ],
+    "to": "/3.4.0/concepts/logging"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/models",
+      "/3.1.0/concepts/models",
+      "/3.2.0/concepts/models",
+      "/3.3.0/concepts/models"
+    ],
+    "to": "/3.4.0/concepts/models"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/modules",
+      "/3.1.0/concepts/modules",
+      "/3.2.0/concepts/modules",
+      "/3.3.0/concepts/modules"
+    ],
+    "to": "/3.4.0/concepts/modules"
+  },
+  {
+    "from": [
+      "/3.2.0/concepts/scheduling/configuration",
+      "/3.3.0/concepts/scheduling/configuration"
+    ],
+    "to": "/3.4.0/concepts/scheduling/configuration"
+  },
+  {
+    "from": [
+      "/3.2.0/concepts/scheduling/inheritance",
+      "/3.3.0/concepts/scheduling/inheritance"
+    ],
+    "to": "/3.4.0/concepts/scheduling/inheritance"
+  },
+  {
+    "from": [
+      "/3.2.0/concepts/scheduling/legacy",
+      "/3.3.0/concepts/scheduling/legacy"
+    ],
+    "to": "/3.4.0/concepts/scheduling/legacy"
+  },
+  {
+    "from": [
+      "/3.2.0/concepts/scheduling/recurring-task",
+      "/3.3.0/concepts/scheduling/recurring-task"
+    ],
+    "to": "/3.4.0/concepts/scheduling/recurring-task"
+  },
+  {
+    "from": [
+      "/3.2.0/concepts/scheduling/setup",
+      "/3.3.0/concepts/scheduling/setup"
+    ],
+    "to": "/3.4.0/concepts/scheduling/setup"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/security-configuration",
+      "/3.1.0/concepts/security-configuration",
+      "/3.2.0/concepts/security-configuration",
+      "/3.3.0/concepts/security-configuration"
+    ],
+    "to": "/3.4.0/concepts/security-configuration"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/serialization",
+      "/3.1.0/concepts/serialization",
+      "/3.2.0/concepts/serialization",
+      "/3.3.0/concepts/serialization"
+    ],
+    "to": "/3.4.0/concepts/serialization"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/server-events",
+      "/3.1.0/concepts/server-events",
+      "/3.2.0/concepts/server-events",
+      "/3.3.0/concepts/server-events"
+    ],
+    "to": "/3.4.0/concepts/server-events"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/sessions",
+      "/3.1.0/concepts/sessions",
+      "/3.2.0/concepts/sessions",
+      "/3.3.0/concepts/sessions"
+    ],
+    "to": "/3.4.0/concepts/sessions"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/streams",
+      "/3.1.0/concepts/streams",
+      "/3.2.0/concepts/streams",
+      "/3.3.0/concepts/streams"
+    ],
+    "to": "/3.4.0/concepts/streams"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/testing/advanced-examples",
+      "/3.1.0/concepts/testing/advanced-examples",
+      "/3.2.0/concepts/testing/advanced-examples",
+      "/3.3.0/concepts/testing/advanced-examples"
+    ],
+    "to": "/3.4.0/concepts/testing/advanced-examples"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/testing/best-practises",
+      "/3.1.0/concepts/testing/best-practises",
+      "/3.2.0/concepts/testing/best-practises",
+      "/3.3.0/concepts/testing/best-practises"
+    ],
+    "to": "/3.4.0/concepts/testing/best-practises"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/testing/get-started",
+      "/3.1.0/concepts/testing/get-started",
+      "/3.2.0/concepts/testing/get-started",
+      "/3.3.0/concepts/testing/get-started"
+    ],
+    "to": "/3.4.0/concepts/testing/get-started"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/testing/the-basics",
+      "/3.1.0/concepts/testing/the-basics",
+      "/3.2.0/concepts/testing/the-basics",
+      "/3.3.0/concepts/testing/the-basics"
+    ],
+    "to": "/3.4.0/concepts/testing/the-basics"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/webserver/flutter-web",
+      "/3.1.0/concepts/webserver/flutter-web",
+      "/3.2.0/concepts/webserver/flutter-web",
+      "/3.3.0/concepts/webserver/flutter-web"
+    ],
+    "to": "/3.4.0/concepts/webserver/flutter-web"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/webserver/middleware",
+      "/3.1.0/concepts/webserver/middleware",
+      "/3.2.0/concepts/webserver/middleware",
+      "/3.3.0/concepts/webserver/middleware"
+    ],
+    "to": "/3.4.0/concepts/webserver/middleware"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/webserver/overview",
+      "/3.1.0/concepts/webserver/overview",
+      "/3.2.0/concepts/webserver/overview",
+      "/3.3.0/concepts/webserver/overview"
+    ],
+    "to": "/3.4.0/concepts/webserver/overview"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/webserver/request-data",
+      "/3.1.0/concepts/webserver/request-data",
+      "/3.2.0/concepts/webserver/request-data",
+      "/3.3.0/concepts/webserver/request-data"
+    ],
+    "to": "/3.4.0/concepts/webserver/request-data"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/webserver/routing",
+      "/3.1.0/concepts/webserver/routing",
+      "/3.2.0/concepts/webserver/routing",
+      "/3.3.0/concepts/webserver/routing"
+    ],
+    "to": "/3.4.0/concepts/webserver/routing"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/webserver/server-side-html",
+      "/3.1.0/concepts/webserver/server-side-html",
+      "/3.2.0/concepts/webserver/server-side-html",
+      "/3.3.0/concepts/webserver/server-side-html"
+    ],
+    "to": "/3.4.0/concepts/webserver/server-side-html"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/webserver/single-page-apps",
+      "/3.1.0/concepts/webserver/single-page-apps",
+      "/3.2.0/concepts/webserver/single-page-apps",
+      "/3.3.0/concepts/webserver/single-page-apps"
+    ],
+    "to": "/3.4.0/concepts/webserver/single-page-apps"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/webserver/static-files",
+      "/3.1.0/concepts/webserver/static-files",
+      "/3.2.0/concepts/webserver/static-files",
+      "/3.3.0/concepts/webserver/static-files"
+    ],
+    "to": "/3.4.0/concepts/webserver/static-files"
+  },
+  {
+    "from": [
+      "/3.0.0/concepts/working-with-endpoints",
+      "/3.1.0/concepts/working-with-endpoints",
+      "/3.2.0/concepts/working-with-endpoints",
+      "/3.3.0/concepts/working-with-endpoints"
+    ],
+    "to": "/3.4.0/concepts/working-with-endpoints"
+  },
+  {
+    "from": [
+      "/3.0.0/contribute",
+      "/3.1.0/contribute",
+      "/3.2.0/contribute",
+      "/3.3.0/contribute"
+    ],
+    "to": "/3.4.0/contribute"
+  },
+  {
+    "from": [
+      "/3.0.0/deployments/community-supported-deployments",
+      "/3.1.0/deployments/community-supported-deployments",
+      "/3.2.0/deployments/community-supported-deployments",
+      "/3.3.0/deployments/community-supported-deployments"
+    ],
+    "to": "/3.4.0/deployments/community-supported-deployments"
+  },
+  {
+    "from": [
+      "/3.0.0/deployments/deploying-to-aws",
+      "/3.1.0/deployments/deploying-to-aws",
+      "/3.2.0/deployments/deploying-to-aws",
+      "/3.3.0/deployments/deploying-to-aws"
+    ],
+    "to": "/3.4.0/deployments/deploying-to-aws"
+  },
+  {
+    "from": [
+      "/3.0.0/deployments/deploying-to-gce-terraform",
+      "/3.1.0/deployments/deploying-to-gce-terraform",
+      "/3.2.0/deployments/deploying-to-gce-terraform",
+      "/3.3.0/deployments/deploying-to-gce-terraform"
+    ],
+    "to": "/3.4.0/deployments/deploying-to-gce-terraform"
+  },
+  {
+    "from": [
+      "/3.0.0/deployments/deploying-to-gcr-console",
+      "/3.1.0/deployments/deploying-to-gcr-console",
+      "/3.2.0/deployments/deploying-to-gcr-console",
+      "/3.3.0/deployments/deploying-to-gcr-console"
+    ],
+    "to": "/3.4.0/deployments/deploying-to-gcr-console"
+  },
+  {
+    "from": [
+      "/3.0.0/deployments/deployment-strategy",
+      "/3.1.0/deployments/deployment-strategy",
+      "/3.2.0/deployments/deployment-strategy",
+      "/3.3.0/deployments/deployment-strategy"
+    ],
+    "to": "/3.4.0/deployments/deployment-strategy"
+  },
+  {
+    "from": [
+      "/3.0.0/deployments/general",
+      "/3.1.0/deployments/general",
+      "/3.2.0/deployments/general",
+      "/3.3.0/deployments/general"
+    ],
+    "to": "/3.4.0/deployments/general"
+  },
+  {
+    "from": [
+      "/3.0.0/get-started/creating-endpoints",
+      "/3.1.0/get-started/creating-endpoints",
+      "/3.2.0/get-started/creating-endpoints",
+      "/3.3.0/get-started/creating-endpoints"
+    ],
+    "to": "/3.4.0/get-started/creating-endpoints"
+  },
+  {
+    "from": [
+      "/3.0.0/get-started/deployment",
+      "/3.1.0/get-started/deployment",
+      "/3.2.0/get-started/deployment",
+      "/3.3.0/get-started/deployment"
+    ],
+    "to": "/3.4.0/get-started/deployment"
+  },
+  {
+    "from": [
+      "/3.0.0/get-started/models-and-data",
+      "/3.1.0/get-started/models-and-data",
+      "/3.2.0/get-started/models-and-data",
+      "/3.3.0/get-started/models-and-data"
+    ],
+    "to": "/3.4.0/get-started/models-and-data"
+  },
+  {
+    "from": [
+      "/3.0.0/get-started/working-with-the-database",
+      "/3.1.0/get-started/working-with-the-database",
+      "/3.2.0/get-started/working-with-the-database",
+      "/3.3.0/get-started/working-with-the-database"
+    ],
+    "to": "/3.4.0/get-started/working-with-the-database"
+  },
+  {
+    "from": [
+      "/3.0.0/overview",
+      "/3.1.0/overview",
+      "/3.2.0/overview",
+      "/3.3.0/overview"
+    ],
+    "to": "/3.4.0/overview"
+  },
+  {
+    "from": [
+      "/3.0.0/serverpod-mini",
+      "/3.1.0/serverpod-mini",
+      "/3.2.0/serverpod-mini",
+      "/3.3.0/serverpod-mini"
+    ],
+    "to": "/3.4.0/serverpod-mini"
+  },
+  {
+    "from": [
+      "/3.0.0/support",
+      "/3.1.0/support",
+      "/3.2.0/support",
+      "/3.3.0/support"
+    ],
+    "to": "/3.4.0/support"
+  },
+  {
+    "from": [
+      "/3.0.0/tools/insights",
+      "/3.1.0/tools/insights",
+      "/3.2.0/tools/insights",
+      "/3.3.0/tools/insights"
+    ],
+    "to": "/3.4.0/tools/insights"
+  },
+  {
+    "from": [
+      "/3.0.0/tools/lsp",
+      "/3.1.0/tools/lsp",
+      "/3.2.0/tools/lsp",
+      "/3.3.0/tools/lsp"
+    ],
+    "to": "/3.4.0/tools/lsp"
+  },
+  {
+    "from": [
+      "/3.1.0/tools/run-scripts",
+      "/3.2.0/tools/run-scripts",
+      "/3.3.0/tools/run-scripts"
+    ],
+    "to": "/3.4.0/tools/run-scripts"
+  },
+  {
+    "from": [
+      "/3.0.0/tutorials/academy",
+      "/3.1.0/tutorials/academy",
+      "/3.2.0/tutorials/academy",
+      "/3.3.0/tutorials/academy"
+    ],
+    "to": "/3.4.0/tutorials/academy"
+  },
+  {
+    "from": [
+      "/3.0.0/tutorials/tutorials/ai-and-rag",
+      "/3.1.0/tutorials/tutorials/ai-and-rag",
+      "/3.2.0/tutorials/tutorials/ai-and-rag",
+      "/3.3.0/tutorials/tutorials/ai-and-rag"
+    ],
+    "to": "/3.4.0/tutorials/tutorials/ai-and-rag"
+  },
+  {
+    "from": [
+      "/3.0.0/tutorials/tutorials/fundamentals",
+      "/3.1.0/tutorials/tutorials/fundamentals",
+      "/3.2.0/tutorials/tutorials/fundamentals",
+      "/3.3.0/tutorials/tutorials/fundamentals"
+    ],
+    "to": "/3.4.0/tutorials/tutorials/fundamentals"
+  },
+  {
+    "from": [
+      "/3.0.0/tutorials/tutorials/real-time-communication",
+      "/3.1.0/tutorials/tutorials/real-time-communication",
+      "/3.2.0/tutorials/tutorials/real-time-communication",
+      "/3.3.0/tutorials/tutorials/real-time-communication"
+    ],
+    "to": "/3.4.0/tutorials/tutorials/real-time-communication"
+  },
+  {
+    "from": [
+      "/3.0.0/upgrading/archive/upgrade-to-one-point-two",
+      "/3.1.0/upgrading/archive/upgrade-to-one-point-two",
+      "/3.2.0/upgrading/archive/upgrade-to-one-point-two",
+      "/3.3.0/upgrading/archive/upgrade-to-one-point-two"
+    ],
+    "to": "/3.4.0/upgrading/archive/upgrade-to-one-point-two"
+  },
+  {
+    "from": [
+      "/3.0.0/upgrading/archive/upgrade-to-two",
+      "/3.1.0/upgrading/archive/upgrade-to-two",
+      "/3.2.0/upgrading/archive/upgrade-to-two",
+      "/3.3.0/upgrading/archive/upgrade-to-two"
+    ],
+    "to": "/3.4.0/upgrading/archive/upgrade-to-two"
+  },
+  {
+    "from": [
+      "/3.0.0/upgrading/archive/upgrade-to-two-point-two",
+      "/3.1.0/upgrading/archive/upgrade-to-two-point-two",
+      "/3.2.0/upgrading/archive/upgrade-to-two-point-two",
+      "/3.3.0/upgrading/archive/upgrade-to-two-point-two"
+    ],
+    "to": "/3.4.0/upgrading/archive/upgrade-to-two-point-two"
+  },
+  {
+    "from": [
+      "/3.0.0/upgrading/upgrade-from-mini",
+      "/3.1.0/upgrading/upgrade-from-mini",
+      "/3.2.0/upgrading/upgrade-from-mini",
+      "/3.3.0/upgrading/upgrade-from-mini"
+    ],
+    "to": "/3.4.0/upgrading/upgrade-from-mini"
+  },
+  {
+    "from": [
+      "/3.0.0/upgrading/upgrade-to-pgvector",
+      "/3.1.0/upgrading/upgrade-to-pgvector",
+      "/3.2.0/upgrading/upgrade-to-pgvector",
+      "/3.3.0/upgrading/upgrade-to-pgvector"
+    ],
+    "to": "/3.4.0/upgrading/upgrade-to-pgvector"
+  },
+  {
+    "from": [
+      "/3.0.0/upgrading/upgrade-to-three",
+      "/3.1.0/upgrading/upgrade-to-three",
+      "/3.2.0/upgrading/upgrade-to-three",
+      "/3.3.0/upgrading/upgrade-to-three"
+    ],
+    "to": "/3.4.0/upgrading/upgrade-to-three"
+  }
+]
