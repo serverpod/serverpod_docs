@@ -10,7 +10,7 @@ description: Serverpod Cloud is managed hosting for Serverpod apps that runs you
 
 Serverpod Cloud is a managed hosting platform for Serverpod apps with predictable pricing. It hosts your backend and web app, and ships your mobile app to TestFlight and Google Play. Every project, including its database and file storage, runs in Frankfurt, Germany, in the EU.
 
-<div className="cloud-intro-hero">
+<div className="landing-hero cloud-intro-hero">
 <div>
 
 ## Ship your first app in minutes

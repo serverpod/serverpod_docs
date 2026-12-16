@@ -387,10 +387,10 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 /*------------------------------------------------------------------------------
- * Landing pages — parts shared by the Serverpod Framework and Serverpod Cloud
- * introduction pages. landing-buttons, landing-note, and landing-cards work
- * on any docs page. Page colors and headings apply to the pages in the
- * :has() lists below.
+ * Landing pages — parts shared by the Serverpod Framework, Serverpod Cloud, and
+ * App Studio introduction pages. landing-buttons, landing-note, and
+ * landing-cards work on any docs page. Page colors and headings apply to the
+ * pages in the :has() lists below.
  *----------------------------------------------------------------------------*/
 
 :root {
@@ -404,7 +404,7 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   --landing-code-ink: #d6d6dd;
 }
 
-.markdown:has(> .intro-code, > .cloud-intro-hero) {
+.markdown:has(> .intro-code, > .landing-hero) {
   --ifm-link-color: var(--landing-action);
   --ifm-link-hover-color: var(--landing-action-hover);
   --ifm-link-hover-decoration: none;
@@ -412,12 +412,12 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 /* The theme's lighter blue keeps AA contrast on the dark background. */
-[data-theme='dark'] .markdown:has(> .intro-code, > .cloud-intro-hero) {
+[data-theme='dark'] .markdown:has(> .intro-code, > .landing-hero) {
   --ifm-link-color: var(--ifm-color-primary);
   --ifm-link-hover-color: var(--ifm-color-primary-light);
 }
 
-.markdown:has(> .intro-code, > .cloud-intro-hero) > header h1 {
+.markdown:has(> .intro-code, > .landing-hero) > header h1 {
   font-family: var(--landing-display-font);
   font-size: 2.75rem;
   font-weight: 900;
@@ -426,13 +426,74 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   margin-bottom: 1rem;
 }
 
-.markdown:has(> .intro-code, > .cloud-intro-hero) > h2 {
+.markdown:has(> .intro-code, > .landing-hero) > h2 {
   font-family: var(--landing-display-font);
   font-size: 2.25rem;
   font-weight: 900;
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 4rem 0 1.75rem;
+}
+
+/* landing-hero: the panel at the top of the Serverpod Cloud and App Studio
+   introduction pages. Each page sets its own columns and spacing. The panel is
+   dark blue in both themes. The ring is a shadow, so it takes no space. */
+.landing-hero {
+  --ifm-heading-color: #ffffff;
+  --landing-hero-ring:
+    0 0 0 0.5rem rgba(255, 255, 255, 0.06),
+    0 0 0 calc(0.5rem + 1px) rgba(255, 255, 255, 0.12);
+  display: grid;
+  background: linear-gradient(180deg, #06175a 0%, #08327f 42%, #1a5eae 76%, #3f89d0 100%);
+  border-radius: 24px;
+  color: #ffffff;
+}
+
+.landing-hero h2 {
+  font-family: var(--landing-display-font);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.landing-hero p {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: #e6eefb;
+  margin: 0;
+}
+
+/* A hero's title doesn't show the anchor link that headings get on hover. */
+.landing-hero .hash-link {
+  display: none;
+}
+
+/* The last link in the text is the page's main button. */
+.landing-hero > div > p:last-child {
+  padding: 0.5rem;
+}
+
+.landing-hero > div > p:last-child a {
+  display: inline-block;
+  background: var(--landing-action);
+  border-radius: 8px;
+  box-shadow: var(--landing-hero-ring);
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0.875rem 2rem;
+}
+
+.landing-hero > div > p:last-child a:hover {
+  background: var(--landing-action-hover);
+}
+
+/* The browser's default ring is blue and disappears on the blue panel. */
+.landing-hero :is(a, button):focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 /* The first link is the main button. Links after it are secondary. */
@@ -577,6 +638,10 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   --landing-icon: url('/img/landing/icon-arrow-right-left.svg');
 }
 
+.landing-icon-bot {
+  --landing-icon: url('/img/landing/icon-bot.svg');
+}
+
 .landing-icon-chart-line {
   --landing-icon: url('/img/landing/icon-chart-line.svg');
 }
@@ -595,6 +660,10 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
 .landing-icon-database {
   --landing-icon: url('/img/landing/icon-database.svg');
+}
+
+.landing-icon-download {
+  --landing-icon: url('/img/landing/icon-download.svg');
 }
 
 .landing-icon-flask-conical {
@@ -730,16 +799,25 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 @media (max-width: 767px) {
-  .markdown:has(> .intro-code, > .cloud-intro-hero) > header h1 {
+  .markdown:has(> .intro-code, > .landing-hero) > header h1 {
     font-size: 2.25rem;
   }
 
-  .markdown:has(> .intro-code, > .cloud-intro-hero) > h2 {
+  .markdown:has(> .intro-code, > .landing-hero) > h2 {
     font-size: 1.75rem;
     margin: 3rem 0 1.25rem;
   }
 
-  .landing-buttons a {
+  .landing-hero {
+    border-radius: 16px;
+  }
+
+  .landing-hero p {
+    font-size: 1.0625rem;
+  }
+
+  .landing-buttons a,
+  .landing-hero > div > p:last-child a {
     font-size: 1rem;
     padding: 0.75rem 1.5rem;
   }
@@ -1609,17 +1687,12 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   text-wrap: pretty;
 }
 
-/* The hero is a dark blue panel in both themes. The text is in the left
-   column and the mascots sit at the bottom of the right one. */
+/* The text is in the left column and the mascots sit at the bottom of the
+   right one. */
 .cloud-intro-hero {
-  --ifm-heading-color: #ffffff;
-  display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   column-gap: 2.5rem;
-  background: linear-gradient(180deg, #06175a 0%, #08327f 42%, #1a5eae 76%, #3f89d0 100%);
-  border-radius: 24px;
-  color: #ffffff;
   margin-top: 2rem;
   padding: 3rem 2.5rem 3rem 3rem;
 }
@@ -1639,28 +1712,10 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 .cloud-intro-hero h2 {
-  font-family: var(--landing-display-font);
   font-size: 2.5rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.025em;
   /* The width breaks the heading into two lines, after "first". */
   max-width: 11em;
   margin: 0 0 1.5rem;
-  text-wrap: balance;
-}
-
-/* The hero's title doesn't show the anchor link that headings get on
-   hover. */
-.cloud-intro-hero .hash-link {
-  display: none;
-}
-
-.cloud-intro-hero p {
-  font-size: 1.25rem;
-  line-height: 1.4;
-  color: #e6eefb;
-  margin: 0;
 }
 
 /* The command is dark in both themes, and its copy button stays visible
@@ -1732,36 +1787,8 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
   height: 1rem;
 }
 
-/* The link under the command is the page's main button. The ring around it
-   is a shadow, so it takes no space. */
 .cloud-intro-hero > div > p:last-child {
   margin-top: 2.5rem;
-  padding: 0.5rem;
-}
-
-.cloud-intro-hero > div > p:last-child a {
-  display: inline-block;
-  background: var(--landing-action);
-  border-radius: 8px;
-  box-shadow:
-    0 0 0 0.5rem rgba(255, 255, 255, 0.06),
-    0 0 0 calc(0.5rem + 1px) rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.5;
-  padding: 0.875rem 2rem;
-}
-
-.cloud-intro-hero > div > p:last-child a:hover {
-  background: var(--landing-action-hover);
-}
-
-/* The browser's default ring is blue and disappears on the blue panel. */
-.cloud-intro-hero a:focus-visible,
-.cloud-intro-hero button:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
 }
 
 @media (max-width: 1199px) {
@@ -1779,7 +1806,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 @media (max-width: 767px) {
   .cloud-intro-hero {
     grid-template-columns: minmax(0, 1fr);
-    border-radius: 16px;
     margin-top: 1.5rem;
     padding: 2rem 1.5rem 1.5rem;
   }
@@ -1795,10 +1821,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
     margin-bottom: 1rem;
   }
 
-  .cloud-intro-hero p {
-    font-size: 1.0625rem;
-  }
-
   .cloud-intro-hero pre code {
     font-size: 0.875rem;
     padding: 1rem 6.5rem 1rem 1rem;
@@ -1810,11 +1832,6 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
   .cloud-intro-hero .theme-code-block [class*='buttonGroup'] button[data-attr='copy-code'] {
     padding: 0.5rem 0.75rem;
-  }
-
-  .cloud-intro-hero > div > p:last-child a {
-    font-size: 1rem;
-    padding: 0.75rem 1.5rem;
   }
 }
 
@@ -1843,5 +1860,229 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 
   .cloud-intro-hero .theme-code-block [class*='buttonGroup'] button[data-attr='copy-code'] {
     padding: 0.5rem;
+  }
+}
+
+/*------------------------------------------------------------------------------
+ * App Studio introduction page — the parts that only this page has: the hero
+ * with the App Studio window, and the note that links to the framework.
+ *----------------------------------------------------------------------------*/
+
+.markdown:has(> .studio-intro-hero) > header + p {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.markdown:has(> .studio-intro-hero) > header + p + p {
+  line-height: 1.5;
+  color: var(--ifm-color-content-secondary);
+  margin: 1rem 0 0;
+}
+
+/* The App Studio window runs off the right and bottom edges of the hero. */
+.studio-intro-hero {
+  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+  column-gap: 2.75rem;
+  margin-top: 4rem;
+  overflow: hidden;
+  padding: 3.25rem 0 3rem 3rem;
+}
+
+.studio-intro-hero h2 {
+  font-size: 3rem;
+  margin: 0 0 1rem;
+}
+
+.studio-intro-hero-text p:last-child {
+  margin-top: 2rem;
+}
+
+/* The text sets the height of the hero, and the window fills the rest of it
+   down to the bottom edge. */
+.studio-intro-hero-shot {
+  position: relative;
+  border-radius: 8px 0 0 0;
+  box-shadow: var(--landing-hero-ring);
+  margin: 0.5rem 0 -3rem;
+  overflow: hidden;
+}
+
+/* The screenshot has a blue frame around the window. The offsets push the
+   frame out of view. */
+.studio-intro-hero-shot img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 103%;
+  max-width: none;
+  margin: -1.3% 0 0 -1.3%;
+}
+
+/* A gradient tile with the icon in white, the text, and a secondary button. */
+.landing-note.studio-intro-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem 1rem;
+  font-size: 1rem;
+  margin-top: 4rem;
+  padding: 1rem 1.5rem;
+}
+
+.landing-note.studio-intro-note::before,
+.landing-note.studio-intro-note::after {
+  content: '';
+  grid-area: 1 / 1;
+  place-self: center;
+}
+
+.landing-note.studio-intro-note::before {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: linear-gradient(180deg, #06175a 0%, #2f6fd6 100%);
+  border-radius: 10px;
+  margin: 0;
+  -webkit-mask: none;
+  mask: none;
+}
+
+.landing-note.studio-intro-note::after {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: #ffffff;
+  -webkit-mask: var(--landing-icon) center / contain no-repeat;
+  mask: var(--landing-icon) center / contain no-repeat;
+}
+
+.studio-intro-note a {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--docs-line-strong);
+  border-radius: 8px;
+  color: var(--ifm-heading-color);
+  padding: 0.4375rem 1rem;
+}
+
+.studio-intro-note a:hover {
+  background: var(--docs-surface-subtle);
+  border-color: var(--ifm-link-color);
+}
+
+/* In a narrow column the window keeps its size and loses its right side, so it
+   still reaches the bottom of the hero. */
+@media (min-width: 768px) and (max-width: 1399px) {
+  .studio-intro-hero-shot img {
+    width: 36rem;
+    margin: -0.45rem 0 0 -0.45rem;
+  }
+}
+
+@media (max-width: 1299px) {
+  .studio-intro-hero {
+    column-gap: 2rem;
+    padding-left: 2rem;
+  }
+
+  .studio-intro-hero h2 {
+    font-size: 2.25rem;
+  }
+
+  .studio-intro-hero-text p {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 1199px) {
+  /* Three cards in two columns would leave a gap. */
+  .studio-intro-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+/* On narrow screens the window moves under the text. */
+@media (max-width: 767px) {
+  .markdown:has(> .studio-intro-hero) > header + p {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .studio-intro-hero {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 2rem;
+    padding: 2rem 0 0 1.5rem;
+  }
+
+  .studio-intro-hero h2 {
+    font-size: 2.125rem;
+  }
+
+  .studio-intro-hero-text {
+    padding-right: 1.5rem;
+  }
+
+  .studio-intro-hero-shot {
+    aspect-ratio: 3 / 2;
+    margin: 2rem 0 0;
+  }
+
+  .studio-intro-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-note.studio-intro-note {
+    grid-template-columns: auto minmax(0, 1fr);
+    margin-top: 3rem;
+    padding: 1rem;
+  }
+
+  .landing-note.studio-intro-note p:last-child {
+    grid-column: 2;
+  }
+}
+
+/* Phones with enlarged text. The em unit follows the browser's font size, so
+   this doesn't apply to a phone with the default size. */
+@media (max-width: 18em) {
+  .studio-intro-hero {
+    padding-left: 0.75rem;
+  }
+
+  .studio-intro-hero h2 {
+    font-size: 1.5rem;
+  }
+
+  .studio-intro-hero-text {
+    padding-right: 0.75rem;
+  }
+
+  .studio-intro-hero > div > p:last-child {
+    padding: 0;
+  }
+
+  .studio-intro-hero > div > p:last-child a {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .landing-note.studio-intro-note {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem;
+  }
+
+  .landing-note.studio-intro-note::before,
+  .landing-note.studio-intro-note::after {
+    justify-self: start;
+  }
+
+  .landing-note.studio-intro-note::after {
+    margin-left: 0.625rem;
+  }
+
+  .landing-note.studio-intro-note p:last-child {
+    grid-column: 1;
+  }
+
+  .studio-intro-note a {
+    padding: 0.375rem;
   }
 }
