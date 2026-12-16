@@ -369,6 +369,31 @@ const moves = [{
     from: ['/next'],
     to: '/next/framework',
   },
+  {
+    // The App Studio docs moved from /app-studio to /appstudio.
+    from: ['/app-studio'],
+    to: '/appstudio',
+  },
+  {
+    from: ['/app-studio/quickstart'],
+    to: '/appstudio/quickstart',
+  },
+  {
+    from: ['/app-studio/installation'],
+    to: '/appstudio/installation',
+  },
+  {
+    from: ['/app-studio/build'],
+    to: '/appstudio/build',
+  },
+  {
+    from: ['/app-studio/preview-and-test'],
+    to: '/appstudio/preview-and-test',
+  },
+  {
+    from: ['/app-studio/deploy'],
+    to: '/appstudio/deploy',
+  },
 ];
 
 module.exports = [...moves, ...require('./removed-version-redirects.json')];

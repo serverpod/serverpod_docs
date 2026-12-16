@@ -70,7 +70,7 @@ Each app you build has its own project, a folder on your computer that holds the
 
    As your agent builds, App Studio recompiles the app and updates the live preview with each change.
 
-   Keep prompting your agent to make changes or add features. If a change doesn't show up in the preview, [restart your app](/app-studio/preview-and-test#restart-your-app).
+   Keep prompting your agent to make changes or add features. If a change doesn't show up in the preview, [restart your app](/appstudio/preview-and-test#restart-your-app).
 
 </div>
 
@@ -85,4 +85,4 @@ App Studio starts the app and its server. When the status shows **Running**, you
 
 ## Next steps
 
-To test the mobile and desktop versions of your app, see [Preview and test your app](/app-studio/preview-and-test).
+To test the mobile and desktop versions of your app, see [Preview and test your app](/appstudio/preview-and-test).

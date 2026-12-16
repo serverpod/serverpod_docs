@@ -22,7 +22,7 @@ No REST contracts to maintain, no language switching, and no boilerplate code.
 
 </div>
 
-Don't have Flutter set up? Try [Serverpod App Studio](/app-studio) instead.
+Don't have Flutter set up? Try [Serverpod App Studio](/appstudio) instead.
 
 </div>
 
