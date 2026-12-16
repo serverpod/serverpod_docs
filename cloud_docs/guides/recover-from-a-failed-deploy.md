@@ -167,3 +167,4 @@ When **Rollout** reports success, Cloud switches traffic to the new version.
 - [Logs](/cloud/concepts/logs) for the build-log and runtime-log surfaces.
 - [Deployment hooks](/cloud/concepts/deployment-hooks) for pre- and post-deploy hook failure semantics.
 - [Database](/cloud/concepts/database) for the migration model and how to reverse a schema change.
+- [Connect an AI agent to your project](/cloud/guides/connect-an-ai-agent) to let an AI coding agent diagnose a failed deploy for you.
