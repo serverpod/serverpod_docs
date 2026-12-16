@@ -140,4 +140,4 @@ Your projects stay in the folders where you saved them.
 
 ## Next steps
 
-To start building your app, [create a project](/app-studio/build#create-a-project).
+To start building your app, [create a project](/appstudio/build#create-a-project).

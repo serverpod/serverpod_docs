@@ -42,4 +42,4 @@ When the status shows **Running**, your app is ready to use again.
 
 ## Next steps
 
-When your app is ready to share, [publish it to Serverpod Cloud](/app-studio/deploy).
+When your app is ready to share, [publish it to Serverpod Cloud](/appstudio/deploy).

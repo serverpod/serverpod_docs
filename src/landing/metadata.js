@@ -7,7 +7,7 @@ const LANDING_TITLE = 'Serverpod documentation';
 const LANDING_DESCRIPTION =
   'Build and deploy your full-stack app. Documentation for App Studio, Serverpod Framework, Serverpod Cloud, and Relic.';
 
-const APP_STUDIO_URL = '/app-studio';
+const APP_STUDIO_URL = '/appstudio';
 const FRAMEWORK_URL = '/framework';
 const CLOUD_URL = '/cloud';
 const RELIC_URL = 'https://docs.dartrelic.dev/';

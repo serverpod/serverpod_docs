@@ -152,7 +152,7 @@ Use the controls at the top right of App Studio to test your app.
 - <ButtonIcon name="hot-restart" /> **Hot restart** quickly restarts your app and server with the latest code.
 - <ButtonIcon name="full-restart" /> **Full restart** stops your app and server, then builds and starts them again.
 
-To learn more, see [Preview and test your app](/app-studio/preview-and-test).
+To learn more, see [Preview and test your app](/appstudio/preview-and-test).
 
 ## Share your app publicly
 
@@ -192,4 +192,4 @@ Your app is now running on your computer. To share it with other people, publish
 
 </div>
 
-You built a full-stack Flutter and Serverpod app with App Studio and published it on the web. To view logs and metrics or add a custom domain, see [Manage your live app](/app-studio/deploy#manage-your-live-app).
+You built a full-stack Flutter and Serverpod app with App Studio and published it on the web. To view logs and metrics or add a custom domain, see [Manage your live app](/appstudio/deploy#manage-your-live-app).

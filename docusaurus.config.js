@@ -172,7 +172,7 @@ const config = {
       {
         id: 'app-studio',
         path: 'app_studio_docs',
-        routeBasePath: 'app-studio',
+        routeBasePath: 'appstudio',
         sidebarPath: require.resolve('./sidebarsAppStudio.js'),
         editUrl: 'https://github.com/serverpod/serverpod_docs/tree/main/',
         breadcrumbs: false,
