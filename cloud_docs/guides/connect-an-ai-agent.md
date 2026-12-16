@@ -6,9 +6,9 @@ description: Connect an AI coding agent to the Serverpod Cloud MCP server so it 
 
 # Connect an AI agent to your project
 
-Connect an AI coding agent, such as Claude Code, Cursor, or Grok Build, to the Serverpod Cloud MCP server, so that it can look up your projects while it helps you. The agent can check whether your server is up, find out why a deploy or an app build failed, and read your server logs. It can't change anything. Setup takes about five minutes.
+Connect an AI coding agent, such as Claude Code, Cursor, or Grok Build, to the Serverpod Cloud MCP server, so that it can look up your projects while it helps you. The agent can check whether your server is up, find out why a deploy or an app build failed, and read your server logs and environment variables. It can't change anything. Setup takes about five minutes.
 
-[MCP](https://modelcontextprotocol.io) (Model Context Protocol) is the standard that AI agents use to call external tools. The Serverpod Cloud MCP server reads your deployed projects. It's separate from the MCP server that `serverpod start` runs for local development.
+[MCP](https://modelcontextprotocol.io) (Model Context Protocol) is the standard that AI agents use to call external tools. The Serverpod Cloud MCP server reads your deployed projects. It's separate from the [MCP server](/concepts/cli/commands/mcp-server) that `serverpod start` runs for local development.
 
 ## Before you start
 
@@ -74,8 +74,6 @@ Add the server to `~/.cursor/mcp.json` in your home directory, with your token i
 
 That file keeps the token out of your repository and makes the server available in every project. If it already lists other servers, add the `serverpod-cloud` entry inside `mcpServers` and leave the rest in place.
 
-If your project already has a `.cursor/mcp.json` for local development, leave that file unchanged. The editor merges it with the file in your home directory.
-
 Save the file and restart the editor. Open **Customize** in the sidebar, click **MCPs**, and turn on `serverpod-cloud`. The Grok terminal reads this file as well. See [MCP in the Agents Window](https://docs.grok.com/build/agents-window/mcp) for how the editor loads it.
 
 ### Another agent
@@ -118,7 +116,7 @@ The server offers these tools:
 | `get_project_config` | The environment variables with their values, the names of the passwords and secrets, and the compute settings |
 | `list_deployments` | The deploy attempts, newest first, with what was deployed, when, and by whom |
 | `diagnose_deployment` | Why a deploy attempt failed, with its stages, the stage that failed, and the lines of the build log that explain a failed build |
-| `get_logs` | The most recent server log records, optionally within a time window, filtered by severity and text |
+| `get_logs` | The most recent 100 server log records (up to 300 on request), optionally within a time window, then filtered by severity and text |
 | `list_app_builds` | The iOS and Android app builds |
 | `diagnose_app_build` | Why an app build failed, with its steps and the end of the log of the step that failed |
 
@@ -130,7 +128,7 @@ Keep these limits in mind:
 
 ## Remove the agent's access
 
-Remove the server from your agent. In Claude Code:
+Remove the server from your agent. In Claude Code, run this in the project folder where you added it:
 
 ```bash
 claude mcp remove serverpod-cloud
