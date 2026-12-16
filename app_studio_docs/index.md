@@ -69,7 +69,7 @@ Publish your app online with Serverpod Cloud and share the web app with anyone.
 
 <div className="landing-note landing-icon-layers studio-intro-note">
 
-**Prefer working in the terminal?** Use the Serverpod Framework CLI instead.
+**Already have Flutter and prefer the terminal?** Use Serverpod Framework instead.
 
 [Go to Serverpod Framework](/framework)
 

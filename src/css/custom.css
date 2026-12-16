@@ -436,20 +436,8 @@ a.navbar__link svg use[href="#theme-svg-external-link"] {
 }
 
 /* landing-hero: the panel at the top of the Serverpod Cloud and App Studio
-   introduction pages. Each page sets its own columns and spacing. Both pages
-   hide their table of contents. Cap the content at 65rem, so it doesn't
-   run to the edge of the window. The page stays against the sidebar instead of
-   centering, so the distance from the sidebar's line to the content is the same
-   at every window width. */
-@media (min-width: 997px) {
-  main > .container:has(.landing-hero) {
-    max-width: calc(65rem + 2 * var(--docs-page-gutter));
-    margin-left: 0;
-  }
-}
-
-/* The panel is dark blue in both themes. The ring is a shadow, so it takes no
-   space. */
+   introduction pages. Each page sets its own columns and spacing. The panel is
+   dark blue in both themes. The ring is a shadow, so it takes no space. */
 .landing-hero {
   --ifm-heading-color: #ffffff;
   --landing-hero-ring:
