@@ -23,7 +23,7 @@ You need:
 
 1. **Start publishing**
 
-   In the App Studio toolbar, click **Publish to Cloud**.
+   In the App Studio panel, click **Publish to Cloud**.
 
    The **Publish to Serverpod Cloud** window opens, and your browser opens the Serverpod Cloud sign-in page.
 
