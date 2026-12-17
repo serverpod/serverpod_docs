@@ -89,19 +89,19 @@ You need:
 
    On the home screen, click **New Project**.
 
-   ![The App Studio home screen with the New Project and Open Project buttons.](/img/app-studio/home-screen.webp)
+   ![The App Studio home screen with the New Project and Open Project buttons and the list of recent projects.](/img/app-studio/home-screen.webp)
 
 2. **Enter the project details**
 
    Enter a **Project name**. Use lowercase letters, numbers, and underscores, starting with a letter.
 
-   Under **Location**, click **Choose** and select the folder to save the project in.
+   Under **Location**, keep the suggested folder or click **Choose** to select another one.
 
    Under **External AI editor**, select your AI coding editor.
 
    Click **Create**.
 
-   ![The New Project window with fields for the project name, the location, and the external AI editor.](/img/app-studio/new-project.webp)
+   ![The New Project screen with fields for the project name, the location, and the external AI editor.](/img/app-studio/new-project.webp)
 
 3. **Wait for the project to start**
 
@@ -109,9 +109,11 @@ You need:
 
    While you wait, you can click **Prompt Generator** to turn your idea into a prompt, or click **Dismiss** to continue.
 
-   When the project has started, the status shows **Running** and the sample app appears in the preview.
+   When the project has started, the server, the database, and the app show **Running** in the panel on the left, and the sample app appears in the preview.
 
-   ![App Studio with the status Running and the sample app in the preview.](/img/app-studio/sample-app-running.webp)
+   A **Your project has started** dialog also opens. Click **Dismiss** to try the sample app first, and open the project in your editor in the next section.
+
+   ![App Studio with the server, the database, and the sample app running, and the sample app in the phone preview.](/img/app-studio/sample-app-running.webp)
 
 4. **Try the sample app**
 
@@ -127,7 +129,7 @@ You need:
 
 1. **Open the project in your editor**
 
-   In the App Studio toolbar, click the button for the editor you selected. For example, if you selected Claude Code, click **Open in Claude Code**.
+   At the top of the App Studio panel, click the button for the editor you selected. For example, if you selected Claude Code, click **Open in Claude Code**.
 
 2. **Prompt your agent**
 
@@ -143,12 +145,19 @@ You need:
 
 ## Preview and test your app
 
-Use the controls at the top right of App Studio to test your app.
+Use the controls in the App Studio panel to test your app.
 
-<img src="/img/app-studio/preview-controls.webp" alt="The restart buttons and the device, theme, and minimize buttons at the top right of App Studio." width="444" height="88" className="framed-image" />
+<img src="/img/app-studio/view-controls.webp" alt="The Phone, Tablet, Desktop, Rotate Device, and theme buttons at the bottom of the App Studio panel." width="341" height="121" className="framed-image" />
 
-- <ButtonIcon name="mobile" /> <ButtonIcon name="mobile-landscape" /> <ButtonIcon name="desktop" /> **Device buttons** switch between the mobile and desktop versions of your app.
+At the bottom of the panel, these buttons change how your app is displayed:
+
+- <ButtonIcon name="mobile" /> <ButtonIcon name="tablet" /> <ButtonIcon name="desktop" /> **Device buttons** switch between the phone, tablet, and desktop versions of your app.
 - <ButtonIcon name="light" /> <ButtonIcon name="dark" /> **Theme buttons** switch between light and dark mode.
+
+<img src="/img/app-studio/restart-controls.webp" alt="The Hot restart, Full restart, and Show logs buttons and Open in Claude Code at the top of the App Studio panel." width="359" height="55" className="framed-image" />
+
+At the top of the panel, these buttons restart your app:
+
 - <ButtonIcon name="hot-restart" /> **Hot restart** quickly restarts your app and server with the latest code.
 - <ButtonIcon name="full-restart" /> **Full restart** stops your app and server, then builds and starts them again.
 
@@ -168,7 +177,7 @@ Your app is now running on your computer. To share it with other people, publish
 
 2. **Start publishing**
 
-   In the App Studio toolbar, click **Publish to Cloud**.
+   In the App Studio panel, click **Publish to Cloud**.
 
    The **Publish to Serverpod Cloud** window opens, and your browser opens the Serverpod Cloud sign-in page.
 

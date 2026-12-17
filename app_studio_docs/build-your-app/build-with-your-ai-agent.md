@@ -18,19 +18,19 @@ Each app you build has its own project, a folder on your computer that holds the
 
    On the home screen, click **New Project**.
 
-   ![The App Studio home screen with the New Project and Open Project buttons.](/img/app-studio/home-screen.webp)
+   ![The App Studio home screen with the New Project and Open Project buttons and the list of recent projects.](/img/app-studio/home-screen.webp)
 
 2. **Enter the project details**
 
    Enter a **Project name**. Use lowercase letters, numbers, and underscores, starting with a letter.
 
-   Under **Location**, click **Choose** and select the folder to save the project in.
+   Under **Location**, keep the suggested folder or click **Choose** to select another one.
 
    Under **External AI editor**, select your AI coding editor. App Studio sets up the project with the skills and MCP servers that the editor's AI agent needs to build your app.
 
    Click **Create**.
 
-   ![The New Project window with fields for the project name, the location, and the external AI editor.](/img/app-studio/new-project.webp)
+   ![The New Project screen with fields for the project name, the location, and the external AI editor.](/img/app-studio/new-project.webp)
 
 3. **Wait for the project to start**
 
@@ -38,9 +38,11 @@ Each app you build has its own project, a folder on your computer that holds the
 
    While you wait, you can click **Prompt Generator** to turn your idea into a prompt, or click **Dismiss** to continue.
 
-   When the project has started, the status shows **Running** and the sample app appears in the preview.
+   When the project has started, the server, the database, and the app show **Running** in the panel on the left, and the sample app appears in the preview.
 
-   ![App Studio with the status Running and the sample app in the preview.](/img/app-studio/sample-app-running.webp)
+   A **Your project has started** dialog also opens. Click **Dismiss** to try the sample app first, and open the project in your editor in the next section.
+
+   ![App Studio with the server, the database, and the sample app running, and the sample app in the phone preview.](/img/app-studio/sample-app-running.webp)
 
 4. **Try the sample app**
 
@@ -56,7 +58,7 @@ Each app you build has its own project, a folder on your computer that holds the
 
 1. **Open the project in your editor**
 
-   In the App Studio toolbar, click the button for the editor you selected. For example, if you selected Claude Code, click **Open in Claude Code**.
+   At the top of the App Studio panel, click the button for the editor you selected. For example, if you selected Claude Code, click **Open in Claude Code**.
 
 2. **Describe what you want to build**
 
@@ -79,10 +81,16 @@ Each app you build has its own project, a folder on your computer that holds the
 On the home screen, you can continue a project in two ways:
 
 - Click **Open Project** and select a project folder on your computer. This can be a Serverpod project that you didn't create in App Studio.
-- Choose a project under **Recent projects**, which lists the App Studio projects you worked on before.
+- Choose one of your recent projects, which App Studio lists on the home screen.
 
-App Studio starts the app and its server. When the status shows **Running**, you can continue building.
+App Studio starts the app and its server. When the server, the database, and the app show **Running**, you can continue building.
+
+:::note
+
+A project copied with Git or as a zip file has no `config/passwords.yaml` in its server folder, because Git ignores that file. Without it, the server fails to start. Add the file before you open the project, as described in [Manage secrets](/concepts/server-fundamentals/configuration#manage-secrets).
+
+:::
 
 ## Next steps
 
-To test the mobile and desktop versions of your app, see [Preview and test your app](/appstudio/preview-and-test).
+To test the phone, tablet, and desktop versions of your app, see [Preview and test your app](/appstudio/preview-and-test).
