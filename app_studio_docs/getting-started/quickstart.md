@@ -152,14 +152,16 @@ Use the controls in the App Studio panel to test your app.
 At the bottom of the panel, these buttons change how your app is displayed:
 
 - <ButtonIcon name="mobile" /> <ButtonIcon name="tablet" /> <ButtonIcon name="desktop" /> **Device buttons** switch between the phone, tablet, and desktop versions of your app.
+- **Rotate Device** turns the phone or tablet sideways.
 - <ButtonIcon name="light" /> <ButtonIcon name="dark" /> **Theme buttons** switch between light and dark mode.
 
 <img src="/img/app-studio/restart-controls.webp" alt="The Hot restart, Full restart, and Show logs buttons and Open in Claude Code at the top of the App Studio panel." width="359" height="55" className="framed-image" />
 
-At the top of the panel, these buttons restart your app:
+At the top of the panel, these buttons restart your app or show its logs:
 
 - <ButtonIcon name="hot-restart" /> **Hot restart** quickly restarts your app and server with the latest code.
 - <ButtonIcon name="full-restart" /> **Full restart** stops your app and server, then builds and starts them again.
+- <ButtonIcon name="logs" /> **Show logs** opens the logs of your app and server, so you can see what went wrong.
 
 To learn more, see [Preview and test your app](/appstudio/preview-and-test).
 
