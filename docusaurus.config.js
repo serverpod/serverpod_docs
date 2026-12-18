@@ -130,6 +130,9 @@ const config = {
         indexName: 'Serverpod docs',
         apiKey: '2f0125e1ff6fe9469eac332ea47423d6',
         contextualSearch: true,
+        // The index also holds the Relic docs from docs.dartrelic.dev. Their
+        // results open there instead of as a path on this site.
+        externalUrlRegex: 'docs\\.dartrelic\\.dev',
       },
       footer: {
         copyright: `Copyright © ${new Date().getFullYear()} Serverpod authors · Using an AI agent? Start from <a href="${SITE_URL}/llms.txt">llms.txt</a>.`,
