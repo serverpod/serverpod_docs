@@ -1,84 +1,25 @@
 # scloud completion
 
-As an `scloud` user, you can enable command line completion in most shells.
+`scloud completion` turns on tab completion for the `scloud` command.
 
-Two completion tools are supported, Completely and Carapace.
+## Install completion
 
-Completely is easier to set up for the end user, but only has direct support for bash and zsh. See [Completely on GitHub](https://github.com/bashly-framework/completely).
-
-Carapace supports nearly all shells but requires the end user to install the Carapace tool. See the [Carapace docs](https://carapace.sh/).
-
-## Installing completion
-
-### Bash with Completely
-
-Run:
-```sh
-scloud completion install -t completely
-```
-
-This writes the completions script to `~/.local/share/bash-completion/completions/scloud.bash`, where bash picks it up automatically on start.
-
-In order to update the completions in the current bash shell, run:
+Run this once, from the shell you want completion in:
 
 ```sh
-exec bash
+scloud completion install
 ```
 
-### Zsh with Completely
+The command writes a completion script where that shell looks for it. For Bash, Zsh, and PowerShell it also adds a line to the shell startup file that loads the script. Open a new terminal for completion to take effect.
 
-Run the same as for bash:
-```sh
-scloud completion install -t completely
-```
+Run the same command again to refresh the script. Pass `--dry-run` to print the file and startup file changes without applying them.
 
-Then set up bash completions for your Zsh.
+The installed script asks `scloud` for commands and options when you press Tab, so it stays current when you update the CLI.
 
-If you use Oh-My-Zsh, bash completions are already enabled.
-Otherwise, enable them by adding the following to your `~/.zshrc`
-(if not already present):
+## Choose the shell or command name
 
-```sh
-autoload -Uz +X compinit && compinit
-autoload -Uz +X bashcompinit && bashcompinit
-```
+`--shell` selects the completion script. It is detected from the shell you run the command in when you omit it. The values are `bash`, `zsh`, `fish`, `powershell`, and `carapace`.
 
-Then, enable `scloud` completions by adding this line to your `~/.zshrc`
-(for all setups, including Oh-My-Zsh):
+`--command` completes a different command name, such as a wrapper script that forwards to `scloud` with the same commands and options.
 
-```sh
-source ~/.local/share/bash-completion/completions/scloud.bash
-```
-
-### Nearly all shells with Carapace
-
-Carapace supports nearly all shells but requires the end user to install the Carapace tool. See the [Carapace docs](https://carapace.sh/).
-
-#### Prerequisites
-
-To install Carapace on macOS:
-
-```sh
-brew install carapace
-```
-
-For other environments, see the [Carapace install guide](https://carapace-sh.github.io/carapace-bin/install.html).
-
-#### Enable Carapace completion for scloud
-
-Run the following once for the current shell, or add it to your shell startup script.
-
-**Bash:**
-```bash
-scloud completion install -t carapace
-source <(carapace scloud)
-```
-
-**Zsh:**
-```zsh
-scloud completion install -t carapace
-zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
-source <(carapace scloud)
-```
-
-For other shells, see the [Carapace setup guide](https://carapace-sh.github.io/carapace-bin/setup.html).
+The usage section below has the manual install line for each shell, for when you want to add the script to your startup file yourself.
