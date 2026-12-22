@@ -13,7 +13,7 @@ Each column merges on its own. When two devices edit the same column, the edit w
 - **Time comes from the device that made the edit.** An edit made offline keeps the time it was made, so an older edit that syncs later still loses to a newer one.
 - **A full-row save edits every column.** Each column gets a new timestamp, even if its value didn't change. That's why your code should [update only the columns that changed](../offline-sync#rules-for-every-write).
 - **A list, map, set, or nested model is one value.** The newer edit replaces the whole value. To keep additions from several devices, use child rows, as [Model synced data](modeling) shows.
-- **Device clocks must be close.** A sync fails with `ClockDriftException` if it brings in a change dated more than a minute in the future. A write fails the same way if the device's clock is more than a minute behind the newest change it has seen. Fix the device's clock to write and sync again.
+- **Device clocks must be close.** A sync fails with `ClockDriftException` if it brings in a change dated more than a minute in the future. A write fails the same way if the device's clock is more than a minute behind the newest change it has seen. If the device's clock is more than a minute fast instead, the server rejects its changes, and its sync fails with `ConnectionClosedException`. Fixing a slow clock lets the device write and sync again right away. After a fast clock is fixed, the device can't write or sync until real time is within a minute of the changes it wrote, because those changes keep their future time.
 
 ## Deletes and restores
 

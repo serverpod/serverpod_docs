@@ -50,7 +50,7 @@ Offline sync has these limits:
 - **Synced tables have stricter modeling rules.** Row ids are UUIDs, relations connect only synced tables, required foreign keys need the [`deferred`](relations/deferrable-constraints) keyword, and unique indexes are per space. [Model synced data](offline-sync/modeling) covers every rule, and `serverpod generate` reports most broken rules.
 - **Schema changes stop outdated apps from syncing.** After most changes to synced tables, such as a new column, every installed app must update before it can sync again. To plan schema changes for installed apps, see [Change a synced schema](offline-sync/schema-changes).
 - **The module doesn't reconnect.** You can sync once, or keep a continuous sync running until your app cancels the sync. A continuous sync ends when the connection drops. When connectivity returns, start a new continuous sync in your app. [Set up offline sync](offline-sync/setup) shows how.
-- **Changes from devices don't go through your endpoints.** Before applying a change, the module checks that the user is a member of the space with write access. The module also checks that the row belongs to that space. There is no hook to inspect or reject a change before it's applied. Put any validation that needs the server in an endpoint.
+- **Changes from devices don't go through your endpoints.** Before applying a change, the module checks that the user is a member of the space with write access. The module also checks that the row belongs to that space. There is no hook to inspect or reject a change before it's applied. Put any validation that needs the server in an endpoint. To run server code after a sync commits changes, such as notifying the other members of a space, see [React to synced changes](offline-sync/setup#react-to-synced-changes).
 - **Deleted rows and sync metadata stay in the database.** Every written column keeps a timestamp, and a deleted row stays hidden in its table with a record of the delete. For storage and timing overhead, see the [Performance section](https://pub.dev/packages/serverpod_offline_sync#performance) on pub.dev.
 
 ## Rules for every write
@@ -83,7 +83,7 @@ Each page covers one part of working with synced data:
 
 | Page | Use it to |
 | --- | --- |
-| [Set up offline sync](offline-sync/setup) | Add the module, declare synced tables, open the local database, and run the sync. |
+| [Set up offline sync](offline-sync/setup) | Add the module, declare synced tables, open the local database, run the sync, and react to synced changes. |
 | [Model synced data](offline-sync/modeling) | Design tables so concurrent edits merge the way users expect. |
 | [Share data with spaces](offline-sync/spaces) | Give several users access to the same rows from your endpoints. |
 | [Deleted and hidden rows](offline-sync/deleted-rows) | Show what users deleted, build a trash, and restore rows. |

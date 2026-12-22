@@ -187,13 +187,71 @@ await stopSync();
 await session.close();
 ```
 
+## React to synced changes
+
+You can give a sync a callback, `onMergeSuccess`, that runs each time the sync commits changes. On the device, a [watch](../crud#watching-rows) already keeps widgets up to date, so use the callback for other work, such as refreshing data your app keeps outside the database. On the server, use it to act on changes that devices sent, such as notifying the other members of a space.
+
+A sync commits changes in batches. After each batch, the callback receives one event for each space the batch changed. Each event reports changes in one direction:
+
+- `OfflineSyncReceivedMerge`: Changes came in and were committed. On the device, they came from the server, and on the server, they came from a device. Its `affectedTables` lists the tables whose rows may have changed.
+- `OfflineSyncSentMerge`: Changes went out, and the other side confirmed it committed them.
+
+### On the device
+
+Pass `onMergeSuccess` to `syncOnce` or `syncContinuously`:
+
+```dart
+await client.offlineSync.syncOnce(
+  session,
+  onMergeSuccess: (event) {
+    if (event case OfflineSyncReceivedMerge(:final affectedTables)) {
+      if (affectedTables.contains(Task.t.tableName)) refreshTaskSummary();
+    }
+  },
+);
+```
+
+If the callback throws, the sync ends with that error, and the changes stay committed.
+
+### On the server
+
+A single callback runs for every sync on your server. Register it with `configureOfflineSync` in `lib/server.dart`, before `pod.start()`:
+
+```dart
+import 'package:serverpod_offline_sync_server/serverpod_offline_sync_server.dart';
+
+import 'src/generated/serverpod.dart';
+
+void run(List<String> args) async {
+  final pod = Serverpod(args);
+
+  pod.configureOfflineSync(
+    onMergeSuccess: (session, event) async {
+      if (event is! OfflineSyncReceivedMerge) return;
+      await notifyOtherMembers(session, event.spaceUuid, event.syncingUserId);
+    },
+  );
+
+  await pod.start();
+}
+```
+
+The event's `spaceUuid` is the space the changes belong to, and `syncingUserId` is the signed-in user whose sync sent them. If the callback throws, the server logs the error and the sync goes on.
+
+### Keep the callback short and safe to repeat
+
+Two things apply on the device and on the server:
+
+- **The sync waits for your callback.** Keep the callback short. On the server, the callback's `session` is open only while the callback runs, so schedule longer work, for example as a [future call](../../../scheduling/future-calls), and give it the ids it needs from the event.
+- **An event can be missed or repeated.** An interrupted sync can skip an event, and a retried batch can report one again. Don't rely on the callback for work that must run exactly once.
+
 ## Troubleshooting
 
 - **Sync fails with `ServerpodClientUnauthorized`.** The user isn't signed in, and sync only works for a signed-in user. Start the sync after the user signs in.
 - **Sync fails with `OfflineSyncTablesHashMismatchException`.** The app and the server have different versions of the synced tables, because one of them is out of date. Update the one that's behind. See [Change a synced schema](schema-changes).
 - **Sync throws `This database is not an OfflineSyncDatabase`.** The session came from `createSession`, which opens a local database without sync. Open the database with `createSyncSession` instead.
 - **A server write throws `No user clock found for transaction or persistent user ID`.** Your server code wrote to a synced table outside `transactionForUser`. Run the write inside `transactionForUser`, as [Read and write on the server](spaces#read-and-write-on-the-server) shows.
-- **Sync fails with `OfflineSyncIntegrityViolationException`.** The server or the device rejected a change it couldn't merge, such as a row whose id another space already uses. It recorded the reason in its `offline_sync_integrity_violations` table. When the server rejects the change, the device sees `ConnectionClosedException` instead, and its sync keeps failing. Check that table on the server and on the device for the row (`domainTableName`, `uuidRowId`) and the reason (`type`), then fix that row.
+- **Sync fails with `OfflineSyncIntegrityViolationException`.** The server or the device rejected a change it couldn't merge, such as a row whose id another space already uses. It recorded the reason in its `offline_sync_integrity_violations` table. When the server rejects the change, the device sees `ConnectionClosedException` instead. Offline sync can't repair or skip a rejected change, so every later sync from that device fails the same way. To find the row and the reason, check that table on the server and on the device for `domainTableName`, `uuidRowId`, and `type`. When another space already uses the row's id, check how your app builds ids. [Derive ids from the data](modeling#derive-ids-from-the-data) shows how to keep an id inside one space.
 
 ## Related
 
