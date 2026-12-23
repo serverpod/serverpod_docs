@@ -17,14 +17,14 @@ The `serverpod generate` command reports any synced table model that breaks thes
 | The id is a UUID | Leave `id` out and Serverpod adds one, or declare `id: UuidValue?, defaultPersist=random_v7`. The id is generated wherever the row is created, so a row created offline has its id right away. |
 | Relations connect only synced tables | To point at a row in a table that doesn't sync, store its id in a plain field without `relation`. Give the field the same type as that table's id. |
 | Required relations are deferred | Add [`deferred`](../relations/deferrable-constraints) to every relation with a non-nullable foreign key, because a merge can add a child row before its parent. |
-| Unique indexes are per space | List `spaceId` in the index's fields, as in `fields: spaceId, name`. An index made only of nullable foreign keys to synced tables can leave it out, such as the index of a one-to-one relation. |
+| Unique indexes are per space | Scope a unique field to its space with [`unique(per=spaceId)`](../indexing#composite-unique-constraints), as in `name: String, unique(per=spaceId)`. In an `indexes` entry, list `spaceId` in its fields, as in `fields: spaceId, name`. An index made only of nullable foreign keys to synced tables can leave it out, such as the index of a one-to-one relation. |
 | Unique indexes have a field offline sync can replace | Include a `String`, a nullable field, or a `UuidValue` without a relation. When two rows conflict, offline sync gives the losing row a replacement value in that field. |
+| Unique indexes leave out JSON fields | Keep `List`, `Map`, `Set`, and nested model fields out of unique indexes, because Serverpod stores them as JSON. |
 | One-to-one relations are optional | Make the foreign key nullable. |
 | Every field reaches every member's device | Keep secrets and server-only data in tables that don't sync, because synced fields can't use `scope=serverOnly`. |
 
-Two more rules apply, but `serverpod generate` doesn't check them:
+One more rule applies, but `serverpod generate` doesn't check it:
 
-- **Unique indexes can't include JSON fields.** That covers `List`, `Map`, `Set`, and nested model fields. The server and the app throw a `StateError` when they first use the database.
 - **Relations can't reach another space.** A parent in another space counts as missing, so the child is handled as [Relations after a merge](how-merges-work#relations-after-a-merge) describes. To link to a row in another space, store its id in a plain `UuidValue` field without `relation`. Look it up with a second query, which can come back empty.
 
 ## Design for concurrent edits
@@ -60,7 +60,7 @@ UuidValue tagId(UuidValue spaceUuid, String name) =>
 Three rules keep derived ids working:
 
 - **Derive ids only from data that identifies one thing.** Rows with the same id merge into one row, so two different tasks that share a title, such as "Buy milk", would become one.
-- **Build the id from the space's UUID.** An id can belong to only one space. If two spaces derive the same id, the second row is rejected, and the device that synced it can't sync until the row is fixed. [Troubleshooting](setup#troubleshooting) shows how to find the row.
+- **Build the id from the space's UUID.** An id can belong to only one space. If two spaces derive the same id, the second row is rejected, and every later sync from the device that synced it fails. [Troubleshooting](setup#troubleshooting) shows how to find the row.
 - **Insert with [`ignoreConflicts: true`](../crud#ignoring-conflicts) to skip rows that already exist.** Another device may have created the row already. The insert also [restores the row](deleted-rows#restore-a-row) if a user deleted it.
 
 ## Choose `onDelete` for each relation
