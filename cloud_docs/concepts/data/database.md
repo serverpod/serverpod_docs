@@ -9,7 +9,7 @@ description: How Serverpod Cloud's managed PostgreSQL works, including provision
 
 Most Serverpod apps need to persist data (user accounts, orders, session state). Serverpod Cloud can provision and run a managed PostgreSQL database alongside your project, so you don't have to set up or maintain Postgres yourself. When the database is enabled, Cloud handles provisioning, connection details for your server, migrations on every deploy, and backups if your plan includes them. Direct access from tools like `psql` or a GUI client is opt-in and requires a database user that you create yourself.
 
-The managed database runs on PostgreSQL 17 with TLS required, connection pooling on by default, and autoscaling compute.
+The managed database runs on PostgreSQL 17 with TLS required, connection pooling, and autoscaling compute.
 
 ## Enable the database
 
@@ -34,6 +34,8 @@ When the database is enabled, your deployed Serverpod server receives its connec
 | `SERVERPOD_PASSWORD_database`    | The server's database password         |
 
 Your server reads these through Serverpod's standard configuration. You don't need to add them to `config/production.yaml` or `passwords.yaml`, because Cloud supplies them at runtime. The server's password is managed by the platform and never exposed to you.
+
+Your server always connects through a connection pool, which reuses open database connections. There is no option to connect without the pool, and you can't change its settings, such as `max_prepared_statements`.
 
 ## Migrations run on every deploy
 
@@ -100,7 +102,7 @@ The managed database is built so you don't have to think about credentials in yo
 
 The managed database includes infrastructure features you'd otherwise wire up yourself:
 
-- **Connection pooling is on by default.** The connection details returned by `serverpod cloud db connection` point at a pooled endpoint, so short-lived connections from many clients don't exhaust Postgres connection slots.
+- **Connections are pooled.** Your server and the connection details returned by `serverpod cloud db connection` use a pooled endpoint, so short-lived connections from many clients don't exhaust Postgres connection slots.
 - **Compute autoscales.** The database scales compute up and down within bounds set by your plan, so you don't need to provision for peak traffic up front.
 
 ## Related
