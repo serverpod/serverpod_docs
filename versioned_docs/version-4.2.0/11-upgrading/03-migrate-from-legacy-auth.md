@@ -150,6 +150,17 @@ class PasswordImportingEmailIdpEndpoint extends EmailIdpBaseEndpoint {
 
 If your project already has an endpoint that extends `EmailIdpBaseEndpoint` or `EmailOtpIdpBaseEndpoint`, such as `lib/src/auth/email_idp_endpoint.dart` from the project template, delete it. With two such endpoints, the Flutter email sign-in UI throws `ServerpodClientMultipleEndpointsFound`.
 
+The app also needs an endpoint that renews its access tokens. Without it, users can sign in, but every call after that fails with `ServerpodClientEndpointNotFound`. If your project already has an endpoint that extends `RefreshJwtTokensEndpoint`, such as `lib/src/auth/jwt_refresh_endpoint.dart` from the project template, keep it. Otherwise, add one:
+
+```dart
+// lib/src/endpoints/refresh_jwt_tokens_endpoint.dart
+import 'package:serverpod_auth_idp_server/core.dart' as core;
+
+class RefreshJwtTokensEndpoint extends core.RefreshJwtTokensEndpoint {}
+```
+
+Run `serverpod generate`, so the app can call both endpoints.
+
 Add the required entries to `<project>_server/config/passwords.yaml` under the `development:` section (use distinct values per environment):
 
 ```yaml
