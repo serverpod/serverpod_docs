@@ -92,7 +92,7 @@ Once a PR is merged into the `main` branch of this repository, a GitHub action i
 
 ### Markdown export (llms.txt and per-page .md)
 
-The local plugin in `plugins/markdown-export` publishes a clean markdown version of every doc page at its page URL with `.md` appended, plus `llms.txt`, `llms-full.txt`, and `cloud/llms-full.txt` at the site root. The "Copy as Markdown" button on every page fetches these files. Things to know:
+The local plugin in `plugins/markdown-export` publishes a clean markdown version of every doc page at its page URL with `.md` appended, plus `llms.txt`, `llms-full.txt`, `cloud/llms-full.txt`, and `appstudio/llms-full.txt`. The "Copy as Markdown" button on every page fetches these files. Things to know:
 
 - The llms files always describe the current stable version, derived from `versions.json`; nothing needs updating when a new version is cut. The plugin logs the export size and duration on every build.
 - Links between doc pages inside the exports point at the target's `.md` version, so an agent reading one page can follow links to more markdown.

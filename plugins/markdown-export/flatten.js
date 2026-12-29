@@ -229,7 +229,14 @@ async function transformNodes(nodes, ctx) {
         } else if (node.name === 'img') {
           const src = jsxAttr(node, 'src');
           if (src) {
-            out.push({ type: 'image', url: src, alt: jsxAttr(node, 'alt') || '' });
+            const image = { type: 'image', url: src, alt: jsxAttr(node, 'alt') || '' };
+            // A bare image between blocks makes stringify treat the whole
+            // page as inline text, which fuses headings and paragraphs.
+            out.push(
+              node.type === 'mdxJsxFlowElement'
+                ? { type: 'paragraph', children: [image] }
+                : image
+            );
           }
         } else if (node.name === 'br') {
           // Dropping a void <br/> outright fuses the words around it.

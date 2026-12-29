@@ -129,11 +129,15 @@ module.exports = function markdownExportPlugin(context) {
       );
       const cloudVersions = instances.cloud?.loadedVersions || [];
       const cloudCurrent = cloudVersions.find((v) => v.isLast) || cloudVersions[0];
-      if (!frameworkStable || !cloudCurrent) {
+      const appStudioVersions = instances['app-studio']?.loadedVersions || [];
+      const appStudioCurrent =
+        appStudioVersions.find((v) => v.isLast) || appStudioVersions[0];
+      if (!frameworkStable || !cloudCurrent || !appStudioCurrent) {
         // Fail hard: an empty llms selection would otherwise ship silently.
         throw new Error(
-          `${PLUGIN_NAME}: could not resolve the stable framework version ` +
-            'or the cloud docs instance for the llms files.'
+          `${PLUGIN_NAME}: could not resolve the stable framework version, ` +
+            'the cloud docs instance, or the app-studio docs instance for the ' +
+            'llms files.'
         );
       }
 
@@ -180,12 +184,14 @@ module.exports = function markdownExportPlugin(context) {
 
       const latestUrl = (id) => mdUrl(stableById.get(id) || stableIntro);
 
-      // The llms files only need the rendered markdown of current stable and
-      // Cloud pages; everything else streams straight to disk.
+      // The llms files only need the rendered markdown of current stable,
+      // Cloud, and App Studio pages; everything else streams straight to disk.
       const llmsPermalinks = new Set(
-        [...frameworkStable.docs, ...cloudCurrent.docs].map((d) =>
-          normalizePermalink(d.permalink)
-        )
+        [
+          ...frameworkStable.docs,
+          ...cloudCurrent.docs,
+          ...appStudioCurrent.docs,
+        ].map((d) => normalizePermalink(d.permalink))
       );
 
       // Pass 2: flatten and write, mirrored by permalink. The gen dir is
@@ -254,10 +260,11 @@ module.exports = function markdownExportPlugin(context) {
       };
       const frameworkDocs = sidebarOrderedDocs(frameworkStable).map(toDescriptor);
       const cloudDocs = sidebarOrderedDocs(cloudCurrent).map(toDescriptor);
+      const appStudioDocs = sidebarOrderedDocs(appStudioCurrent).map(toDescriptor);
 
       fs.writeFileSync(
         path.join(genDir, 'llms.txt'),
-        buildLlmsTxt({ frameworkDocs, cloudDocs })
+        buildLlmsTxt({ appStudioDocs, frameworkDocs, cloudDocs })
       );
       fs.writeFileSync(
         path.join(genDir, 'llms-full.txt'),
@@ -279,6 +286,18 @@ module.exports = function markdownExportPlugin(context) {
             'The Serverpod Cloud documentation as a single markdown file. ' +
             'Every page starts with its title and canonical URL.',
           docs: cloudDocs,
+          rendered,
+        })
+      );
+      fs.mkdirSync(path.join(genDir, 'appstudio'), { recursive: true });
+      fs.writeFileSync(
+        path.join(genDir, 'appstudio', 'llms-full.txt'),
+        buildLlmsFullTxt({
+          title: 'App Studio documentation',
+          summary:
+            'The App Studio documentation as a single markdown file. ' +
+            'Every page starts with its title and canonical URL.',
+          docs: appStudioDocs,
           rendered,
         })
       );
