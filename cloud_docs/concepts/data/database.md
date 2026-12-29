@@ -35,7 +35,7 @@ When the database is enabled, your deployed Serverpod server receives its connec
 
 Your server reads these through Serverpod's standard configuration. You don't need to add them to `config/production.yaml` or `passwords.yaml`, because Cloud supplies them at runtime. The server's password is managed by the platform and never exposed to you.
 
-Your server always connects through a connection pool, which reuses open database connections. There is no option to connect without the pool, and you can't change its settings, such as `max_prepared_statements`.
+Your server always connects through Serverpod Cloud's connection pool, which reuses open database connections. There is no option to connect without the pool, and you can't change its settings, such as `max_prepared_statements`.
 
 ## Migrations run on every deploy
 
@@ -102,7 +102,7 @@ The managed database is built so you don't have to think about credentials in yo
 
 The managed database includes infrastructure features you'd otherwise wire up yourself:
 
-- **Connections are pooled.** Your server and the connection details returned by `serverpod cloud db connection` use a pooled endpoint, so short-lived connections from many clients don't exhaust Postgres connection slots.
+- **Connections are pooled.** Your server and any tool that uses the details from `serverpod cloud db connection` connect through the pool, so short-lived connections from many clients don't exhaust Postgres connection slots.
 - **Compute autoscales.** The database scales compute up and down within bounds set by your plan, so you don't need to provision for peak traffic up front.
 
 ## Related

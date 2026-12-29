@@ -72,9 +72,9 @@ A WebSocket is a connection that stays open, such as the one your app uses for [
 - **Idle:** After 15 minutes.
 - **Active:** After 24 hours at most. An active WebSocket can also close earlier, for example during a deploy or maintenance.
 
-Streaming methods send a ping every 30 seconds by default, so they don't normally reach the 15-minute limit. To change the interval, see [WebSocket ping interval](/concepts/endpoints-and-apis/streaming#websocket-ping-interval).
+Streaming methods [send a ping every 30 seconds](/concepts/endpoints-and-apis/streaming#websocket-ping-interval) by default, so they don't normally reach the 15-minute limit.
 
-Always make your app reconnect when a WebSocket closes. For streaming methods, [Connection-level exceptions](/concepts/endpoints-and-apis/streaming#connection-level-exceptions) lists the errors to catch.
+Always make your app reconnect when a WebSocket closes. For streaming methods, catch the [connection-level exceptions](/concepts/endpoints-and-apis/streaming#connection-level-exceptions) and call the method again.
 
 ## Cost and limits
 
