@@ -29,7 +29,7 @@ Global options can appear anywhere on the line, so `scloud --token foo deploy` a
 
 ## Global options
 
-A small set of options applies to every command. They cover authentication (`--token`), project selection (`-p` / `--project`), output verbosity (`-v` / `--verbose`), and analytics (`-a` / `--analytics`). The full list, including timeouts and config-file overrides, lives on the [Global options](/cloud/reference/cli/global_options) page.
+A small set of options applies to every command. They cover authentication (`--token`), output verbosity (`-q` / `--quiet`, `-v` / `--verbose`), analytics (`-a` / `--analytics`), and whether confirmation prompts are accepted (`--yes`). Project selection (`-p` / `--project`) is an option on the commands that act on a project. The full list, including timeouts and config-file overrides, lives on the [Global options](/cloud/reference/cli/global_options) page.
 
 ## Environment variables
 
