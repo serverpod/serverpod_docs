@@ -94,7 +94,7 @@ Once a PR is merged into the `main` branch of this repository, a GitHub action i
 
 The local plugin in `plugins/markdown-export` publishes a clean markdown version of every doc page at its page URL with `.md` appended, plus `llms.txt`, `llms-full.txt`, `cloud/llms-full.txt`, and `appstudio/llms-full.txt`. The "Copy as Markdown" button on every page fetches these files. Things to know:
 
-- The llms files always describe the current stable version, derived from `versions.json`; nothing needs updating when a new version is cut. The plugin logs the export size and duration on every build.
+- The framework docs in the llms files always come from the current stable version, derived from `versions.json`, so nothing needs updating when a new version is cut. The Cloud and App Studio docs aren't versioned, so their pages come straight from `cloud_docs/` and `app_studio_docs/`. The plugin logs the export size and duration on every build.
 - Links between doc pages inside the exports point at the target's `.md` version, so an agent reading one page can follow links to more markdown.
 - Renamed pages keep their HTML redirect only. The old `.md` URL becomes a one-line "moved to" stub, generated from `redirects.js`.
 - `static/robots.txt` disallows crawling of `*.md` to keep the duplicates out of search engines; `llms.txt` stays crawlable on purpose.
