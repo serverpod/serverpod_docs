@@ -67,10 +67,10 @@ Only the project's owner can change compute. For anyone else, **Edit plan** is d
 
 ## WebSocket connections
 
-A WebSocket is a connection that stays open, such as the one your app uses for [streaming methods](/concepts/endpoints-and-apis/streaming). Serverpod Cloud closes WebSockets after these times, including on your project's Insights address:
+A WebSocket is a connection that stays open, such as the one your app uses for [streaming methods](/concepts/endpoints-and-apis/streaming). WebSocket connections to Serverpod Cloud, including those to your project's Insights address, are closed under the following conditions:
 
-- **Idle:** After 15 minutes.
-- **Active:** After 24 hours at most. An active WebSocket can also close earlier, for example during a deploy or maintenance.
+- **Idle connections:** Closed after 15 minutes of inactivity.
+- **Active connections:** Closed after 24 hours at most. They may close earlier, for example, during deployments or maintenance.
 
 Streaming methods [send a ping every 30 seconds](/concepts/endpoints-and-apis/streaming#websocket-ping-interval) by default, so they don't normally reach the 15-minute limit.
 

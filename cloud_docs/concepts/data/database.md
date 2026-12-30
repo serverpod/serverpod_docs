@@ -35,7 +35,9 @@ When the database is enabled, your deployed Serverpod server receives its connec
 
 Your server reads these through Serverpod's standard configuration. You don't need to add them to `config/production.yaml` or `passwords.yaml`, because Cloud supplies them at runtime. The server's password is managed by the platform and never exposed to you.
 
-Your server always connects through Serverpod Cloud's connection pool, which reuses open database connections. There is no option to connect without the pool, and you can't change its settings, such as `max_prepared_statements`.
+Your server always connects through Serverpod Cloud's connection pool, which reuses open database connections. There is no option to connect without this pool, and you can't change its settings, such as `max_prepared_statements` (how many prepared statements it keeps per connection).
+
+Your server also has its own pool. To change its size, [set the environment variable](/cloud/concepts/passwords-secrets-env-vars#manage-environment-variables) `SERVERPOD_DATABASE_MAX_CONNECTION_COUNT`, then [restart your server](/cloud/concepts/deployments#restart-your-server). By default, Cloud doesn't upload your config files, so setting [`maxConnectionCount`](/concepts/data-and-the-database/database/connection#configure-connection-pool-size) in `config/production.yaml` has no effect.
 
 ## Migrations run on every deploy
 
@@ -51,7 +53,7 @@ Cloud can back up the managed database on demand or on a schedule, and restore i
 
 ## Access the database directly
 
-You can connect to the managed database from your machine, a GUI client, or `psql` for inspection and debugging. This is independent of how your server connects.
+You can connect to the managed database from your machine, a GUI client, or `psql` for inspection and debugging. You connect as your own database user, not as your server's, but still go through Serverpod Cloud's connection pool.
 
 The steps:
 
@@ -74,7 +76,7 @@ Any PostgreSQL-compatible client works. A few popular options:
 
 :::warning
 
-Session settings can carry over between direct connections, because they go through a connection pool. A `SET` from one connection, such as a change to `search_path`, can still apply the next time you connect as the same user. Use `SET LOCAL` inside a transaction, so the setting ends with the transaction.
+Session settings can carry over between direct connections, because they go through the connection pool. A `SET` from one connection, such as a change to `search_path`, can still apply the next time you connect as the same user. Use `SET LOCAL` inside a transaction, so the setting ends with the transaction.
 
 :::
 
@@ -102,7 +104,7 @@ The managed database is built so you don't have to think about credentials in yo
 
 The managed database includes infrastructure features you'd otherwise wire up yourself:
 
-- **Connections are pooled.** Your server and any tool that uses the details from `serverpod cloud db connection` connect through the pool, so short-lived connections from many clients don't exhaust Postgres connection slots.
+- **Connections are pooled.** Your server and any tool that uses the details from `serverpod cloud db connection` connect through Serverpod Cloud's connection pool, so short-lived connections from many clients don't exhaust Postgres connection slots.
 - **Compute autoscales.** The database scales compute up and down within bounds set by your plan, so you don't need to provision for peak traffic up front.
 
 ## Related
