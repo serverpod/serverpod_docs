@@ -11,9 +11,9 @@
 //      followed by its exact canonical URL, and only versioned pages carry
 //      the version notice after it.
 //   3. Every internal .md link in every generated file resolves to an
-//      emitted file (in-page links, llms.txt, and both llms-full.txt files).
-//   4. The llms selection is current-stable-only, and the framework and
-//      Cloud sections are each non-empty.
+//      emitted file (in-page links, llms.txt, and every llms-full.txt file).
+//   4. The llms selection is current-stable-only, and the App Studio,
+//      framework, and Cloud sections are each non-empty.
 //   5. Every source path in redirects.js has either a real page .md or a
 //      "moved to" stub.
 //   6. Sampled pages from each instance render the button and the
@@ -169,9 +169,14 @@ console.log(
 // 3 (llms part) + 4. llms files: links resolve, the selection is stable-only
 // (checked on llms.txt links and on llms-full canonical lines, which state
 // each embedded page's identity; embedded page BODIES may legitimately link
-// to versioned pages, e.g. from upgrade guides), and the framework and Cloud
-// selections are each non-empty.
-for (const llmsFile of ['llms.txt', 'llms-full.txt', path.join('cloud', 'llms-full.txt')]) {
+// to versioned pages, e.g. from upgrade guides), and the App Studio, framework,
+// and Cloud selections are each non-empty.
+for (const llmsFile of [
+  'llms.txt',
+  'llms-full.txt',
+  path.join('cloud', 'llms-full.txt'),
+  path.join('appstudio', 'llms-full.txt'),
+]) {
   const fullPath = path.join(BUILD, llmsFile);
   if (!fs.existsSync(fullPath)) {
     fail(`missing ${llmsFile}`);
@@ -209,17 +214,25 @@ if (fs.existsSync(llmsIndexPath)) {
   const llmsLinks = [...fs.readFileSync(llmsIndexPath, 'utf8').matchAll(MD_LINK_RE)].map(
     (m) => m[1]
   );
-  const isCloudLink = (l) =>
-    l.startsWith(`${SITE_URL}/cloud/`) || l === `${SITE_URL}/cloud.md`;
-  const cloudCount = llmsLinks.filter(isCloudLink).length;
-  const frameworkCount = llmsLinks.length - cloudCount;
+  const countUnder = (base) =>
+    llmsLinks.filter(
+      (l) => l.startsWith(`${SITE_URL}/${base}/`) || l === `${SITE_URL}/${base}.md`
+    ).length;
+  const cloudCount = countUnder('cloud');
+  const appStudioCount = countUnder('appstudio');
+  const frameworkCount = llmsLinks.length - cloudCount - appStudioCount;
   if (frameworkCount === 0) {
     fail('llms.txt: framework section is empty');
   }
   if (cloudCount === 0) {
     fail('llms.txt: Cloud section is empty');
   }
-  console.log(`llms.txt sections: framework ${frameworkCount}, cloud ${cloudCount}`);
+  if (appStudioCount === 0) {
+    fail('llms.txt: App Studio section is empty');
+  }
+  console.log(
+    `llms.txt sections: app studio ${appStudioCount}, framework ${frameworkCount}, cloud ${cloudCount}`
+  );
 }
 
 // 5. Redirect coverage against redirects.js (the same module the site config
@@ -254,13 +267,18 @@ if (manifest) {
 if (manifest) {
   const samples = [
     manifest.pages.find(
-      (p) => p !== '/' && !p.startsWith('/cloud') && !VERSIONED_ROUTE_RE.test(p)
+      (p) =>
+        p !== '/' &&
+        !p.startsWith('/cloud') &&
+        !p.startsWith('/appstudio') &&
+        !VERSIONED_ROUTE_RE.test(p)
     ),
     manifest.pages.find((p) => p.startsWith('/cloud/')),
+    manifest.pages.find((p) => p.startsWith('/appstudio/')),
     manifest.pages.find((p) => VERSIONED_ROUTE_RE.test(p)),
   ].filter(Boolean);
-  if (samples.length < 3) {
-    fail('manifest is missing pages for one of: stable, cloud, versioned');
+  if (samples.length < 4) {
+    fail('manifest is missing pages for one of: stable, cloud, app studio, versioned');
   }
   for (const permalink of samples) {
     const htmlFile = path.join(BUILD, `${permalink.replace(/^\//, '')}.html`);

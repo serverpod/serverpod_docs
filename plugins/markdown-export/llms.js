@@ -9,8 +9,9 @@ const SITE_SUMMARY =
   'Serverpod is an open-source backend framework for Flutter, written in Dart. ' +
   "Serverpod Cloud is managed hosting for Serverpod apps, run by the Serverpod team, so you don't have to set up or maintain servers yourself. " +
   'You can also self-host Serverpod anywhere that runs Docker. ' +
+  'App Studio is a development environment for building full-stack Flutter and Serverpod apps with the AI coding editor of your choice. ' +
   'Every documentation page is also available as markdown at its page URL with `.md` appended. ' +
-  'This index covers the current stable framework docs and the Serverpod Cloud docs.';
+  'This index covers the App Studio docs, the current stable framework docs, and the Serverpod Cloud docs.';
 
 function escapeTitle(title) {
   return title.replace(/[\[\]]/g, '');
@@ -25,11 +26,15 @@ function linkLine(doc) {
   return `- [${title}](${mdUrl(doc.permalink)})${description}`;
 }
 
-function buildLlmsTxt({ frameworkDocs, cloudDocs }) {
+function buildLlmsTxt({ appStudioDocs, frameworkDocs, cloudDocs }) {
   const lines = [
     '# Serverpod documentation',
     '',
     `> ${SITE_SUMMARY}`,
+    '',
+    '## App Studio documentation',
+    '',
+    ...appStudioDocs.map(linkLine),
     '',
     '## Framework documentation',
     '',
@@ -41,6 +46,7 @@ function buildLlmsTxt({ frameworkDocs, cloudDocs }) {
     '',
     '## Optional',
     '',
+    `- [App Studio documentation as a single file](${SITE_URL}/appstudio/llms-full.txt)`,
     `- [Framework documentation as a single file](${SITE_URL}/llms-full.txt)`,
     `- [Serverpod Cloud documentation as a single file](${SITE_URL}/cloud/llms-full.txt)`,
     '',
