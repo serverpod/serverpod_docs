@@ -152,8 +152,40 @@ To serve a WASM build:
    ```
 
 :::info
-WASM builds automatically fall back to JavaScript in browsers that don't support WebAssembly Garbage Collection (WasmGC). Your app works everywhere while taking advantage of WASM performance where available.
+A WASM build also contains a JavaScript build, and Flutter picks one of them for each browser. Up to Flutter 3.50, only Chromium-based browsers, such as Chrome and Edge, get the WASM build by default. Your app still works in every other browser, including Firefox, using the JavaScript build.
 :::
+
+### WASM in Safari
+
+On Flutter 3.50 and earlier, Safari needs one more file to use the WASM build. Create `web/flutter_bootstrap.js` in your Flutter app with the following content, and build the app again:
+
+```js title="my_project_flutter/web/flutter_bootstrap.js"
+{{flutter_js}}
+{{flutter_build_config}}
+
+// Checks for JS string builtins, which Safari supports since version 26.2.
+// Flutter 3.50 and later also run this check.
+const hasJsStringBuiltins = !WebAssembly.validate(
+  new Uint8Array([
+    0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 2, 23, 1, 14, 119, 97, 115,
+    109, 58, 106, 115, 45, 115, 116, 114, 105, 110, 103, 4, 99, 97, 115, 116, 0,
+    0,
+  ]),
+  { builtins: ['js-string'] },
+);
+
+_flutter.loader.load({
+  config: { wasmAllowList: { webkit: hasJsStringBuiltins } },
+});
+```
+
+Safari 26.2 and later then get the WASM build, and older versions keep getting the JavaScript build. Flutter's WASM support in Safari is new, so test your app there before you release it.
+
+:::warning
+Don't replace the check with `webkit: true`. On Flutter 3.47 and earlier, that also turns WASM on in older Safari versions, where the app can crash.
+:::
+
+From the 3.52 beta, Flutter [turns WASM on by default](https://github.com/flutter/flutter/pull/197741) in Safari 26.2 and Firefox 147, and later versions of both. Once you upgrade to a version that includes the change, delete the file.
 
 ### Using WasmHeadersMiddleware directly
 
