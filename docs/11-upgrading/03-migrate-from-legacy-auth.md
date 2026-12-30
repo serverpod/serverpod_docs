@@ -117,7 +117,7 @@ void run(List<String> args) async {
 }
 ```
 
-The two callbacks send the codes for sign-up and password reset. If your project uses `ServerpodCloudEmailIdpConfig`, you don't need them, because Serverpod Cloud sends the codes. Otherwise, copy both functions from [Use your own email provider](../concepts/authentication/providers/email/setup#use-your-own-email-provider) into `server.dart`, and fill them in with the email-sending code from your legacy `AuthConfig`. Without them, requests for a code succeed, but no email is sent.
+The two callbacks send the codes for sign-up and password reset. If your project uses `ServerpodCloudEmailIdpConfig` and runs on Serverpod Cloud, you don't need them, because Serverpod Cloud sends the codes. Otherwise, use `EmailIdpConfigFromPasswords` as in the example, copy both functions from [Use your own email provider](../concepts/authentication/providers/email/setup#use-your-own-email-provider) into `server.dart`, and fill them in with the email-sending code from your legacy `AuthConfig`. Without them, requests for a code succeed, but no email is sent.
 
 Put the password-importing email endpoint in its own file under `<project>_server/lib/src/endpoints/`. Importing the full bridge package alongside the project's `Endpoints` and `Protocol` from the same file confuses the `serverpod generate` endpoint scanner, so keep it isolated:
 
@@ -200,7 +200,7 @@ Create the schema migration for the new modular tables:
 serverpod create-migration --tag modular-auth
 ```
 
-On your own computer, run `serverpod start` to apply the migration. If it is already running, stop it first. Serverpod Cloud applies the migration when you deploy. For a staging or production database that you host yourself, run this command from the server package:
+On your own computer, run `serverpod start` to apply the migration. If it is already running, stop it first. Serverpod Cloud applies the migration when you deploy, but the deployed server doesn't accept old sessions or passwords until the user migration below has also run. For a staging or production database that you host yourself, run this command from the server package:
 
 ```bash
 dart run bin/main.dart --mode staging --role maintenance --apply-migrations
@@ -277,6 +277,8 @@ dart run bin/migrate.dart
 ```
 
 When you migrate a production server that you host yourself, stop the old server first, run the script, and then start the new server. A session created on the old server after the script has run isn't imported, and the new server doesn't accept old sessions or passwords from users who aren't migrated yet.
+
+By default, your server delivers the profile photos itself, and the script downloads each one through your public API address. Unless you set up other file storage, run the script on the machine behind that address. A photo that can't be downloaded is skipped, and running the script again doesn't retry it.
 
 For staging and production, add the same `--mode` as for the schema migration. Don't add `--role maintenance`, because a maintenance process exits on its own and can cut the migration short.
 
