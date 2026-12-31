@@ -18,11 +18,10 @@ The `serverpod_auth_bridge` and `serverpod_auth_migration` packages are experime
 
 ## Before you start
 
-- A Serverpod 4.0.x project. If you are on an earlier version, follow [Upgrade to 4.0](./upgrade-to-four) first.
+- A Serverpod 4 project. If you are on an earlier version, follow [Upgrade to 4.0](./upgrade-to-four) first.
 - Dart SDK 3.12.2 or later.
 - Flutter SDK 3.44.4 or later (only if you are migrating the Flutter app).
 - Postgres 16 or later, or SQLite3.
-- The new auth packages at `4.0.0`, which are the server, client, and Flutter variants of `serverpod_auth_core`, `serverpod_auth_idp`, and `serverpod_auth_bridge`, plus the server and client variants of `serverpod_auth_migration`. [Add the new auth packages](#add-the-new-auth-packages) shows which ones each `pubspec.yaml` needs.
 - Back up your production database.
 - Commit your current state on a clean branch.
 - Restore a copy of production data into a staging environment and rehearse this guide against it before running it for real.
@@ -31,37 +30,39 @@ The `serverpod_auth_bridge` and `serverpod_auth_migration` packages are experime
 
 Add the new packages to each of your server, client, and Flutter `pubspec.yaml` files. Keep the legacy `serverpod_auth_*` packages installed. You will remove them after the migration completes.
 
+Use the version of your project's `serverpod` package on every line, because the packages only work together at the same version.
+
 In `<project>_server/pubspec.yaml`:
 
 ```yaml
 dependencies:
-  serverpod: 4.0.0
-  serverpod_auth_server: 4.0.0            # legacy, keep during migration
-  serverpod_auth_core_server: 4.0.0
-  serverpod_auth_idp_server: 4.0.0
-  serverpod_auth_bridge_server: 4.0.0
-  serverpod_auth_migration_server: 4.0.0
+  serverpod: 4.2.0
+  serverpod_auth_server: 4.2.0            # legacy, keep during migration
+  serverpod_auth_core_server: 4.2.0
+  serverpod_auth_idp_server: 4.2.0
+  serverpod_auth_bridge_server: 4.2.0
+  serverpod_auth_migration_server: 4.2.0
 ```
 
 In `<project>_client/pubspec.yaml`:
 
 ```yaml
 dependencies:
-  serverpod_client: 4.0.0
-  serverpod_auth_core_client: 4.0.0
-  serverpod_auth_idp_client: 4.0.0
-  serverpod_auth_bridge_client: 4.0.0
-  serverpod_auth_migration_client: 4.0.0
+  serverpod_client: 4.2.0
+  serverpod_auth_core_client: 4.2.0
+  serverpod_auth_idp_client: 4.2.0
+  serverpod_auth_bridge_client: 4.2.0
+  serverpod_auth_migration_client: 4.2.0
 ```
 
 In `<project>_flutter/pubspec.yaml`:
 
 ```yaml
 dependencies:
-  serverpod_flutter: 4.0.0
-  serverpod_auth_core_flutter: 4.0.0
-  serverpod_auth_idp_flutter: 4.0.0
-  serverpod_auth_bridge_flutter: 4.0.0
+  serverpod_flutter: 4.2.0
+  serverpod_auth_core_flutter: 4.2.0
+  serverpod_auth_idp_flutter: 4.2.0
+  serverpod_auth_bridge_flutter: 4.2.0
 ```
 
 `serverpod_auth_bridge_client` and `serverpod_auth_bridge_flutter` are required for the session import covered later under [Update the Flutter app](#update-the-flutter-app). The client also needs `serverpod_auth_migration_client`, because `serverpod generate` imports the client of every module the server depends on.
@@ -78,6 +79,8 @@ The project now builds with the new packages installed alongside the legacy ones
 ## Configure the server
 
 In `<project>_server/lib/server.dart`, call `pod.initializeAuthServices` before `pod.start` with the modular identity providers, register `LegacySessionTokenManager` so existing tokens keep validating, and enable legacy client forwarding so old client builds keep working.
+
+If `server.dart` already calls `pod.initializeAuthServices`, edit that call instead of adding a second one, because the second call replaces the first. Keep the email provider it already has.
 
 `serverpod_auth_bridge_server` exports its own `Endpoints` and `Protocol` classes from its generated code, which clash with your project's. Use a `show` clause to bring only the symbols you need into scope:
 
@@ -100,7 +103,10 @@ void run(List<String> args) async {
       const LegacySessionTokenManager(),
     ],
     identityProviderBuilders: [
-      EmailIdpConfigFromPasswords(),
+      EmailIdpConfigFromPasswords(
+        sendRegistrationVerificationCode: _sendRegistrationCode,
+        sendPasswordResetVerificationCode: _sendPasswordResetCode,
+      ),
       GoogleIdpConfigFromPasswords(),
     ],
   );
@@ -110,6 +116,8 @@ void run(List<String> args) async {
   await pod.start();
 }
 ```
+
+The two callbacks send the codes for sign-up and password reset. If your project uses `ServerpodCloudEmailIdpConfig` and runs on Serverpod Cloud, you don't need them, because Serverpod Cloud sends the codes. Otherwise, use `EmailIdpConfigFromPasswords` as in the example, copy both functions from [Use your own email provider](../concepts/authentication/providers/email/setup#use-your-own-email-provider) into `server.dart`, and fill them in with the email-sending code from your legacy `AuthConfig`. Without them, requests for a code succeed, but no email is sent.
 
 Put the password-importing email endpoint in its own file under `<project>_server/lib/src/endpoints/`. Importing the full bridge package alongside the project's `Endpoints` and `Protocol` from the same file confuses the `serverpod generate` endpoint scanner, so keep it isolated:
 
@@ -148,7 +156,7 @@ class PasswordImportingEmailIdpEndpoint extends EmailIdpBaseEndpoint {
 }
 ```
 
-If your project already has an endpoint that extends `EmailIdpBaseEndpoint` or `EmailOtpIdpBaseEndpoint`, such as `lib/src/auth/email_idp_endpoint.dart` from the project template, delete it. With two such endpoints, the Flutter email sign-in UI throws `ServerpodClientMultipleEndpointsFound`.
+If your project already has an endpoint that extends `EmailIdpBaseEndpoint` or `EmailOtpIdpBaseEndpoint`, such as `lib/src/auth/email_idp_endpoint.dart` from the project template, delete it. With two such endpoints, the Flutter email sign-in UI throws `ServerpodClientMultipleEndpointsFound`. If released apps already use the endpoint you delete, give the new class the same name and base class, so those apps can still sign in.
 
 The app also needs an endpoint that renews its access tokens. Without it, users can sign in, but every call after that fails with `ServerpodClientEndpointNotFound`. If your project already has an endpoint that extends `RefreshJwtTokensEndpoint`, such as `lib/src/auth/jwt_refresh_endpoint.dart` from the project template, keep it. Otherwise, add one:
 
@@ -161,7 +169,7 @@ class RefreshJwtTokensEndpoint extends core.RefreshJwtTokensEndpoint {}
 
 Run `serverpod generate`, so the app can call both endpoints.
 
-Add the required entries to `<project>_server/config/passwords.yaml` under the `development:` section (use distinct values per environment):
+Add the required entries to `<project>_server/config/passwords.yaml` under the `development:` section. Staging and production need the same entries with different values. If a key is already there, keep its value and don't add it again:
 
 ```yaml
 development:
@@ -186,14 +194,19 @@ The server now starts with both legacy and modular endpoints mounted. `enableLeg
 
 ## Run the migration
 
-Create and apply the schema migrations for the new modular tables:
+Create the schema migration for the new modular tables:
 
 ```bash
 serverpod create-migration --tag modular-auth
-dart run bin/main.dart --role maintenance --apply-migrations
 ```
 
-The `--role maintenance` flag makes the server exit once the migrations are applied.
+On your own computer, run `serverpod start` to apply the migration. If it is already running, stop it first. Serverpod Cloud applies the migration when you deploy, but the deployed server doesn't accept old sessions or passwords until the user migration below has also run. For a staging or production database that you host yourself, run this command from the server package:
+
+```bash
+dart run bin/main.dart --mode staging --role maintenance --apply-migrations
+```
+
+The `--mode` flag picks the database, so use `--mode production` for the real run. The `--role maintenance` flag makes the server exit once the migrations are applied.
 
 Then run the user migration once. The example below migrates every legacy user, but you can pass `maxUsers` to process in batches if your dataset is large. The `userMigration` callback fires once per migrated user so you can remap your own foreign keys from the legacy `int` user ID to the new `UuidValue` auth user ID inside the same transaction.
 
@@ -203,6 +216,7 @@ Put this helper in its own file so its imports do not collide with `server.dart`
 // lib/src/auth_migration.dart
 import 'package:serverpod/serverpod.dart';
 import 'package:serverpod_auth_idp_server/core.dart';
+import 'package:serverpod_auth_idp_server/providers/email.dart';
 import 'package:serverpod_auth_migration_server/serverpod_auth_migration_server.dart'
     hide Endpoints, Protocol;
 
@@ -231,7 +245,42 @@ Future<void> runMigration(Serverpod pod) async {
 }
 ```
 
-Run this as a one-off from a dedicated entry point, not on a request path. The simplest pattern is a script under `<project>_server/bin/migrate.dart` that imports the helper above and invokes it once on a started `Serverpod` instance. Don't start that instance with `--role maintenance`, because a maintenance process exits on its own and can cut the migration short. Do not call `runMigration` from inside an endpoint or future call.
+Call the helper from its own script, not from an endpoint or a future call. Replace `your_server` with the name of your server package:
+
+```dart
+// bin/migrate.dart
+import 'package:serverpod_auth_idp_server/core.dart';
+import 'package:serverpod_auth_idp_server/providers/email.dart';
+import 'package:your_server/src/auth_migration.dart';
+import 'package:your_server/src/generated/serverpod.dart';
+
+Future<void> main(List<String> args) async {
+  final pod = Serverpod(args);
+
+  pod.initializeAuthServices(
+    tokenManagerBuilders: [JwtConfigFromPasswords()],
+    identityProviderBuilders: [EmailIdpConfigFromPasswords()],
+  );
+
+  await pod.start();
+  await runMigration(pod);
+  await pod.shutdown();
+}
+```
+
+The script sets up auth itself, because it doesn't run `server.dart`. It needs only the email provider, even if your server has others. If `server.dart` calls `pod.addCloudStorage`, make the same calls here before `pod.start()`, because the migration copies profile photos to your `public` storage.
+
+The script uses the same ports as your server. If the server is running on the same computer, including through `serverpod start`, stop it first. If your database runs in Docker, start it again with `docker compose up -d`. Then run the script from the server package:
+
+```bash
+dart run bin/migrate.dart
+```
+
+When you migrate a production server that you host yourself, stop the old server first, run the script, and then start the new server. A session created on the old server after the script has run isn't imported, and the new server doesn't accept old sessions or passwords from users who aren't migrated yet.
+
+By default, your server delivers the profile photos itself, and the script downloads each one through your public API address. Unless you set up other file storage, run the script on the machine behind that address. A photo that can't be downloaded is skipped, and running the script again doesn't retry it.
+
+For staging and production, add the same `--mode` as for the schema migration. Don't add `--role maintenance`, because a maintenance process exits on its own and can cut the migration short.
 
 The migration is idempotent. Re-running `migrateUsers` skips users that already have a row in `serverpod_auth_migration_migrated_user`. The returned count is "users selected this run," not "new users created."
 
@@ -253,7 +302,7 @@ A migrated email user can now sign in with their old password.
 
 ## Update the Flutter app
 
-Where your app creates the `Client` (`lib/client.dart` in projects created with 4.0, otherwise `lib/main.dart`), swap the auth setup to use `FlutterAuthSessionManager` and call `initAndImportLegacySessionIfNeeded` before any sign-in UI renders. This exchanges any old auth key stored on the device for a new modular session so existing installs do not have to sign in again.
+Where your app creates the `Client` (`lib/client.dart` in projects created with Serverpod 4, otherwise `lib/main.dart`), swap the auth setup to use `FlutterAuthSessionManager` and call `initAndImportLegacySessionIfNeeded` before any sign-in UI renders. This exchanges any old auth key stored on the device for a new modular session so existing installs do not have to sign in again.
 
 ```dart
 import 'package:serverpod_auth_bridge_flutter/serverpod_auth_bridge_flutter.dart';
@@ -284,8 +333,6 @@ await client.authSessionManager.initAndImportLegacySessionIfNeeded(
 );
 ```
 
-This requires `serverpod_auth_bridge_client` and `serverpod_auth_bridge_flutter` in `<project>_flutter/pubspec.yaml` from [Add the new auth packages](#add-the-new-auth-packages).
-
 Flutter clients that used the default legacy session storage carry the legacy session forward on first launch after the upgrade. If your project customized session storage, pass a `legacyStringGetter` to `initAndImportLegacySessionIfNeeded` that reads from your custom location.
 
 ## Verify and clean up
@@ -313,9 +360,10 @@ The legacy database tables stay untouched, so you can still roll back to the leg
 Remove the legacy packages once your clients have moved to the new stack. Work through these steps in order:
 
 1. Remap your own fields and relations off the legacy integer user IDs, and drop the columns that still reference `userInfoId`.
-2. Remove the code that uses the bridge and migration symbols (`LegacySessionTokenManager`, `enableLegacyClientSupport`, the `runMigration` helper, and `initAndImportLegacySessionIfNeeded`), and delete `bin/migrate.dart`. Replace the password-importing endpoint with a plain endpoint that extends `EmailIdpBaseEndpoint`.
-3. Remove the legacy, bridge, and migration packages from the server `pubspec.yaml`, then from the client, then from the Flutter app.
-4. Create a migration. It drops the legacy, bridge, and migration tables, so `serverpod create-migration` aborts with a warning until you pass `--force`. See [Force create migration](../concepts/data-and-the-database/database/migrations#force-create-migration).
+2. In the Flutter app, replace the `initAndImportLegacySessionIfNeeded` call with `await client.auth.initialize();`, so the app still restores saved sessions. Also delete the `serverpod_auth_bridge_flutter` import. Release this app update, and wait until your users have it before you continue. Older builds can fail at startup once the server has no bridge.
+3. Remove the code that uses the bridge and migration symbols (`LegacySessionTokenManager`, `enableLegacyClientSupport`, and the `runMigration` helper), and delete `bin/migrate.dart`. In the password-importing endpoint, delete the `login` override, along with the `serverpod.dart` and bridge imports, but keep the class name, because released apps call the endpoint by that name.
+4. Remove the legacy, bridge, and migration packages from the server `pubspec.yaml`, then from the client, then from the Flutter app. Then run `dart pub upgrade` in each package, and `serverpod generate` in the server package.
+5. Create a migration. It drops the legacy, bridge, and migration tables, so `serverpod create-migration` aborts with a warning until you pass `--force`. See [Force create migration](../concepts/data-and-the-database/database/migrations#force-create-migration).
 
 Once that migration is applied, users still on a legacy session must sign in again. Email users who never signed in after the migration have no password, so they must reset it.
 
