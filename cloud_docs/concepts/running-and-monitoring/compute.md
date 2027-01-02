@@ -65,6 +65,17 @@ On Starter, the console shows **Upgrade plan** instead of **Edit plan**, because
 Only the project's owner can change compute. For anyone else, **Edit plan** is dimmed, and hovering it shows who the owner is.
 :::
 
+## WebSocket connections
+
+A WebSocket is a connection that stays open, such as the one your app uses for [streaming methods](/concepts/endpoints-and-apis/streaming). WebSocket connections to Serverpod Cloud, including those to your project's Insights address, are closed under the following conditions:
+
+- **Idle connections:** Closed after 15 minutes of inactivity.
+- **Active connections:** Closed after 24 hours at most. They may close earlier, for example, during deployments or maintenance.
+
+Streaming methods [send a ping every 30 seconds](/concepts/endpoints-and-apis/streaming#websocket-ping-interval) by default, so they don't normally reach the 15-minute limit.
+
+Always make your app reconnect when a WebSocket closes. For streaming methods, catch the [connection-level exceptions](/concepts/endpoints-and-apis/streaming#connection-level-exceptions) and call the method again.
+
 ## Cost and limits
 
 - **Billing:** On Growth, you pay for each podlet for the minutes it runs. On Starter, the monthly fee covers usage up to a fixed cap. Going over the cap [suspends the project](/cloud/concepts/plans-and-billing#why-is-my-project-suspended) until the billing period ends. The [pricing page](https://serverpod.dev/pricing) lists the price of each size and what each plan includes.
