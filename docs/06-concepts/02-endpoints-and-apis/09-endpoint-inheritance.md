@@ -109,6 +109,8 @@ Since `GreeterBaseEndpoint` is `abstract`, it will not be exposed on the server.
 
 This way, you can modify the behavior of endpoint methods while still sharing the implementation through calls to `super`. Be aware that the method signature has to be compatible with the base class per Dart's rules, meaning you can add optional parameters, but can not add required parameters or change the return type.
 
+Give an optional parameter a nullable type, such as `{int? limit}`, not a default value. The generated client doesn't keep default values, so `{int limit = 10}` becomes a required parameter in your app. Older versions of the app don't send it, so their calls fail. See [Backward compatibility](./backward-compatibility) before you change a method that a released app uses.
+
 ## Hiding endpoint methods with `@doNotGenerate`
 
 In case you want to hide a method that the child class declares itself (i.e. one that is not inherited from a parent class whose client is still being generated), annotate it with `@doNotGenerate` like so:
